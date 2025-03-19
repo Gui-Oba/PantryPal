@@ -2,7 +2,16 @@ package ca.mcgill.ecse.grocerymanagementsystem.feature;
 
 import java.util.List;
 import java.util.Map;
+import java.sql.*;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+
+import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryStoreException;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Shipment;
+import ca.mcgill.ecse.grocerymanagementsystem.model.ShipmentItem;
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -16,7 +25,16 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 
 	@Given("the following shipments exist")
 	public void the_following_shipments_exist(List<Map<String, String>> shipments) {
-		throw new io.cucumber.java.PendingException();
+		for (Map<String, String> example : shipments){
+			//set date
+			String dateString = example.get("dateOrdered");
+			Date sqlDate = new Date(0);
+			if(dateString.equals("NULL"))
+				sqlDate = null;
+			else
+				sqlDate = Date.valueOf(dateString);
+			new Shipment(sqlDate, this.getSystem());
+		}
 	}
 
 	@Given("the following items are part of shipments")
