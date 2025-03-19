@@ -7,8 +7,10 @@ import java.util.Map;
 import java.sql.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryStoreException;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController;
@@ -226,21 +228,65 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 
 	@Then("the total number of shipments shall be {int}")
 	public void the_total_number_of_shipments_shall_be(Integer n) {
-		throw new io.cucumber.java.PendingException();
+		int actualCount = this.getSystem().getShipments().size();
+    	assertEquals(n.intValue(), actualCount, "Unexpected total number of shipments.");
 	}
 
 	@Then("the shipment with ID {string} shall include {int} {string}")
 	public void the_shipment_with_id_shall_include(String shipmentId, Integer quantity, String item) {
-		throw new io.cucumber.java.PendingException();
+		Integer shipmentNumber = shipmentIdToNumber.get(shipmentId);
+    	Shipment shipment = this.getSystem().getShipment(shipmentNumber);
+		assertNotNull(shipment, "Shipment with ID " + shipmentId + " does not exist.");
+		boolean found = false;
+		for (ShipmentItem shipmentItem : shipment.getShipmentItems()) {
+			if (shipmentItem.getItem().getName().equals(item)) {
+				assertEquals(quantity.intValue(), shipmentItem.getQuantity(), 
+					"Item quantity mismatch for item " + item);
+				found = true;
+				break;
+			}
+		}
+		assertTrue(found, "Shipment does not include item " + item);
 	}
 
 	@Then("the shipment with ID {string} shall not include any items called {string}")
 	public void the_shipment_with_id_shall_not_include_any_items_called(String shipmentId, String item) {
-		throw new io.cucumber.java.PendingException();
+		Integer shipmentNumber = shipmentIdToNumber.get(shipmentId);
+		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
+		assertNotNull(shipment, "Shipment with ID " + shipmentId + " does not exist.");
+
+		boolean found = false;
+		for (ShipmentItem shipmentItem : shipment.getShipmentItems()) {
+			if (shipmentItem.getItem().getName().equals(item)) {
+				found = true;
+				break;
+			}
+		}
+		assertFalse(found, "Shipment should not include any items called " + item);
 	}
 
 	@Then("the shipment with ID {string} shall include {int} distinct item(s)")
 	public void the_shipment_with_id_shall_include_distinct_items(String shipmentId, Integer n) {
-		throw new io.cucumber.java.PendingException();
+		Integer shipmentNumber = shipmentIdToNumber.get(shipmentId);
+		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
+		assertNotNull(shipment, "Shipment with ID " + shipmentId + " does not exist.");
+
+		List<String> itemNames = new ArrayList<>();
+		
+		for (ShipmentItem shipmentItem : shipment.getShipmentItems()) {
+			String itemName = shipmentItem.getItem().getName();
+			boolean alreadyExists = false;
+			for (String name : itemNames) {
+				if (name.equals(itemName)) {
+					alreadyExists = true;
+					break;
+				}
+			}
+			if (!alreadyExists) {
+				itemNames.add(itemName);
+			}
+		}
+		
+		assertEquals(n, itemNames.size(), "Shipment does not have " + n + " distinct items.");
 	}
 }
