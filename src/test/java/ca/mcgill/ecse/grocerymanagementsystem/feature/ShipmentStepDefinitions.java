@@ -130,7 +130,7 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 		try{
 			ShipmentItem shipmentItem = null;
 			for (ShipmentItem si : shipment.getShipmentItems()) {
-				if (si.getItem().equals(item)) {
+				if (si.getItem().equals(itemName)) {
 					shipmentItem = si;
 					break;
 				}
@@ -149,7 +149,26 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 
 	@When("the manager attempts to set the quantity of item {string} in the non-existent shipment {int} to {int}")
 	public void the_manager_attempts_to_set_the_quantity_of_item_in_the_non_existent_shipment_to(String item, Integer shipmentNumber, Integer quantity) {
-		throw new io.cucumber.java.PendingException();
+		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
+		Item itemName = Item.getWithName(item);
+		try{
+			ShipmentItem shipmentItem = null;
+			for (ShipmentItem si : shipment.getShipmentItems()) {
+				if (si.getItem().equals(itemName)) {
+					shipmentItem = si;
+					break;
+				}
+			}
+			if (shipmentItem != null) {
+				shipmentItem.setQuantity(quantity);
+			} 
+			else {
+				ShipmentItem x = new ShipmentItem(quantity, this.getSystem(), shipment, itemName);
+				shipment.addShipmentItem(x);
+			}
+		} catch (GroceryStoreException e){
+			StepDefinitions.error = e;
+		}
 	}
 
 	@Then("a new shipment shall exist")
@@ -167,32 +186,42 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 
 	@Then("no shipment shall exist with ID {string}")
 	public void no_shipment_shall_exist_with_id(String id) {
-		throw new io.cucumber.java.PendingException();
+		Integer shipmentNumber = shipmentIdToNumber.get(id);
+		assertNull(shipmentNumber, "A shipment with id " + id + " exists when it should not.");
 	}
 
 	@Then("no shipment shall exist with number {int}")
 	public void no_shipment_shall_exist_with_number(Integer shipmentNumber) {
-		throw new io.cucumber.java.PendingException();
+		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
+		assertNull(shipment, "Shipment with number " + shipmentNumber + " exists when it should not.");
 	}
+	
 
 	@Then("a shipment shall exist with ID {string}")
 	public void a_shipment_shall_exist_with_id(String id) {
-		throw new io.cucumber.java.PendingException();
+		Integer shipmentNumber = shipmentIdToNumber.get(id);
+		assertNotNull(shipmentNumber, "No shipment with ID " + id + " exists.");
+    
+		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
+		assertNotNull(shipment, "Shipment with ID " + id + " does not exist.");
 	}
 
 	@Then("no shipment shall exist with shipment number {int}")
 	public void no_shipment_shall_exist_with_shipment_number(Integer shipmentNumber) {
-		throw new io.cucumber.java.PendingException();
+		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
+   		assertNull(shipment, "A shipment with number " + shipmentNumber + " exists when it should not.");
 	}
 
 	@Then("the newly-created shipment shall have {int} items")
 	public void the_newly_created_shipment_shall_have_items(Integer n) {
-		throw new io.cucumber.java.PendingException();
+		int x = this.currentShipment.numberOfShipmentItems();
+		assertEquals(n.intValue(), x, "Newly created shipment does not have expected number of items.");
 	}
 
 	@Then("the newly-created shipment shall not have been ordered yet")
 	public void the_newly_created_shipment_shall_not_have_been_ordered_yet() {
-		throw new io.cucumber.java.PendingException();
+		assertNotNull(this.currentShipment, "No shipment has been created.");
+    	assertNull(this.currentShipment.getDateOrdered(), "The newly created shipment has already been ordered.");
 	}
 
 	@Then("the total number of shipments shall be {int}")

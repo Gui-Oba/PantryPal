@@ -17,7 +17,7 @@ Feature: Create and delete shipments
   Scenario: Successfully create a new shipment
     When the manager attempts to create a new shipment
     Then the system shall not raise any errors
-    And a new shipment shall exist
+    And a new shipment shall exist 
     And the newly-created shipment shall have 0 items
     And the newly-created shipment shall not have been ordered yet
     And the total number of shipments shall be 5
