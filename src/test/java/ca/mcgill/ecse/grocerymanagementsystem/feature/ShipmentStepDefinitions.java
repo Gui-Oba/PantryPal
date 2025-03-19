@@ -1,5 +1,7 @@
 package ca.mcgill.ecse.grocerymanagementsystem.feature;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.sql.*;
@@ -10,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryStoreException;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Shipment;
 import ca.mcgill.ecse.grocerymanagementsystem.model.ShipmentItem;
 import io.cucumber.java.Before;
@@ -18,58 +21,130 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 public class ShipmentStepDefinitions extends StepDefinitions {
+	private Map<String, Integer> shipmentIdToNumber;
+	private Shipment currentShipment;
+
 	@Before
 	public void before() {
 		super.before();
+		this.shipmentIdToNumber = new HashMap<>();
+		this.currentShipment = null;
 	}
 
 	@Given("the following shipments exist")
 	public void the_following_shipments_exist(List<Map<String, String>> shipments) {
-		for (Map<String, String> example : shipments){
-			//set date
-			String dateString = example.get("dateOrdered");
-			Date sqlDate = new Date(0);
-			if(dateString.equals("NULL"))
-				sqlDate = null;
-			else
-				sqlDate = Date.valueOf(dateString);
-			new Shipment(sqlDate, this.getSystem());
+		for (Map<String, String> row : shipments) {
+			String dateStr = row.get("dateOrdered");
+			Date date = "NULL".equals(dateStr)
+					? null
+					: Date.valueOf(dateStr);
+			Shipment s = new Shipment(date, this.getSystem());
+			String id = row.get("id");
+			int shipmentNumber = s.getShipmentNumber();
+			this.shipmentIdToNumber.put(id, shipmentNumber);
 		}
 	}
 
 	@Given("the following items are part of shipments")
 	public void the_following_items_are_part_of_shipments(List<Map<String, String>> shipmentItems) {
-		throw new io.cucumber.java.PendingException();
+		for (Map<String, String> row : shipmentItems) {
+			String shipmentId = row.get("shipment");
+			String itemName = row.get("item");
+			int quantity = Integer.parseInt(row.get("quantity"));
+
+			Integer shipmentNumber = shipmentIdToNumber.get(shipmentId);
+        	if(shipmentNumber == null){
+				throw new RuntimeException("Shipment with ID '" + shipmentId + "' not found.");
+			}
+			Shipment s = this.getSystem().getShipment(shipmentNumber);
+			if (s == null) {
+				throw new RuntimeException("Shipment with number '" + shipmentNumber + "' not found.");
+			}
+
+			Item item = Item.getWithName(itemName); 
+			if (item == null) {
+				throw new RuntimeException("Item "+ item +" not found.");
+			}
+			
+			new ShipmentItem(quantity, this.getSystem(), s, item);
+			}
 	}
 
 	@When("the manager attempts to create a new shipment")
 	public void the_manager_attempts_to_create_a_new_shipment() {
-		throw new io.cucumber.java.PendingException();
+		try {
+			ShipmentController.createShipment();
+		} catch (GroceryStoreException e) {
+			StepDefinitions.error = e;
+		}
 	}
 
 	@When("the manager attempts to delete the shipment with ID {string}")
 	public void the_manager_attempts_to_delete_the_shipment_with_id(String id) {
-		throw new io.cucumber.java.PendingException();
+		int shipmentNumber = shipmentIdToNumber.get(id);
+		try {
+			ShipmentController.deleteShipment(shipmentNumber);
+		} catch (GroceryStoreException e) {
+			StepDefinitions.error = e;
+		}
 	}
 
 	@When("the manager attempts to delete the non-existent shipment with shipment number {int}")
 	public void the_manager_attempts_to_delete_the_non_existent_shipment_with_shipment_number(Integer shipmentNumber) {
-		throw new io.cucumber.java.PendingException();
+		try {
+			ShipmentController.deleteShipment(shipmentNumber);
+		} catch (GroceryStoreException e) {
+			StepDefinitions.error = e;
+		}
 	}
 
 	@When("the manager attempts to add item {string} to the shipment with ID {string}")
 	public void the_manager_attempts_to_add_item_to_the_shipment_with_id(String item, String shipmentId) {
-		throw new io.cucumber.java.PendingException();
+		Integer shipmentNumber = shipmentIdToNumber.get(shipmentId);
+		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
+		Item itemName = Item.getWithName(item);
+		try {
+			shipment.addShipmentItem(1, this.getSystem(), itemName);
+		} catch (GroceryStoreException e) {
+			StepDefinitions.error = e;
+		}
 	}
 
 	@When("the user attempts to add item {string} to the non-existent shipment with number {int}")
 	public void the_user_attempts_to_add_item_to_the_non_existent_shipment_with_number(String item, Integer shipmentNumber) {
-		throw new io.cucumber.java.PendingException();
+		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
+
+		try{
+			Item itemName = Item.getWithName(item);
+			shipment.addShipmentItem(1, this.getSystem(), itemName);
+		} catch (GroceryStoreException e){
+			StepDefinitions.error = e;
+		}
 	}
 
 	@When("the manager attempts to set the quantity of item {string} in the shipment with ID {string} to {int}")
 	public void the_manager_attempts_to_set_the_quantity_of_item_in_the_shipment_with_id_to(String item, String shipmentId, Integer quantity) {
-		throw new io.cucumber.java.PendingException();
+		Integer shipmentNumber = shipmentIdToNumber.get(shipmentId);
+		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
+		Item itemName = Item.getWithName(item);
+		try{
+			ShipmentItem shipmentItem = null;
+			for (ShipmentItem si : shipment.getShipmentItems()) {
+				if (si.getItem().equals(item)) {
+					shipmentItem = si;
+					break;
+				}
+			}
+			if (shipmentItem != null) {
+				shipmentItem.setQuantity(quantity);
+			} 
+			else {
+				ShipmentItem x = new ShipmentItem(quantity, this.getSystem(), shipment, itemName);
+				shipment.addShipmentItem(x);
+			}
+		} catch (GroceryStoreException e){
+			StepDefinitions.error = e;
+		}
 	}
 
 	@When("the manager attempts to set the quantity of item {string} in the non-existent shipment {int} to {int}")
@@ -79,7 +154,15 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 
 	@Then("a new shipment shall exist")
 	public void a_new_shipment_shall_exist() {
-		throw new io.cucumber.java.PendingException();
+		List<Shipment> newShipments = new ArrayList<>();
+		for (Shipment s : getSystem().getShipments()) {
+			boolean isNew = !shipmentIdToNumber.containsValue(s.getShipmentNumber());
+			if (isNew) {
+				newShipments.add(s);
+			}
+		}
+		assertEquals(1, newShipments.size());
+		this.currentShipment = newShipments.get(0);
 	}
 
 	@Then("no shipment shall exist with ID {string}")
