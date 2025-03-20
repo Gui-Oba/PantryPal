@@ -4,23 +4,64 @@ import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Shipment;
 
 public class ShipmentController {
+
+	private static final GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
+
 	public static void createShipment() {
-		new Shipment(null, getsys());
-		//throw new RuntimeException("TODO");
+		new Shipment(null, gms);
 	}
 
 	public static void deleteShipment(int shipmentNumber) {
-		throw new RuntimeException("TODO");
+		Shipment shipment = findShipment(shipmentNumber);	// Helper method
+	
+		shipment.delete();	// Calls delete from SHipment class
 	}
 
 	public static void addItemToShipment(int shipmentNumber, String itemName) {
-		throw new RuntimeException("TODO");
+		// First find the shipment
+		Shipment shipment = findShipment(shipmentNumber);
+		
+		// Next, find the requested item
+		Item item = null
+		for (Item i : gms.getItems()) {
+			if (i.getName().equalsIgnoreCase(itemName)) {
+				item = i;
+				break;
+			}
+		}
+		
+		if (item == null) {
+			throw new IllegalArgumentException("Item '" + itemName + "' was not found");
+		}
+
+		// Finally, add the item to the shipment (quantity not given so assume 1)
+		shipment.addShipmentItem(1, gms, item);
 	}
 
 	public static void updateQuantityInShipment(int shipmentNumber, String itemName, int newQuantity) {
-		throw new RuntimeException("TODO");
+		// Find the shipment item
+		ShipmentItem shipmentItem = findShipmentItem(findShipment(shipmentNumber) , itemName);
+		
+		shipmentItem.setQuantity(newQuantity);
 	}
-	private static GroceryManagementSystem getSys() {
-		return GroceryManagementSystemController.getGroceryManagementSystem();
+	
+	private static Shipment findShipment(int shipmentNumber) {
+		// Finds the corresponding shipment, for reuseability
+		for (Shipment s : gms.getShipments()) {
+			if (s.getShipmentNumber() == shipmentNumber){
+				return s;
+			}
+		}
+		throw new IllegalArgumentException("Shipment number '" + shipmentNumber + "' not found.");
 	}
+
+	private static ShipmentItem findShipmentItem(Shipment shipment, String itemName) {
+		// Finds the item in the shipment	
+		for (ShipmentItem si : shipment.getShipmentItems()) {
+			if (si.getItem().getName().equalsIgnoreCase(itemName)) {
+				return si;
+			}
+		}
+		throw new IllegalArgumentException("Item '" + itemName + "' not found in shipment");
+	}	
 }
