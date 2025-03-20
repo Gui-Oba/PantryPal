@@ -271,7 +271,13 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 	@Then("the shipment with ID {string} shall include {int} distinct item(s)")
 	public void the_shipment_with_id_shall_include_distinct_items(String shipmentId, Integer n) {
 		Integer shipmentNumber = shipmentIdToNumber.get(shipmentId);
-		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
+		Shipment shipment = null;
+		List<Shipment> lS = this.getSystem().getShipments();
+		for(Shipment s : lS){
+			if(s.getShipmentNumber() == shipmentNumber.intValue())
+				shipment = s;
+				break;
+		}
 		assertNotNull(shipment, "Shipment with ID " + shipmentId + " does not exist.");
 
 		List<String> itemNames = new ArrayList<>();
