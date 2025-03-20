@@ -33,6 +33,7 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 		this.currentShipment = null;
 	}
 
+
 	@Given("the following shipments exist")
 	public void the_following_shipments_exist(List<Map<String, String>> shipments) {
 		for (Map<String, String> row : shipments) {
@@ -55,23 +56,25 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 			int quantity = Integer.parseInt(row.get("quantity"));
 
 			Integer shipmentNumber = shipmentIdToNumber.get(shipmentId);
-        	if(shipmentNumber == null){
-				throw new RuntimeException("Shipment with ID '" + shipmentId + "' not found.");
+			//Shipment s = this.getSystem().getShipment(shipmentNumber);
+			Shipment x = null;
+			for(Shipment s: this.getSystem().getShipments()){
+				if(s.getShipmentNumber() == shipmentNumber.intValue()){
+					x = s;
+				}
 			}
-			Shipment s = this.getSystem().getShipment(shipmentNumber);
-			if (s == null) {
-				throw new RuntimeException("Shipment with number '" + shipmentNumber + "' not found.");
+			List<Item> sysItems = this.getSystem().getItems();
+			Item item = null;
+			for(Item i: sysItems){
+				if(i.getName().equals(itemName))
+					item = i;
 			}
-
-			Item item = Item.getWithName(itemName); 
-			if (item == null) {
-				throw new RuntimeException("Item "+ item +" not found.");
-			}
-			
-			new ShipmentItem(quantity, this.getSystem(), s, item);
+			new ShipmentItem(quantity, this.getSystem(), x, item);
 			}
 	}
 
+
+	//just use controller
 	@When("the manager attempts to create a new shipment")
 	public void the_manager_attempts_to_create_a_new_shipment() {
 		try {
@@ -85,7 +88,7 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 	public void the_manager_attempts_to_delete_the_shipment_with_id(String id) {
 		int shipmentNumber = shipmentIdToNumber.get(id);
 		try {
-			ShipmentController.deleteShipment(shipmentNumber);
+			ShipmentController.deleteShipment(shipmentNumber);//do i remove map object with id/order number?
 		} catch (GroceryStoreException e) {
 			StepDefinitions.error = e;
 		}
@@ -95,6 +98,7 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 	public void the_manager_attempts_to_delete_the_non_existent_shipment_with_shipment_number(Integer shipmentNumber) {
 		try {
 			ShipmentController.deleteShipment(shipmentNumber);
+
 		} catch (GroceryStoreException e) {
 			StepDefinitions.error = e;
 		}
@@ -103,10 +107,8 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 	@When("the manager attempts to add item {string} to the shipment with ID {string}")
 	public void the_manager_attempts_to_add_item_to_the_shipment_with_id(String item, String shipmentId) {
 		Integer shipmentNumber = shipmentIdToNumber.get(shipmentId);
-		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
-		Item itemName = Item.getWithName(item);
 		try {
-			shipment.addShipmentItem(1, this.getSystem(), itemName);
+			ShipmentController.addItemToShipment(shipmentNumber.intValue(), item);
 		} catch (GroceryStoreException e) {
 			StepDefinitions.error = e;
 		}
@@ -114,11 +116,8 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 
 	@When("the user attempts to add item {string} to the non-existent shipment with number {int}")
 	public void the_user_attempts_to_add_item_to_the_non_existent_shipment_with_number(String item, Integer shipmentNumber) {
-		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
-
 		try{
-			Item itemName = Item.getWithName(item);
-			shipment.addShipmentItem(1, this.getSystem(), itemName);
+			ShipmentController.addItemToShipment(shipmentNumber.intValue(), item);
 		} catch (GroceryStoreException e){
 			StepDefinitions.error = e;
 		}
@@ -127,23 +126,8 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 	@When("the manager attempts to set the quantity of item {string} in the shipment with ID {string} to {int}")
 	public void the_manager_attempts_to_set_the_quantity_of_item_in_the_shipment_with_id_to(String item, String shipmentId, Integer quantity) {
 		Integer shipmentNumber = shipmentIdToNumber.get(shipmentId);
-		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
-		Item itemName = Item.getWithName(item);
 		try{
-			ShipmentItem shipmentItem = null;
-			for (ShipmentItem si : shipment.getShipmentItems()) {
-				if (si.getItem().equals(itemName)) {
-					shipmentItem = si;
-					break;
-				}
-			}
-			if (shipmentItem != null) {
-				shipmentItem.setQuantity(quantity);
-			} 
-			else {
-				ShipmentItem x = new ShipmentItem(quantity, this.getSystem(), shipment, itemName);
-				shipment.addShipmentItem(x);
-			}
+			ShipmentController.updateQuantityInShipment(shipmentNumber.intValue(), item, quantity.intValue());
 		} catch (GroceryStoreException e){
 			StepDefinitions.error = e;
 		}
@@ -151,28 +135,15 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 
 	@When("the manager attempts to set the quantity of item {string} in the non-existent shipment {int} to {int}")
 	public void the_manager_attempts_to_set_the_quantity_of_item_in_the_non_existent_shipment_to(String item, Integer shipmentNumber, Integer quantity) {
-		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
-		Item itemName = Item.getWithName(item);
 		try{
-			ShipmentItem shipmentItem = null;
-			for (ShipmentItem si : shipment.getShipmentItems()) {
-				if (si.getItem().equals(itemName)) {
-					shipmentItem = si;
-					break;
-				}
-			}
-			if (shipmentItem != null) {
-				shipmentItem.setQuantity(quantity);
-			} 
-			else {
-				ShipmentItem x = new ShipmentItem(quantity, this.getSystem(), shipment, itemName);
-				shipment.addShipmentItem(x);
-			}
+			ShipmentController.updateQuantityInShipment(shipmentNumber.intValue(), item, quantity.intValue());
 		} catch (GroceryStoreException e){
 			StepDefinitions.error = e;
 		}
 	}
 
+
+	//testing the controller, use class methods
 	@Then("a new shipment shall exist")
 	public void a_new_shipment_shall_exist() {
 		List<Shipment> newShipments = new ArrayList<>();
@@ -188,30 +159,49 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 
 	@Then("no shipment shall exist with ID {string}")
 	public void no_shipment_shall_exist_with_id(String id) {
+		boolean doesNotExist = true;
 		Integer shipmentNumber = shipmentIdToNumber.get(id);
-		assertNull(shipmentNumber, "A shipment with id " + id + " exists when it should not.");
+		List<Shipment> lS = this.getSystem().getShipments();
+		for(Shipment s : lS){
+			if(s.getShipmentNumber() == shipmentNumber.intValue())
+				doesNotExist = false;
+		}
+		assertTrue(doesNotExist, "A shipment with id " + id + " exists when it should not.");
 	}
 
 	@Then("no shipment shall exist with number {int}")
 	public void no_shipment_shall_exist_with_number(Integer shipmentNumber) {
-		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
-		assertNull(shipment, "Shipment with number " + shipmentNumber + " exists when it should not.");
+		boolean doesNotExist = true;
+		List<Shipment> lS = this.getSystem().getShipments();
+		for(Shipment s : lS){
+			if(s.getShipmentNumber() == shipmentNumber.intValue())
+				doesNotExist = false;
+		}
+		assertTrue(doesNotExist, "A shipment with number " + shipmentNumber + " exists when it should not.");
 	}
 	
 
 	@Then("a shipment shall exist with ID {string}")
 	public void a_shipment_shall_exist_with_id(String id) {
 		Integer shipmentNumber = shipmentIdToNumber.get(id);
-		assertNotNull(shipmentNumber, "No shipment with ID " + id + " exists.");
-    
-		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
-		assertNotNull(shipment, "Shipment with ID " + id + " does not exist.");
+		boolean doesExist = false;
+		List<Shipment> lS = this.getSystem().getShipments();
+		for(Shipment s : lS){
+			if(s.getShipmentNumber() == shipmentNumber.intValue())
+				doesExist = true;
+		}
+		assertTrue(doesExist, "A shipment with id " + id + " does not exist when it should.");
 	}
 
 	@Then("no shipment shall exist with shipment number {int}")
 	public void no_shipment_shall_exist_with_shipment_number(Integer shipmentNumber) {
-		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
-   		assertNull(shipment, "A shipment with number " + shipmentNumber + " exists when it should not.");
+		boolean doesNotExist = true;
+		List<Shipment> lS = this.getSystem().getShipments();
+		for(Shipment s : lS){
+			if(s.getShipmentNumber() == shipmentNumber.intValue())
+				doesNotExist = false;
+		}
+		assertTrue(doesNotExist, "A shipment with number " + shipmentNumber + " exists when it should not.");
 	}
 
 	@Then("the newly-created shipment shall have {int} items")
@@ -235,8 +225,15 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 	@Then("the shipment with ID {string} shall include {int} {string}")
 	public void the_shipment_with_id_shall_include(String shipmentId, Integer quantity, String item) {
 		Integer shipmentNumber = shipmentIdToNumber.get(shipmentId);
-    	Shipment shipment = this.getSystem().getShipment(shipmentNumber);
+		Shipment shipment = null;
+		List<Shipment> lS = this.getSystem().getShipments();
+		for(Shipment s : lS){
+			if(s.getShipmentNumber() == shipmentNumber.intValue())
+				shipment = s;
+				break;
+		}
 		assertNotNull(shipment, "Shipment with ID " + shipmentId + " does not exist.");
+
 		boolean found = false;
 		for (ShipmentItem shipmentItem : shipment.getShipmentItems()) {
 			if (shipmentItem.getItem().getName().equals(item)) {
@@ -252,7 +249,13 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 	@Then("the shipment with ID {string} shall not include any items called {string}")
 	public void the_shipment_with_id_shall_not_include_any_items_called(String shipmentId, String item) {
 		Integer shipmentNumber = shipmentIdToNumber.get(shipmentId);
-		Shipment shipment = this.getSystem().getShipment(shipmentNumber);
+		Shipment shipment = null;
+		List<Shipment> lS = this.getSystem().getShipments();
+		for(Shipment s : lS){
+			if(s.getShipmentNumber() == shipmentNumber.intValue())
+				shipment = s;
+				break;
+		}
 		assertNotNull(shipment, "Shipment with ID " + shipmentId + " does not exist.");
 
 		boolean found = false;
