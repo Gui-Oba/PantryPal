@@ -1,11 +1,12 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
+import ca.mcgill.ecse.grocerymanagementsystem.Controller.GMSUtility;
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Shipment;
 
 public class ShipmentController {
 
-	private static final GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
+	private static final GroceryManagementSystem gms = GMSUtility.getGMS();
 
 	public static void createShipment() {
 		new Shipment(null, gms);
