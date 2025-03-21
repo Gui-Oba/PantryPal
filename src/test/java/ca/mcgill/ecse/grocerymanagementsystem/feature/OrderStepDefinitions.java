@@ -3,12 +3,16 @@ package ca.mcgill.ecse.grocerymanagementsystem.feature;
 import java.util.List;
 import java.util.Map;
 
+
+
+import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 public class OrderStepDefinitions extends StepDefinitions {
+
 	@Before
 	public void before() {
 		super.before();
@@ -16,7 +20,15 @@ public class OrderStepDefinitions extends StepDefinitions {
 
 	@Given("the following orders exist in the system")
 	public void the_following_orders_exist_in_the_system(List<Map<String, String>> orders) {
-		throw new io.cucumber.java.PendingException();
+		for (Map<String, String> row : orders) {
+			Order o = new Order(
+				row.get("datePlaced"),
+				row.get("deadline"),
+				row.get("customer"),
+				this.sys
+			);
+
+		}
 	}
 
 	@Given("the following items are part of orders")
