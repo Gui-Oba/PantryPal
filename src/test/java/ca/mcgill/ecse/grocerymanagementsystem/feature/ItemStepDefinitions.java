@@ -29,7 +29,7 @@ public class ItemStepDefinitions extends StepDefinitions {
 		for (Map<String, String> example : table) {
 			new Item(
 					example.get("name"),
-					0,
+					Integer.parseInt(example.get("quantity")),
 					Integer.parseInt(example.get("price")),
 					parsePerishable(example.get("perishableOrNot")),
 					Integer.parseInt(example.get("points")),
@@ -109,7 +109,7 @@ public class ItemStepDefinitions extends StepDefinitions {
 
 	@Then("the total number of items shall be {int}")
 	public void the_total_number_of_items_shall_be(Integer n) {
-		assertEquals(n, this.getSystem().getItems());
+		assertEquals(n, this.getSystem().getItems().size());
 	}
 
 	private boolean parsePerishable(String perishableOrNot) {
