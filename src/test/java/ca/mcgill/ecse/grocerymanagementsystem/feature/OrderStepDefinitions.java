@@ -15,12 +15,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryStoreException;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
+import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order.DeliveryDeadline;
 import ca.mcgill.ecse.grocerymanagementsystem.model.OrderItem;
-import ca.mcgill.ecse.grocerymanagementsystem.model.User;
-import ca.mcgill.ecse.grocerymanagementsystem.model.UserRole;
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -42,24 +41,24 @@ public class OrderStepDefinitions extends StepDefinitions {
 	public void the_following_orders_exist_in_the_system(List<Map<String, String>> orders) {
 		for (Map<String, String> row : orders) {
 
+			// get the grocery management system
+			GroceryManagementSystem system = this.getSystem();
+
 			// get the order date - convert to Date
 			String dateStr = row.get("datePlaced");
 			Date date = "NULL".equals(dateStr)
 					? null
 					: Date.valueOf(dateStr);
 
-			// get the customer username and find user with that username
+			// find the customer with the given username
 			String username = row.get("customer");
-			User u = User.getWithUsername(username);
-
-			// find the customer role associated with the user
-        	Customer customer = null;
-        	for (UserRole role : u.getRoles()) {
-            	if (role instanceof Customer customer1) {
-                	customer = customer1;
-                	break;
-            	}
-        	}
+			Customer customer = null;
+			List<Customer> customers = this.getSystem().getCustomers();
+    		for (Customer c : customers) {
+        		if (c.getUser().getUsername().equals(username)) {
+            		customer = c;
+        		}
+    		}
 
 			// convert String to DeliveryDeadline
 			String deliveryStr = row.get("deadline");
@@ -69,7 +68,7 @@ public class OrderStepDefinitions extends StepDefinitions {
 			Order o = new Order (
 				date,
 				deadline,
-				this.getSystem(),
+				system,
 				customer);
 
 			String id = row.get("id");
@@ -102,7 +101,7 @@ public class OrderStepDefinitions extends StepDefinitions {
 					item = i;
 			}
 			new OrderItem(quantity, this.getSystem(), x, item);
-			}
+		}
 	}
 
 	@When("{string} attempts to create an order with deadline {string}")
@@ -199,15 +198,13 @@ public class OrderStepDefinitions extends StepDefinitions {
 	@Then("{string} shall have a new order")
 	public void shall_have_a_new_order(String name) {
 
-		User user = User.getWithUsername(name);
-
 		Customer customer = null;
-    	for (UserRole role : user.getRoles()) {
-        	if (role instanceof Customer cust) {
-            	customer = cust;
-            	break;
-        	}
-    	}
+			List<Customer> customers = this.getSystem().getCustomers();
+    		for (Customer c : customers) {
+        		if (c.getUser().getUsername().equals(name)) {
+            		customer = c;
+        		}
+    		}
 
     	boolean hasOrder = false;
     	for (Order o : this.getSystem().getOrders()) {
