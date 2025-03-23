@@ -40,7 +40,7 @@ public class OrderController {
 		Order orderToRemove = findOrderByNumber(orderNumber);
 
 		// Remove then delete order
-		gms.removeOrder(ordertoRemove);
+		gms.removeOrder(orderToRemove);
 		orderToRemove.delete();
 
 		System.out.println("Order #" + orderNumber + " deleted successfully.");
