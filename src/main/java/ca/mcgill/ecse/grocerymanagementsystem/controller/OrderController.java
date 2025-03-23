@@ -1,7 +1,9 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
+import java.sql.*;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.GMSUtility;
 import ca.mcgill.ecse.grocerymanagementsystem.model.*;
+import ca.mcgill.ecse.grocerymanagementsystem.model.DeliverDeadline;
 
 public class OrderController {
 
@@ -9,7 +11,7 @@ public class OrderController {
 
 	public static void createOrder(String creatorUsername, DeliveryDeadline deadline) {
 
-		User user = User.getwith
+		User user = User.getWithUsername(creatorUsername);
 		
 		// Finds the custom er placing the order
 		Customer orderPlacer = null;
