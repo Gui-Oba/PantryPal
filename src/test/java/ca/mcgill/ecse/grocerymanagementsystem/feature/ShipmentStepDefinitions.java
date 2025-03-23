@@ -38,6 +38,8 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 	public void the_following_shipments_exist(List<Map<String, String>> shipments) {
 		for (Map<String, String> row : shipments) {
 			String dateStr = row.get("dateOrdered");
+			if(dateStr == null)
+				dateStr = row.get("datePlaced");
 			Date date = "NULL".equals(dateStr)
 					? null
 					: Date.valueOf(dateStr);
