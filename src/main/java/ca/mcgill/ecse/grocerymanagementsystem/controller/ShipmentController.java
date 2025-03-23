@@ -23,7 +23,12 @@ public class ShipmentController {
 		// First find the shipment
 		Shipment shipment = findShipment(shipmentNumber);
 		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
-		
+
+		//check if shipment already placed
+		if(shipment.getDateOrdered() != null){
+			throw new GroceryStoreException("shipment has already been ordered");
+		}
+
 		// Next, find the requested item
 		Item item = null;
 		for (Item i : gms.getItems()) {
@@ -51,6 +56,11 @@ public class ShipmentController {
 
 		Shipment shipment = findShipment(shipmentNumber);
 		ShipmentItem shipmentItem = findShipmentItem(shipment, itemName);
+
+		//check if shipment already placed
+		if(shipment.getDateOrdered() != null){
+			throw new GroceryStoreException("shipment has already been ordered");
+		}
 
 		if(newQuantity<0){
 			throw new GroceryStoreException("quantity must be non-negative");
