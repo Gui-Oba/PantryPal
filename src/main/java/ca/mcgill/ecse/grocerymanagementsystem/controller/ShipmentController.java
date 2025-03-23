@@ -48,9 +48,13 @@ public class ShipmentController {
 	}
 
 	public static void updateQuantityInShipment(int shipmentNumber, String itemName, int newQuantity) {
+
 		Shipment shipment = findShipment(shipmentNumber);
 		ShipmentItem shipmentItem = findShipmentItem(shipment, itemName);
 
+		if(newQuantity<0){
+			throw new GroceryStoreException("quantity must be non-negative");
+		}
 		// Update the quantity
 		shipmentItem.setQuantity(newQuantity);
 

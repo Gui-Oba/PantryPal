@@ -1,10 +1,10 @@
 Reusing configuration cache.
-> Task :processResources UP-TO-DATE
 > Task :processTestResources UP-TO-DATE
-> Task :compileJava
-> Task :classes
-> Task :compileTestJava UP-TO-DATE
-> Task :testClasses UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileTestJava
+> Task :testClasses
 
 > Task :test FAILED
 
@@ -475,18 +475,12 @@ CucumberTestRunner > Cucumber > Create and delete orders > Create and delete ord
         | b     | Eggs                | 1        |
         | b     | Chicken noodle soup | 3        |
         | d     | Chicken noodle soup | 5        |
-      [31mWhen [0m[31mthe user attempts to delete the non-existent order with order number [0m[31m[1m9999999[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_delete_the_non_existent_order_with_order_number(java.lang.Integer)[0m
-          [31mjava.lang.IllegalArgumentException: Order #9999999 not found.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.findOrderByNumber(OrderController.java:89)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.deleteOrder(OrderController.java:44)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_delete_the_non_existent_order_with_order_number(OrderStepDefinitions.java:137)
-          	at ✽.the user attempts to delete the non-existent order with order number 9999999(classpath:CreateDeleteOrder.feature:77)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no order with number \"9999999\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno order shall exist with order number [0m[36m[1m9999999[0m                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.no_order_shall_exist_with_order_number(java.lang.Integer)[0m
-      [36mAnd [0m[36mthe total number of orders shall be [0m[36m[1m4[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
+      [32mWhen [0m[32mthe user attempts to delete the non-existent order with order number [0m[32m[1m9999999[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_delete_the_non_existent_order_with_order_number(java.lang.Integer)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no order with number \"9999999\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno order shall exist with order number [0m[32m[1m9999999[0m                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.no_order_shall_exist_with_order_number(java.lang.Integer)[0m
+      [32mAnd [0m[32mthe total number of orders shall be [0m[32m[1m4[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Create and delete orders > Create and delete orders - Try to delete an order that doesn't exist > Create and delete orders - Try to delete an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Create and delete orders - Try to delete an order that doesn't exist - Examples - Example #1.1 FAILED
-    java.lang.IllegalArgumentException at OrderController.java:89
+CucumberTestRunner > Cucumber > Create and delete orders > Create and delete orders - Try to delete an order that doesn't exist > Create and delete orders - Try to delete an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Create and delete orders - Try to delete an order that doesn't exist - Examples - Example #1.1 PASSED
 
 CucumberTestRunner > Cucumber > Create and delete orders > Create and delete orders - Try to delete an order that doesn't exist > Create and delete orders - Try to delete an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Create and delete orders - Try to delete an order that doesn't exist - Examples - Example #1.2 STANDARD_OUT
 
@@ -516,18 +510,12 @@ CucumberTestRunner > Cucumber > Create and delete orders > Create and delete ord
         | b     | Eggs                | 1        |
         | b     | Chicken noodle soup | 3        |
         | d     | Chicken noodle soup | 5        |
-      [31mWhen [0m[31mthe user attempts to delete the non-existent order with order number [0m[31m[1m123456789[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_delete_the_non_existent_order_with_order_number(java.lang.Integer)[0m
-          [31mjava.lang.IllegalArgumentException: Order #123456789 not found.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.findOrderByNumber(OrderController.java:89)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.deleteOrder(OrderController.java:44)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_delete_the_non_existent_order_with_order_number(OrderStepDefinitions.java:137)
-          	at ✽.the user attempts to delete the non-existent order with order number 123456789(classpath:CreateDeleteOrder.feature:77)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no order with number \"123456789\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno order shall exist with order number [0m[36m[1m123456789[0m                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.no_order_shall_exist_with_order_number(java.lang.Integer)[0m
-      [36mAnd [0m[36mthe total number of orders shall be [0m[36m[1m4[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
+      [32mWhen [0m[32mthe user attempts to delete the non-existent order with order number [0m[32m[1m123456789[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_delete_the_non_existent_order_with_order_number(java.lang.Integer)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no order with number \"123456789\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno order shall exist with order number [0m[32m[1m123456789[0m                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.no_order_shall_exist_with_order_number(java.lang.Integer)[0m
+      [32mAnd [0m[32mthe total number of orders shall be [0m[32m[1m4[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Create and delete orders > Create and delete orders - Try to delete an order that doesn't exist > Create and delete orders - Try to delete an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Create and delete orders - Try to delete an order that doesn't exist - Examples - Example #1.2 FAILED
-    java.lang.IllegalArgumentException at OrderController.java:89
+CucumberTestRunner > Cucumber > Create and delete orders > Create and delete orders - Try to delete an order that doesn't exist > Create and delete orders - Try to delete an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Create and delete orders - Try to delete an order that doesn't exist - Examples - Example #1.2 PASSED
 
 CucumberTestRunner > Cucumber > Create and delete orders > Create and delete orders - Try to delete an order that's already been placed > Create and delete orders - Try to delete an order that's already been placed - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Create and delete orders - Try to delete an order that's already been placed - Examples - Example #1.1 STANDARD_OUT
 
@@ -694,18 +682,12 @@ CucumberTestRunner > Cucumber > Create and delete shipments > Create and delete 
         | b  | NULL        |
         | c  | 2025-02-24  |
         | d  | 2025-01-01  |
-      [31mWhen [0m[31mthe manager attempts to delete the non-existent shipment with shipment number [0m[31m[1m9999999[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_delete_the_non_existent_shipment_with_shipment_number(java.lang.Integer)[0m
-          [31mjava.lang.IllegalArgumentException: Shipment number '9999999' not found.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.findShipment(ShipmentController.java:73)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.deleteShipment(ShipmentController.java:17)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_delete_the_non_existent_shipment_with_shipment_number(ShipmentStepDefinitions.java:104)
-          	at ✽.the manager attempts to delete the non-existent shipment with shipment number 9999999(classpath:CreateDeleteShipment.feature:37)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no shipment with number \"9999999\""[0m       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno shipment shall exist with shipment number [0m[36m[1m9999999[0m                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.no_shipment_shall_exist_with_shipment_number(java.lang.Integer)[0m
-      [36mAnd [0m[36mthe total number of shipments shall be [0m[36m[1m4[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_total_number_of_shipments_shall_be(java.lang.Integer)[0m
+      [32mWhen [0m[32mthe manager attempts to delete the non-existent shipment with shipment number [0m[32m[1m9999999[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_delete_the_non_existent_shipment_with_shipment_number(java.lang.Integer)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no shipment with number \"9999999\""[0m       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno shipment shall exist with shipment number [0m[32m[1m9999999[0m                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.no_shipment_shall_exist_with_shipment_number(java.lang.Integer)[0m
+      [32mAnd [0m[32mthe total number of shipments shall be [0m[32m[1m4[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_total_number_of_shipments_shall_be(java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Create and delete shipments > Create and delete shipments - Try to delete a shipment that doesn't exist > Create and delete shipments - Try to delete a shipment that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Create and delete shipments - Try to delete a shipment that doesn't exist - Examples - Example #1.1 FAILED
-    java.lang.IllegalArgumentException at ShipmentController.java:73
+CucumberTestRunner > Cucumber > Create and delete shipments > Create and delete shipments - Try to delete a shipment that doesn't exist > Create and delete shipments - Try to delete a shipment that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Create and delete shipments - Try to delete a shipment that doesn't exist - Examples - Example #1.1 PASSED
 
 CucumberTestRunner > Cucumber > Create and delete shipments > Create and delete shipments - Try to delete a shipment that doesn't exist > Create and delete shipments - Try to delete a shipment that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Create and delete shipments - Try to delete a shipment that doesn't exist - Examples - Example #1.2 STANDARD_OUT
 
@@ -720,18 +702,12 @@ CucumberTestRunner > Cucumber > Create and delete shipments > Create and delete 
         | b  | NULL        |
         | c  | 2025-02-24  |
         | d  | 2025-01-01  |
-      [31mWhen [0m[31mthe manager attempts to delete the non-existent shipment with shipment number [0m[31m[1m123456789[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_delete_the_non_existent_shipment_with_shipment_number(java.lang.Integer)[0m
-          [31mjava.lang.IllegalArgumentException: Shipment number '123456789' not found.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.findShipment(ShipmentController.java:73)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.deleteShipment(ShipmentController.java:17)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_delete_the_non_existent_shipment_with_shipment_number(ShipmentStepDefinitions.java:104)
-          	at ✽.the manager attempts to delete the non-existent shipment with shipment number 123456789(classpath:CreateDeleteShipment.feature:37)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no shipment with number \"123456789\""[0m       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno shipment shall exist with shipment number [0m[36m[1m123456789[0m                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.no_shipment_shall_exist_with_shipment_number(java.lang.Integer)[0m
-      [36mAnd [0m[36mthe total number of shipments shall be [0m[36m[1m4[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_total_number_of_shipments_shall_be(java.lang.Integer)[0m
+      [32mWhen [0m[32mthe manager attempts to delete the non-existent shipment with shipment number [0m[32m[1m123456789[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_delete_the_non_existent_shipment_with_shipment_number(java.lang.Integer)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no shipment with number \"123456789\""[0m       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno shipment shall exist with shipment number [0m[32m[1m123456789[0m                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.no_shipment_shall_exist_with_shipment_number(java.lang.Integer)[0m
+      [32mAnd [0m[32mthe total number of shipments shall be [0m[32m[1m4[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_total_number_of_shipments_shall_be(java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Create and delete shipments > Create and delete shipments - Try to delete a shipment that doesn't exist > Create and delete shipments - Try to delete a shipment that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Create and delete shipments - Try to delete a shipment that doesn't exist - Examples - Example #1.2 FAILED
-    java.lang.IllegalArgumentException at ShipmentController.java:73
+CucumberTestRunner > Cucumber > Create and delete shipments > Create and delete shipments - Try to delete a shipment that doesn't exist > Create and delete shipments - Try to delete a shipment that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Create and delete shipments - Try to delete a shipment that doesn't exist - Examples - Example #1.2 PASSED
 
 CucumberTestRunner > Cucumber > Create and delete shipments > Create and delete shipments - Try to delete a shipment that's already been ordered > Create and delete shipments - Try to delete a shipment that's already been ordered - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Create and delete shipments - Try to delete a shipment that's already been ordered - Examples - Example #1.1 STANDARD_OUT
 
@@ -3423,18 +3399,12 @@ CucumberTestRunner > Cucumber > Update order > Update order - Try to add item to
         | b     | Eggs                | 1        |
         | b     | Chicken noodle soup | 3        |
         | d     | Chicken noodle soup | 5        |
-      [31mWhen [0m[31mthe user attempts to add item [0m[31m[1m"Eggs"[0m[31m to the non-existent order with order number [0m[31m[1m9999999[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_non_existent_order_with_order_number(java.lang.String,java.lang.Integer)[0m
-          [31mjava.lang.IllegalArgumentException: Order #9999999 not found.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.findOrderByNumber(OrderController.java:89)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.addItemToOrder(OrderController.java:56)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_non_existent_order_with_order_number(OrderStepDefinitions.java:161)
-          	at ✽.the user attempts to add item "Eggs" to the non-existent order with order number 9999999(classpath:UpdateOrder.feature:45)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no order with number \"9999999\""[0m             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno order shall exist with order number [0m[36m[1m9999999[0m                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.no_order_shall_exist_with_order_number(java.lang.Integer)[0m
-      [36mAnd [0m[36mthe total number of orders shall be [0m[36m[1m4[0m                                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
+      [32mWhen [0m[32mthe user attempts to add item [0m[32m[1m"Eggs"[0m[32m to the non-existent order with order number [0m[32m[1m9999999[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_non_existent_order_with_order_number(java.lang.String,java.lang.Integer)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no order with number \"9999999\""[0m             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno order shall exist with order number [0m[32m[1m9999999[0m                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.no_order_shall_exist_with_order_number(java.lang.Integer)[0m
+      [32mAnd [0m[32mthe total number of orders shall be [0m[32m[1m4[0m                                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update order > Update order - Try to add item to an order that doesn't exist > Update order - Try to add item to an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to add item to an order that doesn't exist - Examples - Example #1.1 FAILED
-    java.lang.IllegalArgumentException at OrderController.java:89
+CucumberTestRunner > Cucumber > Update order > Update order - Try to add item to an order that doesn't exist > Update order - Try to add item to an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to add item to an order that doesn't exist - Examples - Example #1.1 PASSED
 
 CucumberTestRunner > Cucumber > Update order > Update order - Try to add item to an order that doesn't exist > Update order - Try to add item to an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to add item to an order that doesn't exist - Examples - Example #1.2 STANDARD_OUT
 
@@ -3460,18 +3430,12 @@ CucumberTestRunner > Cucumber > Update order > Update order - Try to add item to
         | b     | Eggs                | 1        |
         | b     | Chicken noodle soup | 3        |
         | d     | Chicken noodle soup | 5        |
-      [31mWhen [0m[31mthe user attempts to add item [0m[31m[1m"Chicken noodle soup"[0m[31m to the non-existent order with order number [0m[31m[1m123456789[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_non_existent_order_with_order_number(java.lang.String,java.lang.Integer)[0m
-          [31mjava.lang.IllegalArgumentException: Order #123456789 not found.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.findOrderByNumber(OrderController.java:89)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.addItemToOrder(OrderController.java:56)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_non_existent_order_with_order_number(OrderStepDefinitions.java:161)
-          	at ✽.the user attempts to add item "Chicken noodle soup" to the non-existent order with order number 123456789(classpath:UpdateOrder.feature:45)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no order with number \"123456789\""[0m                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno order shall exist with order number [0m[36m[1m123456789[0m                                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.no_order_shall_exist_with_order_number(java.lang.Integer)[0m
-      [36mAnd [0m[36mthe total number of orders shall be [0m[36m[1m4[0m                                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
+      [32mWhen [0m[32mthe user attempts to add item [0m[32m[1m"Chicken noodle soup"[0m[32m to the non-existent order with order number [0m[32m[1m123456789[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_non_existent_order_with_order_number(java.lang.String,java.lang.Integer)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no order with number \"123456789\""[0m                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno order shall exist with order number [0m[32m[1m123456789[0m                                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.no_order_shall_exist_with_order_number(java.lang.Integer)[0m
+      [32mAnd [0m[32mthe total number of orders shall be [0m[32m[1m4[0m                                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update order > Update order - Try to add item to an order that doesn't exist > Update order - Try to add item to an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to add item to an order that doesn't exist - Examples - Example #1.2 FAILED
-    java.lang.IllegalArgumentException at OrderController.java:89
+CucumberTestRunner > Cucumber > Update order > Update order - Try to add item to an order that doesn't exist > Update order - Try to add item to an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to add item to an order that doesn't exist - Examples - Example #1.2 PASSED
 
 CucumberTestRunner > Cucumber > Update order > Update order - Try to add item that doesn't exist to an order > Update order - Try to add item that doesn't exist to an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to add item that doesn't exist to an order - Examples - Example #1.1 STANDARD_OUT
 
@@ -3497,18 +3461,13 @@ CucumberTestRunner > Cucumber > Update order > Update order - Try to add item th
         | b     | Eggs                | 1        |
         | b     | Chicken noodle soup | 3        |
         | d     | Chicken noodle soup | 5        |
-      [31mWhen [0m[31mthe user attempts to add item [0m[31m[1m"Unicorn steak"[0m[31m to the order with ID [0m[31m[1m"a"[0m       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_order_with_id(java.lang.String,java.lang.String)[0m
-          [31mjava.lang.IllegalArgumentException: Item 'Unicorn steak' not found.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.addItemToOrder(OrderController.java:61)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_order_with_id(OrderStepDefinitions.java:150)
-          	at ✽.the user attempts to add item "Unicorn steak" to the order with ID "a"(classpath:UpdateOrder.feature:56)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no item called \"Unicorn steak\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno item shall exist with name [0m[36m[1m"Unicorn steak"[0m                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.no_item_shall_exist_with_name(java.lang.String)[0m
-      [36mAnd [0m[36mthe order with ID [0m[36m[1m"a"[0m[36m shall not include any items called [0m[36m[1m"Unicorn steak"[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
-      [36mAnd [0m[36mthe order with ID [0m[36m[1m"a"[0m[36m shall include [0m[36m[1m1[0m[36m distinct items[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
+      [32mWhen [0m[32mthe user attempts to add item [0m[32m[1m"Unicorn steak"[0m[32m to the order with ID [0m[32m[1m"a"[0m       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_order_with_id(java.lang.String,java.lang.String)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no item called \"Unicorn steak\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno item shall exist with name [0m[32m[1m"Unicorn steak"[0m                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.no_item_shall_exist_with_name(java.lang.String)[0m
+      [32mAnd [0m[32mthe order with ID [0m[32m[1m"a"[0m[32m shall not include any items called [0m[32m[1m"Unicorn steak"[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
+      [32mAnd [0m[32mthe order with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update order > Update order - Try to add item that doesn't exist to an order > Update order - Try to add item that doesn't exist to an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to add item that doesn't exist to an order - Examples - Example #1.1 FAILED
-    java.lang.IllegalArgumentException at OrderController.java:61
+CucumberTestRunner > Cucumber > Update order > Update order - Try to add item that doesn't exist to an order > Update order - Try to add item that doesn't exist to an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to add item that doesn't exist to an order - Examples - Example #1.1 PASSED
 
 CucumberTestRunner > Cucumber > Update order > Update order - Try to add item that doesn't exist to an order > Update order - Try to add item that doesn't exist to an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to add item that doesn't exist to an order - Examples - Example #1.2 STANDARD_OUT
 
@@ -3534,18 +3493,22 @@ CucumberTestRunner > Cucumber > Update order > Update order - Try to add item th
         | b     | Eggs                | 1        |
         | b     | Chicken noodle soup | 3        |
         | d     | Chicken noodle soup | 5        |
-      [31mWhen [0m[31mthe user attempts to add item [0m[31m[1m"Dragon tail"[0m[31m to the order with ID [0m[31m[1m"c"[0m       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_order_with_id(java.lang.String,java.lang.String)[0m
-          [31mjava.lang.IllegalArgumentException: Item 'Dragon tail' not found.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.addItemToOrder(OrderController.java:61)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_order_with_id(OrderStepDefinitions.java:150)
-          	at ✽.the user attempts to add item "Dragon tail" to the order with ID "c"(classpath:UpdateOrder.feature:56)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no item called \"Dragon tail\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno item shall exist with name [0m[36m[1m"Dragon tail"[0m                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.no_item_shall_exist_with_name(java.lang.String)[0m
-      [36mAnd [0m[36mthe order with ID [0m[36m[1m"c"[0m[36m shall not include any items called [0m[36m[1m"Dragon tail"[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
+      [32mWhen [0m[32mthe user attempts to add item [0m[32m[1m"Dragon tail"[0m[32m to the order with ID [0m[32m[1m"c"[0m       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_order_with_id(java.lang.String,java.lang.String)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no item called \"Dragon tail\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno item shall exist with name [0m[32m[1m"Dragon tail"[0m                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.no_item_shall_exist_with_name(java.lang.String)[0m
+      [31mAnd [0m[31mthe order with ID [0m[31m[1m"c"[0m[31m shall not include any items called [0m[31m[1m"Dragon tail"[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
+          [31morg.opentest4j.AssertionFailedError: Order with ID c does not exist. ==> expected: not <null>
+          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+          	at org.junit.jupiter.api.AssertNotNull.failNull(AssertNotNull.java:49)
+          	at org.junit.jupiter.api.AssertNotNull.assertNotNull(AssertNotNull.java:35)
+          	at org.junit.jupiter.api.Assertions.assertNotNull(Assertions.java:312)
+          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(OrderStepDefinitions.java:307)
+          	at ✽.the order with ID "c" shall not include any items called "Dragon tail"(classpath:UpdateOrder.feature:59)[0m
       [36mAnd [0m[36mthe order with ID [0m[36m[1m"c"[0m[36m shall include [0m[36m[1m0[0m[36m distinct items[0m                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
 CucumberTestRunner > Cucumber > Update order > Update order - Try to add item that doesn't exist to an order > Update order - Try to add item that doesn't exist to an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to add item that doesn't exist to an order - Examples - Example #1.2 FAILED
-    java.lang.IllegalArgumentException at OrderController.java:61
+    org.opentest4j.AssertionFailedError at OrderStepDefinitions.java:307
 
 CucumberTestRunner > Cucumber > Update order > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to add an item to an order that already contains that item STANDARD_OUT
 
@@ -3575,7 +3538,7 @@ CucumberTestRunner > Cucumber > Update order > ca.mcgill.ecse.grocerymanagements
           [31mjava.lang.RuntimeException: Unable to create orderItem due to item. See https://manual.umple.org?RE002ViolationofAssociationMultiplicity.html
           	at ca.mcgill.ecse.grocerymanagementsystem.model.OrderItem.<init>(OrderItem.java:51)
           	at ca.mcgill.ecse.grocerymanagementsystem.model.Order.addOrderItem(Order.java:176)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.addItemToOrder(OrderController.java:65)
+          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.addItemToOrder(OrderController.java:69)
           	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_order_with_id(OrderStepDefinitions.java:150)
           	at ✽.the user attempts to add item "Eggs" to the order with ID "a"(classpath:UpdateOrder.feature:68)[0m
       [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"order already includes item \"Eggs\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
@@ -3782,18 +3745,12 @@ CucumberTestRunner > Cucumber > Update order > Update order - Try to update quan
         | b     | Eggs                | 1        |
         | b     | Chicken noodle soup | 3        |
         | d     | Chicken noodle soup | 5        |
-      [31mWhen [0m[31mthe user attempts to set the quantity of item [0m[31m[1m"Eggs"[0m[31m in the non-existent order [0m[31m[1m9999999[0m[31m to [0m[31m[1m2[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_set_the_quantity_of_item_in_the_nonexistent_order_to(java.lang.String,int,int)[0m
-          [31mjava.lang.IllegalArgumentException: Order #9999999 not found.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.findOrderByNumber(OrderController.java:89)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.updateQuantityInOrder(OrderController.java:70)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_set_the_quantity_of_item_in_the_nonexistent_order_to(OrderStepDefinitions.java:185)
-          	at ✽.the user attempts to set the quantity of item "Eggs" in the non-existent order 9999999 to 2(classpath:UpdateOrder.feature:98)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no order with number \"9999999\""[0m                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno order shall exist with order number [0m[36m[1m9999999[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.no_order_shall_exist_with_order_number(java.lang.Integer)[0m
-      [36mAnd [0m[36mthe total number of orders shall be [0m[36m[1m4[0m                                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
+      [32mWhen [0m[32mthe user attempts to set the quantity of item [0m[32m[1m"Eggs"[0m[32m in the non-existent order [0m[32m[1m9999999[0m[32m to [0m[32m[1m2[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_set_the_quantity_of_item_in_the_nonexistent_order_to(java.lang.String,int,int)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no order with number \"9999999\""[0m                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno order shall exist with order number [0m[32m[1m9999999[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.no_order_shall_exist_with_order_number(java.lang.Integer)[0m
+      [32mAnd [0m[32mthe total number of orders shall be [0m[32m[1m4[0m                                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update order > Update order - Try to update quantity of item in an order that doesn't exist > Update order - Try to update quantity of item in an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to update quantity of item in an order that doesn't exist - Examples - Example #1.1 FAILED
-    java.lang.IllegalArgumentException at OrderController.java:89
+CucumberTestRunner > Cucumber > Update order > Update order - Try to update quantity of item in an order that doesn't exist > Update order - Try to update quantity of item in an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to update quantity of item in an order that doesn't exist - Examples - Example #1.1 PASSED
 
 CucumberTestRunner > Cucumber > Update order > Update order - Try to update quantity of item in an order that doesn't exist > Update order - Try to update quantity of item in an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to update quantity of item in an order that doesn't exist - Examples - Example #1.2 STANDARD_OUT
 
@@ -3819,18 +3776,12 @@ CucumberTestRunner > Cucumber > Update order > Update order - Try to update quan
         | b     | Eggs                | 1        |
         | b     | Chicken noodle soup | 3        |
         | d     | Chicken noodle soup | 5        |
-      [31mWhen [0m[31mthe user attempts to set the quantity of item [0m[31m[1m"Chicken noodle soup"[0m[31m in the non-existent order [0m[31m[1m123456789[0m[31m to [0m[31m[1m3[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_set_the_quantity_of_item_in_the_nonexistent_order_to(java.lang.String,int,int)[0m
-          [31mjava.lang.IllegalArgumentException: Order #123456789 not found.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.findOrderByNumber(OrderController.java:89)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.updateQuantityInOrder(OrderController.java:70)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_set_the_quantity_of_item_in_the_nonexistent_order_to(OrderStepDefinitions.java:185)
-          	at ✽.the user attempts to set the quantity of item "Chicken noodle soup" in the non-existent order 123456789 to 3(classpath:UpdateOrder.feature:98)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no order with number \"123456789\""[0m                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno order shall exist with order number [0m[36m[1m123456789[0m                                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.no_order_shall_exist_with_order_number(java.lang.Integer)[0m
-      [36mAnd [0m[36mthe total number of orders shall be [0m[36m[1m4[0m                                                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
+      [32mWhen [0m[32mthe user attempts to set the quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m in the non-existent order [0m[32m[1m123456789[0m[32m to [0m[32m[1m3[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_set_the_quantity_of_item_in_the_nonexistent_order_to(java.lang.String,int,int)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no order with number \"123456789\""[0m                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno order shall exist with order number [0m[32m[1m123456789[0m                                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.no_order_shall_exist_with_order_number(java.lang.Integer)[0m
+      [32mAnd [0m[32mthe total number of orders shall be [0m[32m[1m4[0m                                                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update order > Update order - Try to update quantity of item in an order that doesn't exist > Update order - Try to update quantity of item in an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to update quantity of item in an order that doesn't exist - Examples - Example #1.2 FAILED
-    java.lang.IllegalArgumentException at OrderController.java:89
+CucumberTestRunner > Cucumber > Update order > Update order - Try to update quantity of item in an order that doesn't exist > Update order - Try to update quantity of item in an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to update quantity of item in an order that doesn't exist - Examples - Example #1.2 PASSED
 
 CucumberTestRunner > Cucumber > Update order > Update order - Update quantity of item when order doesn't contain that item > Update order - Update quantity of item when order doesn't contain that item - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Update quantity of item when order doesn't contain that item - Examples - Example #1.1 STANDARD_OUT
 
@@ -3856,18 +3807,12 @@ CucumberTestRunner > Cucumber > Update order > Update order - Update quantity of
         | b     | Eggs                | 1        |
         | b     | Chicken noodle soup | 3        |
         | d     | Chicken noodle soup | 5        |
-      [31mWhen [0m[31mthe user attempts to set the quantity of item [0m[31m[1m"Dragon tail"[0m[31m in the order with ID [0m[31m[1m"a"[0m[31m to [0m[31m[1m2[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_set_the_quantity_of_item_in_the_order_with_id_to(java.lang.String,java.lang.String,int)[0m
-          [31mjava.lang.IllegalArgumentException: Item Dragon tail not found in order.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.findOrderItem(OrderController.java:99)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.updateQuantityInOrder(OrderController.java:72)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_set_the_quantity_of_item_in_the_order_with_id_to(OrderStepDefinitions.java:174)
-          	at ✽.the user attempts to set the quantity of item "Dragon tail" in the order with ID "a" to 2(classpath:UpdateOrder.feature:109)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no item called \"Dragon tail\""[0m                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mthe order with ID [0m[36m[1m"a"[0m[36m shall not include any items called [0m[36m[1m"Dragon tail"[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
-      [36mAnd [0m[36mthe order with ID [0m[36m[1m"a"[0m[36m shall include [0m[36m[1m1[0m[36m distinct items[0m                                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
+      [32mWhen [0m[32mthe user attempts to set the quantity of item [0m[32m[1m"Dragon tail"[0m[32m in the order with ID [0m[32m[1m"a"[0m[32m to [0m[32m[1m2[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_set_the_quantity_of_item_in_the_order_with_id_to(java.lang.String,java.lang.String,int)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no item called \"Dragon tail\""[0m                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mthe order with ID [0m[32m[1m"a"[0m[32m shall not include any items called [0m[32m[1m"Dragon tail"[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
+      [32mAnd [0m[32mthe order with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update order > Update order - Update quantity of item when order doesn't contain that item > Update order - Update quantity of item when order doesn't contain that item - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Update quantity of item when order doesn't contain that item - Examples - Example #1.1 FAILED
-    java.lang.IllegalArgumentException at OrderController.java:99
+CucumberTestRunner > Cucumber > Update order > Update order - Update quantity of item when order doesn't contain that item > Update order - Update quantity of item when order doesn't contain that item - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Update quantity of item when order doesn't contain that item - Examples - Example #1.1 PASSED
 
 CucumberTestRunner > Cucumber > Update order > Update order - Update quantity of item when order doesn't contain that item > Update order - Update quantity of item when order doesn't contain that item - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Update quantity of item when order doesn't contain that item - Examples - Example #1.2 STANDARD_OUT
 
@@ -3893,18 +3838,21 @@ CucumberTestRunner > Cucumber > Update order > Update order - Update quantity of
         | b     | Eggs                | 1        |
         | b     | Chicken noodle soup | 3        |
         | d     | Chicken noodle soup | 5        |
-      [31mWhen [0m[31mthe user attempts to set the quantity of item [0m[31m[1m"Eggs"[0m[31m in the order with ID [0m[31m[1m"c"[0m[31m to [0m[31m[1m1[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_set_the_quantity_of_item_in_the_order_with_id_to(java.lang.String,java.lang.String,int)[0m
-          [31mjava.lang.IllegalArgumentException: Item Eggs not found in order.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.findOrderItem(OrderController.java:99)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.updateQuantityInOrder(OrderController.java:72)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_set_the_quantity_of_item_in_the_order_with_id_to(OrderStepDefinitions.java:174)
-          	at ✽.the user attempts to set the quantity of item "Eggs" in the order with ID "c" to 1(classpath:UpdateOrder.feature:109)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"order does not include item \"Eggs\""[0m            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mthe order with ID [0m[36m[1m"c"[0m[36m shall not include any items called [0m[36m[1m"Eggs"[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
+      [32mWhen [0m[32mthe user attempts to set the quantity of item [0m[32m[1m"Eggs"[0m[32m in the order with ID [0m[32m[1m"c"[0m[32m to [0m[32m[1m1[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_set_the_quantity_of_item_in_the_order_with_id_to(java.lang.String,java.lang.String,int)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"order does not include item \"Eggs\""[0m            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [31mAnd [0m[31mthe order with ID [0m[31m[1m"c"[0m[31m shall not include any items called [0m[31m[1m"Eggs"[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
+          [31morg.opentest4j.AssertionFailedError: Order with ID c does not exist. ==> expected: not <null>
+          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+          	at org.junit.jupiter.api.AssertNotNull.failNull(AssertNotNull.java:49)
+          	at org.junit.jupiter.api.AssertNotNull.assertNotNull(AssertNotNull.java:35)
+          	at org.junit.jupiter.api.Assertions.assertNotNull(Assertions.java:312)
+          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(OrderStepDefinitions.java:307)
+          	at ✽.the order with ID "c" shall not include any items called "Eggs"(classpath:UpdateOrder.feature:111)[0m
       [36mAnd [0m[36mthe order with ID [0m[36m[1m"c"[0m[36m shall include [0m[36m[1m0[0m[36m distinct items[0m                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
 CucumberTestRunner > Cucumber > Update order > Update order - Update quantity of item when order doesn't contain that item > Update order - Update quantity of item when order doesn't contain that item - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Update quantity of item when order doesn't contain that item - Examples - Example #1.2 FAILED
-    java.lang.IllegalArgumentException at OrderController.java:99
+    org.opentest4j.AssertionFailedError at OrderStepDefinitions.java:307
 
 CucumberTestRunner > Cucumber > Update order > Update order - Unsuccessfully update quantity of item in order > Update order - Unsuccessfully update quantity of item in order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Unsuccessfully update quantity of item in order - Examples - Example #1.1 STANDARD_OUT
 
@@ -4093,12 +4041,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 30
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@192f2f27[shipmentNumber:30]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@f9b7332[shipmentNumber:30]
       dateOrdered=null
-      groceryManagementSystem = 8a589a2
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@192f2f27[shipmentNumber:30]
+      groceryManagementSystem = 74cec793
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@f9b7332[shipmentNumber:30]
       dateOrdered=null
-      groceryManagementSystem = 8a589a2
+      groceryManagementSystem = 74cec793
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Chicken noodle soup"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
     found item Chicken noodle soup
@@ -4133,12 +4081,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id c
     from hash map, the ship number for id c is 36
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@6bab2585[shipmentNumber:36]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@11acdc30[shipmentNumber:36]
       dateOrdered=null
-      groceryManagementSystem = 74bdc168
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@6bab2585[shipmentNumber:36]
+      groceryManagementSystem = 770d4269
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@11acdc30[shipmentNumber:36]
       dateOrdered=null
-      groceryManagementSystem = 74bdc168
+      groceryManagementSystem = 770d4269
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Eggs"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -4172,12 +4120,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id c
     from hash map, the ship number for id c is 40
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@644c78d4[shipmentNumber:40]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@4a8ab068[shipmentNumber:40]
       dateOrdered=null
-      groceryManagementSystem = 532a02d9
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@644c78d4[shipmentNumber:40]
+      groceryManagementSystem = 1922e6d
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@4a8ab068[shipmentNumber:40]
       dateOrdered=null
-      groceryManagementSystem = 532a02d9
+      groceryManagementSystem = 1922e6d
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Chicken noodle soup"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Chicken noodle soup
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -4207,18 +4155,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to add i
         | b        | Eggs                | 100      |
         | b        | Chicken noodle soup | 150      |
         | d        | Chicken noodle soup | 50       |
-      [31mWhen [0m[31mthe user attempts to add item [0m[31m[1m"Eggs"[0m[31m to the non-existent shipment with number [0m[31m[1m9999999[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_user_attempts_to_add_item_to_the_non_existent_shipment_with_number(java.lang.String,java.lang.Integer)[0m
-          [31mjava.lang.IllegalArgumentException: Shipment number '9999999' not found.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.findShipment(ShipmentController.java:73)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.addItemToShipment(ShipmentController.java:24)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_user_attempts_to_add_item_to_the_non_existent_shipment_with_number(ShipmentStepDefinitions.java:124)
-          	at ✽.the user attempts to add item "Eggs" to the non-existent shipment with number 9999999(classpath:UpdateShipment.feature:40)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no shipment with number \"9999999\""[0m       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno shipment shall exist with number [0m[36m[1m9999999[0m                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.no_shipment_shall_exist_with_number(java.lang.Integer)[0m
-      [36mAnd [0m[36mthe total number of shipments shall be [0m[36m[1m4[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_total_number_of_shipments_shall_be(java.lang.Integer)[0m
+      [32mWhen [0m[32mthe user attempts to add item [0m[32m[1m"Eggs"[0m[32m to the non-existent shipment with number [0m[32m[1m9999999[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_user_attempts_to_add_item_to_the_non_existent_shipment_with_number(java.lang.String,java.lang.Integer)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no shipment with number \"9999999\""[0m       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno shipment shall exist with number [0m[32m[1m9999999[0m                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.no_shipment_shall_exist_with_number(java.lang.Integer)[0m
+      [32mAnd [0m[32mthe total number of shipments shall be [0m[32m[1m4[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_total_number_of_shipments_shall_be(java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to add item to a shipment that doesn't exist > Update shipment - Try to add item to a shipment that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to add item to a shipment that doesn't exist - Examples - Example #1.1 FAILED
-    java.lang.IllegalArgumentException at ShipmentController.java:73
+CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to add item to a shipment that doesn't exist > Update shipment - Try to add item to a shipment that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to add item to a shipment that doesn't exist - Examples - Example #1.1 PASSED
 
 CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to add item to a shipment that doesn't exist > Update shipment - Try to add item to a shipment that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to add item to a shipment that doesn't exist - Examples - Example #1.2 STANDARD_OUT
 
@@ -4243,18 +4185,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to add i
         | b        | Eggs                | 100      |
         | b        | Chicken noodle soup | 150      |
         | d        | Chicken noodle soup | 50       |
-      [31mWhen [0m[31mthe user attempts to add item [0m[31m[1m"Chicken noodle soup"[0m[31m to the non-existent shipment with number [0m[31m[1m123456789[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_user_attempts_to_add_item_to_the_non_existent_shipment_with_number(java.lang.String,java.lang.Integer)[0m
-          [31mjava.lang.IllegalArgumentException: Shipment number '123456789' not found.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.findShipment(ShipmentController.java:73)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.addItemToShipment(ShipmentController.java:24)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_user_attempts_to_add_item_to_the_non_existent_shipment_with_number(ShipmentStepDefinitions.java:124)
-          	at ✽.the user attempts to add item "Chicken noodle soup" to the non-existent shipment with number 123456789(classpath:UpdateShipment.feature:40)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no shipment with number \"123456789\""[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno shipment shall exist with number [0m[36m[1m123456789[0m                                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.no_shipment_shall_exist_with_number(java.lang.Integer)[0m
-      [36mAnd [0m[36mthe total number of shipments shall be [0m[36m[1m4[0m                                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_total_number_of_shipments_shall_be(java.lang.Integer)[0m
+      [32mWhen [0m[32mthe user attempts to add item [0m[32m[1m"Chicken noodle soup"[0m[32m to the non-existent shipment with number [0m[32m[1m123456789[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_user_attempts_to_add_item_to_the_non_existent_shipment_with_number(java.lang.String,java.lang.Integer)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no shipment with number \"123456789\""[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno shipment shall exist with number [0m[32m[1m123456789[0m                                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.no_shipment_shall_exist_with_number(java.lang.Integer)[0m
+      [32mAnd [0m[32mthe total number of shipments shall be [0m[32m[1m4[0m                                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_total_number_of_shipments_shall_be(java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to add item to a shipment that doesn't exist > Update shipment - Try to add item to a shipment that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to add item to a shipment that doesn't exist - Examples - Example #1.2 FAILED
-    java.lang.IllegalArgumentException at ShipmentController.java:73
+CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to add item to a shipment that doesn't exist > Update shipment - Try to add item to a shipment that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to add item to a shipment that doesn't exist - Examples - Example #1.2 PASSED
 
 CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to add item that doesn't exist to a shipment > Update shipment - Try to add item that doesn't exist to a shipment - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to add item that doesn't exist to a shipment - Examples - Example #1.1 STANDARD_OUT
 
@@ -4279,18 +4215,14 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to add i
         | b        | Eggs                | 100      |
         | b        | Chicken noodle soup | 150      |
         | d        | Chicken noodle soup | 50       |
-      [31mWhen [0m[31mthe manager attempts to add item [0m[31m[1m"Unicorn steak"[0m[31m to the shipment with ID [0m[31m[1m"a"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_add_item_to_the_shipment_with_id(java.lang.String,java.lang.String)[0m
-          [31mjava.lang.IllegalArgumentException: Item 'Unicorn steak' was not found
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.addItemToShipment(ShipmentController.java:37)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_add_item_to_the_shipment_with_id(ShipmentStepDefinitions.java:115)
-          	at ✽.the manager attempts to add item "Unicorn steak" to the shipment with ID "a"(classpath:UpdateShipment.feature:51)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no item called \"Unicorn steak\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno item shall exist with name [0m[36m[1m"Unicorn steak"[0m                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.no_item_shall_exist_with_name(java.lang.String)[0m
-      [36mAnd [0m[36mthe shipment with ID [0m[36m[1m"a"[0m[36m shall not include any items called [0m[36m[1m"Unicorn steak"[0m   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
-      [36mAnd [0m[36mthe shipment with ID [0m[36m[1m"a"[0m[36m shall include [0m[36m[1m1[0m[36m distinct items[0m                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
+      [32mWhen [0m[32mthe manager attempts to add item [0m[32m[1m"Unicorn steak"[0m[32m to the shipment with ID [0m[32m[1m"a"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_add_item_to_the_shipment_with_id(java.lang.String,java.lang.String)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no item called \"Unicorn steak\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno item shall exist with name [0m[32m[1m"Unicorn steak"[0m                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.no_item_shall_exist_with_name(java.lang.String)[0m
+      [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall not include any items called [0m[32m[1m"Unicorn steak"[0m   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
+    found item Eggs
+      [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to add item that doesn't exist to a shipment > Update shipment - Try to add item that doesn't exist to a shipment - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to add item that doesn't exist to a shipment - Examples - Example #1.1 FAILED
-    java.lang.IllegalArgumentException at ShipmentController.java:37
+CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to add item that doesn't exist to a shipment > Update shipment - Try to add item that doesn't exist to a shipment - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to add item that doesn't exist to a shipment - Examples - Example #1.1 PASSED
 
 CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to add item that doesn't exist to a shipment > Update shipment - Try to add item that doesn't exist to a shipment - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to add item that doesn't exist to a shipment - Examples - Example #1.2 STANDARD_OUT
 
@@ -4315,18 +4247,13 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to add i
         | b        | Eggs                | 100      |
         | b        | Chicken noodle soup | 150      |
         | d        | Chicken noodle soup | 50       |
-      [31mWhen [0m[31mthe manager attempts to add item [0m[31m[1m"Dragon tail"[0m[31m to the shipment with ID [0m[31m[1m"c"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_add_item_to_the_shipment_with_id(java.lang.String,java.lang.String)[0m
-          [31mjava.lang.IllegalArgumentException: Item 'Dragon tail' was not found
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.addItemToShipment(ShipmentController.java:37)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_add_item_to_the_shipment_with_id(ShipmentStepDefinitions.java:115)
-          	at ✽.the manager attempts to add item "Dragon tail" to the shipment with ID "c"(classpath:UpdateShipment.feature:51)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no item called \"Dragon tail\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno item shall exist with name [0m[36m[1m"Dragon tail"[0m                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.no_item_shall_exist_with_name(java.lang.String)[0m
-      [36mAnd [0m[36mthe shipment with ID [0m[36m[1m"c"[0m[36m shall not include any items called [0m[36m[1m"Dragon tail"[0m   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
-      [36mAnd [0m[36mthe shipment with ID [0m[36m[1m"c"[0m[36m shall include [0m[36m[1m0[0m[36m distinct items[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
+      [32mWhen [0m[32mthe manager attempts to add item [0m[32m[1m"Dragon tail"[0m[32m to the shipment with ID [0m[32m[1m"c"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_add_item_to_the_shipment_with_id(java.lang.String,java.lang.String)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no item called \"Dragon tail\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno item shall exist with name [0m[32m[1m"Dragon tail"[0m                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.no_item_shall_exist_with_name(java.lang.String)[0m
+      [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall not include any items called [0m[32m[1m"Dragon tail"[0m   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
+      [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m0[0m[32m distinct items[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to add item that doesn't exist to a shipment > Update shipment - Try to add item that doesn't exist to a shipment - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to add item that doesn't exist to a shipment - Examples - Example #1.2 FAILED
-    java.lang.IllegalArgumentException at ShipmentController.java:37
+CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to add item that doesn't exist to a shipment > Update shipment - Try to add item that doesn't exist to a shipment - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to add item that doesn't exist to a shipment - Examples - Example #1.2 PASSED
 
 CucumberTestRunner > Cucumber > Update shipment > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to add an item to a shipment that already contains that item STANDARD_OUT
 
@@ -4351,19 +4278,21 @@ CucumberTestRunner > Cucumber > Update shipment > ca.mcgill.ecse.grocerymanageme
         | b        | Eggs                | 100      |
         | b        | Chicken noodle soup | 150      |
         | d        | Chicken noodle soup | 50       |
-      [31mWhen [0m[31mthe manager attempts to add item [0m[31m[1m"Eggs"[0m[31m to the shipment with ID [0m[31m[1m"a"[0m        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_add_item_to_the_shipment_with_id(java.lang.String,java.lang.String)[0m
-          [31mjava.lang.RuntimeException: Unable to create shipmentItem due to item. See https://manual.umple.org?RE002ViolationofAssociationMultiplicity.html
-          	at ca.mcgill.ecse.grocerymanagementsystem.model.ShipmentItem.<init>(ShipmentItem.java:51)
-          	at ca.mcgill.ecse.grocerymanagementsystem.model.Shipment.addShipmentItem(Shipment.java:132)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.addItemToShipment(ShipmentController.java:40)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_add_item_to_the_shipment_with_id(ShipmentStepDefinitions.java:115)
-          	at ✽.the manager attempts to add item "Eggs" to the shipment with ID "a"(classpath:UpdateShipment.feature:63)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"shipment already includes item \"Eggs\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mthe shipment with ID [0m[36m[1m"a"[0m[36m shall include [0m[36m[1m200[0m[36m [0m[36m[1m"Eggs"[0m                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
-      [36mAnd [0m[36mthe shipment with ID [0m[36m[1m"a"[0m[36m shall include [0m[36m[1m1[0m[36m distinct item[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
+      [32mWhen [0m[32mthe manager attempts to add item [0m[32m[1m"Eggs"[0m[32m to the shipment with ID [0m[32m[1m"a"[0m        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_add_item_to_the_shipment_with_id(java.lang.String,java.lang.String)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"shipment already includes item \"Eggs\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+    looking for number with id a
+    from hash map, the ship number for id a is 58
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@76a82f33[shipmentNumber:58]
+      dateOrdered=null
+      groceryManagementSystem = 6bab2585
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@76a82f33[shipmentNumber:58]
+      dateOrdered=null
+      groceryManagementSystem = 6bab2585
+      [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m200[0m[32m [0m[32m[1m"Eggs"[0m                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
+    found item Eggs
+      [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update shipment > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to add an item to a shipment that already contains that item FAILED
-    java.lang.RuntimeException at ShipmentItem.java:51
+CucumberTestRunner > Cucumber > Update shipment > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to add an item to a shipment that already contains that item PASSED
 
 CucumberTestRunner > Cucumber > Update shipment > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to add an item to a shipment that's already been ordered STANDARD_OUT
 
@@ -4427,20 +4356,16 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
         | b        | Eggs                | 100      |
         | b        | Chicken noodle soup | 150      |
         | d        | Chicken noodle soup | 50       |
-    33333found shipment item ca.mcgill.ecse.grocerymanagementsystem.model.ShipmentItem@408eabef[quantity:200]
-      groceryManagementSystem = 4a067c25
-      shipment = a77614d
-      item = 4fd4cae3
       [32mWhen [0m[32mthe manager attempts to set the quantity of item [0m[32m[1m"Eggs"[0m[32m in the shipment with ID [0m[32m[1m"a"[0m[32m to [0m[32m[1m1[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_shipment_with_id_to(java.lang.String,java.lang.String,java.lang.Integer)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 66
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@a77614d[shipmentNumber:66]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@7cbee484[shipmentNumber:66]
       dateOrdered=null
-      groceryManagementSystem = 4a067c25
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@a77614d[shipmentNumber:66]
+      groceryManagementSystem = 7f811d00
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@7cbee484[shipmentNumber:66]
       dateOrdered=null
-      groceryManagementSystem = 4a067c25
+      groceryManagementSystem = 7f811d00
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Eggs"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -4470,20 +4395,16 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
         | b        | Eggs                | 100      |
         | b        | Chicken noodle soup | 150      |
         | d        | Chicken noodle soup | 50       |
-    33333found shipment item ca.mcgill.ecse.grocerymanagementsystem.model.ShipmentItem@a6bc4069[quantity:200]
-      groceryManagementSystem = 5dcbb60
-      shipment = cdc3aae
-      item = 7ef2d7a6
       [32mWhen [0m[32mthe manager attempts to set the quantity of item [0m[32m[1m"Eggs"[0m[32m in the shipment with ID [0m[32m[1m"a"[0m[32m to [0m[32m[1m3[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_shipment_with_id_to(java.lang.String,java.lang.String,java.lang.Integer)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 70
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@cdc3aae[shipmentNumber:70]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@62923ee6[shipmentNumber:70]
       dateOrdered=null
-      groceryManagementSystem = 5dcbb60
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@cdc3aae[shipmentNumber:70]
+      groceryManagementSystem = 4089713
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@62923ee6[shipmentNumber:70]
       dateOrdered=null
-      groceryManagementSystem = 5dcbb60
+      groceryManagementSystem = 4089713
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m3[0m[32m [0m[32m[1m"Eggs"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -4513,20 +4434,16 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
         | b        | Eggs                | 100      |
         | b        | Chicken noodle soup | 150      |
         | d        | Chicken noodle soup | 50       |
-    33333found shipment item ca.mcgill.ecse.grocerymanagementsystem.model.ShipmentItem@fa2fe6cf[quantity:200]
-      groceryManagementSystem = 49f5c307
-      shipment = 4c36250e
-      item = 21526f6c
       [32mWhen [0m[32mthe manager attempts to set the quantity of item [0m[32m[1m"Eggs"[0m[32m in the shipment with ID [0m[32m[1m"a"[0m[32m to [0m[32m[1m42[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_shipment_with_id_to(java.lang.String,java.lang.String,java.lang.Integer)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 74
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@4c36250e[shipmentNumber:74]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@f19c9d2[shipmentNumber:74]
       dateOrdered=null
-      groceryManagementSystem = 49f5c307
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@4c36250e[shipmentNumber:74]
+      groceryManagementSystem = 7807ac2c
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@f19c9d2[shipmentNumber:74]
       dateOrdered=null
-      groceryManagementSystem = 49f5c307
+      groceryManagementSystem = 7807ac2c
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m42[0m[32m [0m[32m[1m"Eggs"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -4556,10 +4473,6 @@ CucumberTestRunner > Cucumber > Update shipment > ca.mcgill.ecse.grocerymanageme
         | b        | Eggs                | 100      |
         | b        | Chicken noodle soup | 150      |
         | d        | Chicken noodle soup | 50       |
-    33333found shipment item ca.mcgill.ecse.grocerymanagementsystem.model.ShipmentItem@109899fa[quantity:200]
-      groceryManagementSystem = 66ea1466
-      shipment = 299266e2
-      item = 5471388b
       [32mWhen [0m[32mthe manager attempts to set the quantity of item [0m[32m[1m"Eggs"[0m[32m in the shipment with ID [0m[32m[1m"a"[0m[32m to [0m[32m[1m0[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_shipment_with_id_to(java.lang.String,java.lang.String,java.lang.Integer)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall not include any items called [0m[32m[1m"Eggs"[0m                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
@@ -4590,18 +4503,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to updat
         | b        | Eggs                | 100      |
         | b        | Chicken noodle soup | 150      |
         | d        | Chicken noodle soup | 50       |
-      [31mWhen [0m[31mthe manager attempts to set the quantity of item [0m[31m[1m"Eggs"[0m[31m in the non-existent shipment [0m[31m[1m9999999[0m[31m to [0m[31m[1m2[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_non_existent_shipment_to(java.lang.String,java.lang.Integer,java.lang.Integer)[0m
-          [31mjava.lang.IllegalArgumentException: Shipment number '9999999' not found.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.findShipment(ShipmentController.java:73)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.updateQuantityInShipment(ShipmentController.java:44)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_non_existent_shipment_to(ShipmentStepDefinitions.java:143)
-          	at ✽.the manager attempts to set the quantity of item "Eggs" in the non-existent shipment 9999999 to 2(classpath:UpdateShipment.feature:93)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no shipment with number \"9999999\""[0m                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno shipment shall exist with number [0m[36m[1m9999999[0m                                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.no_shipment_shall_exist_with_number(java.lang.Integer)[0m
-      [36mAnd [0m[36mthe total number of shipments shall be [0m[36m[1m4[0m                                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_total_number_of_shipments_shall_be(java.lang.Integer)[0m
+      [32mWhen [0m[32mthe manager attempts to set the quantity of item [0m[32m[1m"Eggs"[0m[32m in the non-existent shipment [0m[32m[1m9999999[0m[32m to [0m[32m[1m2[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_non_existent_shipment_to(java.lang.String,java.lang.Integer,java.lang.Integer)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no shipment with number \"9999999\""[0m                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno shipment shall exist with number [0m[32m[1m9999999[0m                                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.no_shipment_shall_exist_with_number(java.lang.Integer)[0m
+      [32mAnd [0m[32mthe total number of shipments shall be [0m[32m[1m4[0m                                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_total_number_of_shipments_shall_be(java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to update quantity of item in a shipment that doesn't exist > Update shipment - Try to update quantity of item in a shipment that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to update quantity of item in a shipment that doesn't exist - Examples - Example #1.1 FAILED
-    java.lang.IllegalArgumentException at ShipmentController.java:73
+CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to update quantity of item in a shipment that doesn't exist > Update shipment - Try to update quantity of item in a shipment that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to update quantity of item in a shipment that doesn't exist - Examples - Example #1.1 PASSED
 
 CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to update quantity of item in a shipment that doesn't exist > Update shipment - Try to update quantity of item in a shipment that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to update quantity of item in a shipment that doesn't exist - Examples - Example #1.2 STANDARD_OUT
 
@@ -4626,18 +4533,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to updat
         | b        | Eggs                | 100      |
         | b        | Chicken noodle soup | 150      |
         | d        | Chicken noodle soup | 50       |
-      [31mWhen [0m[31mthe manager attempts to set the quantity of item [0m[31m[1m"Chicken noodle soup"[0m[31m in the non-existent shipment [0m[31m[1m123456789[0m[31m to [0m[31m[1m3[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_non_existent_shipment_to(java.lang.String,java.lang.Integer,java.lang.Integer)[0m
-          [31mjava.lang.IllegalArgumentException: Shipment number '123456789' not found.
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.findShipment(ShipmentController.java:73)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.updateQuantityInShipment(ShipmentController.java:44)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_non_existent_shipment_to(ShipmentStepDefinitions.java:143)
-          	at ✽.the manager attempts to set the quantity of item "Chicken noodle soup" in the non-existent shipment 123456789 to 3(classpath:UpdateShipment.feature:93)[0m
-      [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no shipment with number \"123456789\""[0m                                  [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [36mAnd [0m[36mno shipment shall exist with number [0m[36m[1m123456789[0m                                                                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.no_shipment_shall_exist_with_number(java.lang.Integer)[0m
-      [36mAnd [0m[36mthe total number of shipments shall be [0m[36m[1m4[0m                                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_total_number_of_shipments_shall_be(java.lang.Integer)[0m
+      [32mWhen [0m[32mthe manager attempts to set the quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m in the non-existent shipment [0m[32m[1m123456789[0m[32m to [0m[32m[1m3[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_non_existent_shipment_to(java.lang.String,java.lang.Integer,java.lang.Integer)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no shipment with number \"123456789\""[0m                                  [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+      [32mAnd [0m[32mno shipment shall exist with number [0m[32m[1m123456789[0m                                                                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.no_shipment_shall_exist_with_number(java.lang.Integer)[0m
+      [32mAnd [0m[32mthe total number of shipments shall be [0m[32m[1m4[0m                                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_total_number_of_shipments_shall_be(java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to update quantity of item in a shipment that doesn't exist > Update shipment - Try to update quantity of item in a shipment that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to update quantity of item in a shipment that doesn't exist - Examples - Example #1.2 FAILED
-    java.lang.IllegalArgumentException at ShipmentController.java:73
+CucumberTestRunner > Cucumber > Update shipment > Update shipment - Try to update quantity of item in a shipment that doesn't exist > Update shipment - Try to update quantity of item in a shipment that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Try to update quantity of item in a shipment that doesn't exist - Examples - Example #1.2 PASSED
 
 CucumberTestRunner > Cucumber > Update shipment > Update shipment - Update quantity of item when shipment doesn't contain that item > Update shipment - Update quantity of item when shipment doesn't contain that item - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Update quantity of item when shipment doesn't contain that item - Examples - Example #1.1 STANDARD_OUT
 
@@ -4664,8 +4565,8 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Update quant
         | d        | Chicken noodle soup | 50       |
       [31mWhen [0m[31mthe manager attempts to set the quantity of item [0m[31m[1m"Dragon tail"[0m[31m in the shipment with ID [0m[31m[1m"a"[0m[31m to [0m[31m[1m2[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_shipment_with_id_to(java.lang.String,java.lang.String,java.lang.Integer)[0m
           [31mjava.lang.IllegalArgumentException: Item 'Dragon tail' not found in shipment
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.findShipmentItem(ShipmentController.java:83)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.updateQuantityInShipment(ShipmentController.java:45)
+          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.findShipmentItem(ShipmentController.java:88)
+          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.updateQuantityInShipment(ShipmentController.java:53)
           	at ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_shipment_with_id_to(ShipmentStepDefinitions.java:134)
           	at ✽.the manager attempts to set the quantity of item "Dragon tail" in the shipment with ID "a" to 2(classpath:UpdateShipment.feature:104)[0m
       [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"there is no item called \"Dragon tail\""[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
@@ -4673,7 +4574,7 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Update quant
       [36mAnd [0m[36mthe shipment with ID [0m[36m[1m"a"[0m[36m shall include [0m[36m[1m1[0m[36m distinct items[0m                                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
 CucumberTestRunner > Cucumber > Update shipment > Update shipment - Update quantity of item when shipment doesn't contain that item > Update shipment - Update quantity of item when shipment doesn't contain that item - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Update quantity of item when shipment doesn't contain that item - Examples - Example #1.1 FAILED
-    java.lang.IllegalArgumentException at ShipmentController.java:83
+    java.lang.IllegalArgumentException at ShipmentController.java:88
 
 CucumberTestRunner > Cucumber > Update shipment > Update shipment - Update quantity of item when shipment doesn't contain that item > Update shipment - Update quantity of item when shipment doesn't contain that item - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Update quantity of item when shipment doesn't contain that item - Examples - Example #1.2 STANDARD_OUT
 
@@ -4700,8 +4601,8 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Update quant
         | d        | Chicken noodle soup | 50       |
       [31mWhen [0m[31mthe manager attempts to set the quantity of item [0m[31m[1m"Eggs"[0m[31m in the shipment with ID [0m[31m[1m"c"[0m[31m to [0m[31m[1m1[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_shipment_with_id_to(java.lang.String,java.lang.String,java.lang.Integer)[0m
           [31mjava.lang.IllegalArgumentException: Item 'Eggs' not found in shipment
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.findShipmentItem(ShipmentController.java:83)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.updateQuantityInShipment(ShipmentController.java:45)
+          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.findShipmentItem(ShipmentController.java:88)
+          	at ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController.updateQuantityInShipment(ShipmentController.java:53)
           	at ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_shipment_with_id_to(ShipmentStepDefinitions.java:134)
           	at ✽.the manager attempts to set the quantity of item "Eggs" in the shipment with ID "c" to 1(classpath:UpdateShipment.feature:104)[0m
       [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"shipment does not include item \"Eggs\""[0m               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
@@ -4709,7 +4610,7 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Update quant
       [36mAnd [0m[36mthe shipment with ID [0m[36m[1m"c"[0m[36m shall include [0m[36m[1m0[0m[36m distinct items[0m                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
 CucumberTestRunner > Cucumber > Update shipment > Update shipment - Update quantity of item when shipment doesn't contain that item > Update shipment - Update quantity of item when shipment doesn't contain that item - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Update quantity of item when shipment doesn't contain that item - Examples - Example #1.2 FAILED
-    java.lang.IllegalArgumentException at ShipmentController.java:83
+    java.lang.IllegalArgumentException at ShipmentController.java:88
 
 CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessfully update quantity of item in shipment > Update shipment - Unsuccessfully update quantity of item in shipment - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Unsuccessfully update quantity of item in shipment - Examples - Example #1.1 STANDARD_OUT
 
@@ -4734,25 +4635,22 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
         | b        | Eggs                | 100      |
         | b        | Chicken noodle soup | 150      |
         | d        | Chicken noodle soup | 50       |
-    33333found shipment item ca.mcgill.ecse.grocerymanagementsystem.model.ShipmentItem@401e422[quantity:200]
-      groceryManagementSystem = 1950e8a6
-      shipment = 56e07a08
-      item = 35d6ca49
+    Caught exception: quantity must be non-negative
       [32mWhen [0m[32mthe manager attempts to set the quantity of item [0m[32m[1m"Eggs"[0m[32m in the shipment with ID [0m[32m[1m"a"[0m[32m to [0m[32m[1m-1[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_shipment_with_id_to(java.lang.String,java.lang.String,java.lang.Integer)[0m
-      [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"quantity must be non-negative"[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertNotNull.failNull(AssertNotNull.java:49)
-          	at org.junit.jupiter.api.AssertNotNull.assertNotNull(AssertNotNull.java:35)
-          	at org.junit.jupiter.api.Assertions.assertNotNull(Assertions.java:312)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(ErrorStepDefinitions.java:20)
-          	at ✽.the system shall raise the error "quantity must be non-negative"(classpath:UpdateShipment.feature:116)[0m
-      [36mAnd [0m[36mthe shipment with ID [0m[36m[1m"a"[0m[36m shall include [0m[36m[1m200[0m[36m [0m[36m[1m"Eggs"[0m                                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
-      [36mAnd [0m[36mthe shipment with ID [0m[36m[1m"a"[0m[36m shall include [0m[36m[1m1[0m[36m distinct items[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"quantity must be non-negative"[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+    looking for number with id a
+    from hash map, the ship number for id a is 98
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@3bde62ff[shipmentNumber:98]
+      dateOrdered=null
+      groceryManagementSystem = 523424b5
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@3bde62ff[shipmentNumber:98]
+      dateOrdered=null
+      groceryManagementSystem = 523424b5
+      [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m200[0m[32m [0m[32m[1m"Eggs"[0m                                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
+    found item Eggs
+      [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessfully update quantity of item in shipment > Update shipment - Unsuccessfully update quantity of item in shipment - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Unsuccessfully update quantity of item in shipment - Examples - Example #1.1 FAILED
-    org.opentest4j.AssertionFailedError at ErrorStepDefinitions.java:20
+CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessfully update quantity of item in shipment > Update shipment - Unsuccessfully update quantity of item in shipment - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Unsuccessfully update quantity of item in shipment - Examples - Example #1.1 PASSED
 
 CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessfully update quantity of item in shipment > Update shipment - Unsuccessfully update quantity of item in shipment - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Unsuccessfully update quantity of item in shipment - Examples - Example #1.2 STANDARD_OUT
 
@@ -4777,25 +4675,22 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
         | b        | Eggs                | 100      |
         | b        | Chicken noodle soup | 150      |
         | d        | Chicken noodle soup | 50       |
-    33333found shipment item ca.mcgill.ecse.grocerymanagementsystem.model.ShipmentItem@c1c2b713[quantity:200]
-      groceryManagementSystem = f415a95
-      shipment = 12cd9150
-      item = 114a85c2
+    Caught exception: quantity must be non-negative
       [32mWhen [0m[32mthe manager attempts to set the quantity of item [0m[32m[1m"Eggs"[0m[32m in the shipment with ID [0m[32m[1m"a"[0m[32m to [0m[32m[1m-2[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_shipment_with_id_to(java.lang.String,java.lang.String,java.lang.Integer)[0m
-      [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"quantity must be non-negative"[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertNotNull.failNull(AssertNotNull.java:49)
-          	at org.junit.jupiter.api.AssertNotNull.assertNotNull(AssertNotNull.java:35)
-          	at org.junit.jupiter.api.Assertions.assertNotNull(Assertions.java:312)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(ErrorStepDefinitions.java:20)
-          	at ✽.the system shall raise the error "quantity must be non-negative"(classpath:UpdateShipment.feature:116)[0m
-      [36mAnd [0m[36mthe shipment with ID [0m[36m[1m"a"[0m[36m shall include [0m[36m[1m200[0m[36m [0m[36m[1m"Eggs"[0m                                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
-      [36mAnd [0m[36mthe shipment with ID [0m[36m[1m"a"[0m[36m shall include [0m[36m[1m1[0m[36m distinct items[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
+      [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"quantity must be non-negative"[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
+    looking for number with id a
+    from hash map, the ship number for id a is 102
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@2baa8d82[shipmentNumber:102]
+      dateOrdered=null
+      groceryManagementSystem = 319dead1
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@2baa8d82[shipmentNumber:102]
+      dateOrdered=null
+      groceryManagementSystem = 319dead1
+      [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m200[0m[32m [0m[32m[1m"Eggs"[0m                                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
+    found item Eggs
+      [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessfully update quantity of item in shipment > Update shipment - Unsuccessfully update quantity of item in shipment - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Unsuccessfully update quantity of item in shipment - Examples - Example #1.2 FAILED
-    org.opentest4j.AssertionFailedError at ErrorStepDefinitions.java:20
+CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessfully update quantity of item in shipment > Update shipment - Unsuccessfully update quantity of item in shipment - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Unsuccessfully update quantity of item in shipment - Examples - Example #1.2 PASSED
 
 CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessfully update quantity of item in shipment > Update shipment - Unsuccessfully update quantity of item in shipment - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Unsuccessfully update quantity of item in shipment - Examples - Example #1.3 STANDARD_OUT
 
@@ -4820,10 +4715,6 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
         | b        | Eggs                | 100      |
         | b        | Chicken noodle soup | 150      |
         | d        | Chicken noodle soup | 50       |
-    33333found shipment item ca.mcgill.ecse.grocerymanagementsystem.model.ShipmentItem@7d09d173[quantity:100]
-      groceryManagementSystem = 32fe9d0a
-      shipment = 724f138e
-      item = 37eeec90
       [32mWhen [0m[32mthe manager attempts to set the quantity of item [0m[32m[1m"Eggs"[0m[32m in the shipment with ID [0m[32m[1m"b"[0m[32m to [0m[32m[1m10[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_shipment_with_id_to(java.lang.String,java.lang.String,java.lang.Integer)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"shipment has already been ordered"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4863,10 +4754,6 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
         | b        | Eggs                | 100      |
         | b        | Chicken noodle soup | 150      |
         | d        | Chicken noodle soup | 50       |
-    33333found shipment item ca.mcgill.ecse.grocerymanagementsystem.model.ShipmentItem@d70104b4[quantity:150]
-      groceryManagementSystem = d78795
-      shipment = 64da2a7
-      item = 46074492
       [32mWhen [0m[32mthe manager attempts to set the quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m in the shipment with ID [0m[32m[1m"b"[0m[32m to [0m[32m[1m7[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_manager_attempts_to_set_the_quantity_of_item_in_the_shipment_with_id_to(java.lang.String,java.lang.String,java.lang.Integer)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"shipment has already been ordered"[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
