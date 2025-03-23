@@ -53,7 +53,7 @@ public class ShipmentController {
 	}
 
 	public static void updateQuantityInShipment(int shipmentNumber, String itemName, int newQuantity) {
-
+		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		Shipment shipment = findShipment(shipmentNumber);
 
 		//check if item even exists
@@ -80,10 +80,7 @@ public class ShipmentController {
 
 		// If the quantity is set to zero, remove the ShipmentItem from the shipment
 		if (newQuantity == 0) {
-			boolean x = shipment.removeShipmentItem(shipmentItem); // Assuming removeShipmentItem exists in Shipment class
-			if(!x){
-				throw new IllegalArgumentException("Item '" + itemName + " could not be deleted.");
-			}
+			shipmentItem.delete();
 		}
 	}
 
