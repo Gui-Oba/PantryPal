@@ -1,6 +1,6 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
-import ca.mcgill.ecse.grocerymanagementsystem.Controller.GMSUtility;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.GMSUtility;
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Shipment;
 
@@ -23,7 +23,7 @@ public class ShipmentController {
 		Shipment shipment = findShipment(shipmentNumber);
 		
 		// Next, find the requested item
-		Item item = null
+		Item item = null;
 		for (Item i : gms.getItems()) {
 			if (i.getName().equalsIgnoreCase(itemName)) {
 				item = i;
