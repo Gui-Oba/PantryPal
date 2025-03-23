@@ -55,11 +55,17 @@ public class ShipmentController {
 	public static void updateQuantityInShipment(int shipmentNumber, String itemName, int newQuantity) {
 
 		Shipment shipment = findShipment(shipmentNumber);
+
+		//check if item even exists
+		if(!itemExists(itemName)){
+			throw new GroceryStoreException("there is no item called \""+itemName+"\"");
+		}
+
 		ShipmentItem shipmentItem = findShipmentItem(shipment, itemName);
 
 		//check if item exists in shipment
 		if(shipmentItem == null){
-			throw new GroceryStoreException("there is no item called \""+itemName+"\"");
+			throw new GroceryStoreException("shipment does not include item \""+itemName+"\"");
 		}
 		//check if shipment already placed
 		if(shipment.getDateOrdered() != null){
@@ -80,7 +86,16 @@ public class ShipmentController {
 			}
 		}
 	}
-	
+
+	private static boolean itemExists(String itemName){
+		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
+		for(Item i: gms.getItems()){
+			if(i.getName().equals(itemName))
+				return true;
+		}
+		return false;
+	}
+
 	private static Shipment findShipment(int shipmentNumber) {
 		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		// Finds the corresponding shipment, for reuseability
