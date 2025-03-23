@@ -5,10 +5,12 @@ import ca.mcgill.ecse.grocerymanagementsystem.model.*;
 
 public class OrderController {
 
-	private static final GroceryManagementSystem gms = GMSUtility.getGMS();
+	private static final GroceryManagementSystem gms = GroceryManagementSystem.getInstance();
 
 	public static void createOrder(String creatorUsername, DeliveryDeadline deadline) {
-	
+
+		User user = User.getwith
+		
 		// Finds the custom er placing the order
 		Customer orderPlacer = null;
 		for (Customer customer : gms.getCustomers()) {
