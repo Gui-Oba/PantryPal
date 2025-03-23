@@ -25,22 +25,33 @@ public class OrderController {
 			throw new GroceryStoreException("delivery deadline is required");
 		}
 
-		//User user = User.getWithUsername(creatorUsername);
 		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
-		// Finds the customer placing the order
-		Customer orderPlacer = null;
-		for (Customer customer : gms.getCustomers()) {
-			User u = customer.getUser();
-			String username = u.getUsername();
-			if (username.equals(creatorUsername)) {
-				orderPlacer = customer;
-				break;
-			}
-		}
 
-		// If customer was not found
+		// Check if the user exists
+		User foundUser = null;
+    	for (User user : gms.getUsers()) {
+        	if (user.getUsername().equals(creatorUsername)) {
+            	foundUser = user;
+            	break;
+        	}
+    	}
+
+    	if (foundUser == null) {
+        	throw new GroceryStoreException("there is no user with username \"" + creatorUsername + "\"");
+    	}
+
+ 		// Check if the user is a Customer
+    	Customer orderPlacer = null;
+    	for (Customer customer : gms.getCustomers()) {
+        	if (customer.getUser().equals(foundUser)) {
+            	orderPlacer = customer;
+            	break;
+        	}
+    	}
+
+		// If user is not a customer
 		if (orderPlacer == null) {
-			throw new GroceryStoreException("there is no user with username \"" + creatorUsername + "\"");
+			throw new GroceryStoreException("\"" + creatorUsername + "\" is not a customer");
 		}
 
 		// Create a new order marked with current date

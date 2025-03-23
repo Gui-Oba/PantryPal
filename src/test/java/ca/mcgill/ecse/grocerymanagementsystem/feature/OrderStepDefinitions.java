@@ -359,8 +359,7 @@ public class OrderStepDefinitions extends StepDefinitions {
 		case "InThreeDays":
 			return DeliveryDeadline.InThreeDays;
 		default:
-			throw new IllegalArgumentException(
-					String.format("expected 'SameDay', 'InOneDay', 'InTwoDays' or 'InThreeDays', but found '%s'", deliveryDate));
+			return null;
 		}
 	}
 }
