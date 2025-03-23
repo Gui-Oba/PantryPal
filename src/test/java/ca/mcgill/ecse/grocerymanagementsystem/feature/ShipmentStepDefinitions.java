@@ -40,15 +40,17 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 			String dateStr = row.get("dateOrdered");
 			if(dateStr == null)
 				dateStr = row.get("datePlaced");
-			Date date = "NULL".equals(dateStr)
-					? null
-					: Date.valueOf(dateStr);
+			Date date = null;
+			if(!dateStr.equals("NULL"))
+				date = Date.valueOf(dateStr);
 			Shipment s = new Shipment(date, this.getSystem());
 			String id = row.get("id");
 			int shipmentNumber = s.getShipmentNumber();
 			this.shipmentIdToNumber.put(id, shipmentNumber);
+			System.out.println("Created shipment: ID=" + id + ", Number=" + shipmentNumber + ", Date=" + date);
 		}
 	}
+
 
 	@Given("the following items are part of shipments")
 	public void the_following_items_are_part_of_shipments(List<Map<String, String>> shipmentItems) {
