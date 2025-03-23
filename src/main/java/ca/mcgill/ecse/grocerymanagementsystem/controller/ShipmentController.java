@@ -57,6 +57,10 @@ public class ShipmentController {
 		Shipment shipment = findShipment(shipmentNumber);
 		ShipmentItem shipmentItem = findShipmentItem(shipment, itemName);
 
+		//check if item exists in shipment
+		if(shipmentItem == null){
+			throw new GroceryStoreException("there is no item called \""+itemName+"\"");
+		}
 		//check if shipment already placed
 		if(shipment.getDateOrdered() != null){
 			throw new GroceryStoreException("shipment has already been ordered");
@@ -95,6 +99,6 @@ public class ShipmentController {
 				return si;
 			}
 		}
-		throw new IllegalArgumentException("Item '" + itemName + "' not found in shipment");
+		return null;
 	}	
 }
