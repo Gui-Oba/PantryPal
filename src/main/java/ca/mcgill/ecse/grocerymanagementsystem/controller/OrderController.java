@@ -1,22 +1,22 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
 import java.sql.*;
-import ca.mcgill.ecse.grocerymanagementsystem.controller.GMSUtility;
 import ca.mcgill.ecse.grocerymanagementsystem.model.*;
-import ca.mcgill.ecse.grocerymanagementsystem.model.DeliverDeadline;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Order.DeliveryDeadline;
 
 public class OrderController {
 
-	private static final GroceryManagementSystem gms = GroceryManagementSystem.getInstance();
 
 	public static void createOrder(String creatorUsername, DeliveryDeadline deadline) {
 
 		User user = User.getWithUsername(creatorUsername);
-		
+		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		// Finds the custom er placing the order
 		Customer orderPlacer = null;
 		for (Customer customer : gms.getCustomers()) {
-			if (customer.getUsername().equals(creatorUsername)) {
+			User u = customer.getUser();
+			String username = u.getUsername();
+			if (username.equals(creatorUsername)) {
 				orderPlacer = customer;
 				break;
 			}
@@ -42,7 +42,7 @@ public class OrderController {
 
 		// Helper method finds the order from its number
 		Order orderToRemove = findOrderByNumber(orderNumber);
-
+		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		// Remove then delete order
 		gms.removeOrder(orderToRemove);
 		orderToRemove.delete();
@@ -60,7 +60,7 @@ public class OrderController {
 		if (item == null) {
 			throw new IllegalArgumentException("Item '" + itemName + "' not found.");
 		}
-		
+		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		// Update order with item, assume quantity 1
 		order.addOrderItem(1, gms, item);
 	}
@@ -80,6 +80,7 @@ public class OrderController {
 
 	// Helper method to find the order from its order number
 	private static Order findOrderByNumber(int orderNumber) {
+		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		for (Order order : gms.getOrders()) {
 			if (order.getOrderNumber() == orderNumber) {
 				return order;
@@ -94,6 +95,7 @@ public class OrderController {
 			if (orderItem.getItem().getName().equals(itemName)) {
 				return orderItem;
 			}
-		]
+		}
 		throw new IllegalArgumentException("Item " + itemName + " not found in order.");
+	}
 }

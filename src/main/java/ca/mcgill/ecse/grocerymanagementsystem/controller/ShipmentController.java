@@ -1,14 +1,15 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
-import ca.mcgill.ecse.grocerymanagementsystem.controller.GMSUtility;
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Shipment;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
+import ca.mcgill.ecse.grocerymanagementsystem.model.ShipmentItem;
 
 public class ShipmentController {
 
-	private static final GroceryManagementSystem gms = GMSUtility.getGMS();
 
 	public static void createShipment() {
+		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		new Shipment(null, gms);
 	}
 
@@ -21,6 +22,7 @@ public class ShipmentController {
 	public static void addItemToShipment(int shipmentNumber, String itemName) {
 		// First find the shipment
 		Shipment shipment = findShipment(shipmentNumber);
+		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		
 		// Next, find the requested item
 		Item item = null;
@@ -34,7 +36,6 @@ public class ShipmentController {
 		if (item == null) {
 			throw new IllegalArgumentException("Item '" + itemName + "' was not found");
 		}
-
 		// Finally, add the item to the shipment (quantity not given so assume 1)
 		shipment.addShipmentItem(1, gms, item);
 	}
@@ -47,6 +48,7 @@ public class ShipmentController {
 	}
 	
 	private static Shipment findShipment(int shipmentNumber) {
+		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		// Finds the corresponding shipment, for reuseability
 		for (Shipment s : gms.getShipments()) {
 			if (s.getShipmentNumber() == shipmentNumber){
