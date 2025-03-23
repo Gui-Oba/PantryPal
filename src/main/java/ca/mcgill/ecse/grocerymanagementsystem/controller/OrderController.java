@@ -1,17 +1,33 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
-import java.sql.*;
-import ca.mcgill.ecse.grocerymanagementsystem.model.*;
+import java.sql.Date;
+
+import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
+import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order.DeliveryDeadline;
+import ca.mcgill.ecse.grocerymanagementsystem.model.OrderItem;
+import ca.mcgill.ecse.grocerymanagementsystem.model.User;
 
 public class OrderController {
 
 
 	public static void createOrder(String creatorUsername, DeliveryDeadline deadline) {
 
+		// If the user is NULL, throw an exception
+		if (creatorUsername == null || "NULL".equals(creatorUsername)) {
+			throw new GroceryStoreException("customer is required");
+		}
+
+		// If the delivery deadline is NULL, throw an exception
+		if (deadline == null) {
+			throw new GroceryStoreException("delivery deadline is required");
+		}
+
 		//User user = User.getWithUsername(creatorUsername);
 		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
-		// Finds the custom er placing the order
+		// Finds the customer placing the order
 		Customer orderPlacer = null;
 		for (Customer customer : gms.getCustomers()) {
 			User u = customer.getUser();
@@ -24,7 +40,7 @@ public class OrderController {
 
 		// If customer was not found
 		if (orderPlacer == null) {
-			throw new IllegalArgumentException("Customer with username '" + creatorUsername + "' not found.");
+			throw new GroceryStoreException("there is no user with username \"" + creatorUsername + "\"");
 		}
 
 		// Create a new order marked with current date
