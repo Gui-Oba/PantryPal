@@ -50,12 +50,6 @@ public class ShipmentController {
 	public static void updateQuantityInShipment(int shipmentNumber, String itemName, int newQuantity) {
 		Shipment shipment = findShipment(shipmentNumber);
 		ShipmentItem shipmentItem = findShipmentItem(shipment, itemName);
-		///
-		///
-		System.out.println("33333found shipment item "+shipmentItem);
-		///
-		///
-		///
 
 		// Update the quantity
 		shipmentItem.setQuantity(newQuantity);
