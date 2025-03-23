@@ -15,7 +15,8 @@ public class ShipmentController {
 
 	public static void deleteShipment(int shipmentNumber) {
 		Shipment shipment = findShipment(shipmentNumber);	// Helper method
-	
+		if(shipment.getDateOrdered()!=null)
+			throw new GroceryStoreException("cannot delete a shipment which has already been ordered");
 		shipment.delete();	// Calls delete from SHipment class
 	}
 
