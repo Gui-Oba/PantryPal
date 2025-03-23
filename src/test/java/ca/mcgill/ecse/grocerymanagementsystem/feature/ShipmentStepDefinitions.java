@@ -228,14 +228,20 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 
 	@Then("the shipment with ID {string} shall include {int} {string}")
 	public void the_shipment_with_id_shall_include(String shipmentId, Integer quantity, String item) {
+		System.out.println("looking for number with id "+shipmentId);
 		Integer shipmentNumber = shipmentIdToNumber.get(shipmentId);
+		System.out.println("from hash map, the ship number for id "+ shipmentId+" is "+shipmentNumber);
 		Shipment shipment = null;
 		List<Shipment> lS = this.getSystem().getShipments();
+
 		for(Shipment s : lS){
-			if(s.getShipmentNumber() == shipmentNumber.intValue())
+			if(shipmentNumber != null && shipmentNumber.equals(s.getShipmentNumber())) {
 				shipment = s;
+				System.out.println("FOUND CORRESPONDING SHIPMENT" + shipment);
 				break;
+			}
 		}
+		System.out.println(shipment);
 		assertNotNull(shipment, "Shipment with ID " + shipmentId + " does not exist.");
 
 		boolean found = false;
@@ -278,9 +284,10 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 		Shipment shipment = null;
 		List<Shipment> lS = this.getSystem().getShipments();
 		for(Shipment s : lS){
-			if(s.getShipmentNumber() == shipmentNumber.intValue())
+			if(s.getShipmentNumber() == shipmentNumber.intValue()) {
 				shipment = s;
 				break;
+			}
 		}
 		assertNotNull(shipment, "Shipment with ID " + shipmentId + " does not exist.");
 

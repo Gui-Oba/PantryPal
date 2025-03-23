@@ -33,6 +33,7 @@ tasks.named("test") {
     useJUnitPlatform()
     testLogging {
         events "passed", "skipped", "failed"
+        showStandardStreams = true
     }
     // https://github.com/cucumber/cucumber-java-skeleton/blob/main/gradle/build.gradle.kts
     // Work around. Gradle does not include enough information to disambiguate
