@@ -1,6 +1,6 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
-import ca.mcgill.ecse.grocerymanagementsystem.Controller.GMSUtility;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.GMSUtility;
 import ca.mcgill.ecse.grocerymanagementsystem.model.*;
 
 public class OrderController {
