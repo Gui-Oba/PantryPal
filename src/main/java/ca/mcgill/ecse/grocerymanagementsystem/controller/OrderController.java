@@ -9,7 +9,7 @@ public class OrderController {
 
 	public static void createOrder(String creatorUsername, DeliveryDeadline deadline) {
 
-		User user = User.getWithUsername(creatorUsername);
+		//User user = User.getWithUsername(creatorUsername);
 		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		// Finds the custom er placing the order
 		Customer orderPlacer = null;
@@ -55,10 +55,14 @@ public class OrderController {
 	
 		Order order = findOrderByNumber(orderNumber);
 
+		if (order == null) {
+            throw new GroceryStoreException("there is no order with number \"" + orderNumber + "\"");
+        }
+
 		// Get the item form its name
 		Item item = Item.getWithName(itemName);
 		if (item == null) {
-			throw new IllegalArgumentException("Item '" + itemName + "' not found.");
+			throw new GroceryStoreException("there is no item called \"" + itemName + "\"");
 		}
 		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		// Update order with item, assume quantity 1
@@ -69,6 +73,15 @@ public class OrderController {
 	
 		Order order = findOrderByNumber(orderNumber);
 
+		if (order == null) {
+            throw new GroceryStoreException("there is no order with number \"" + orderNumber + "\"");
+        }
+
+		Item item = Item.getWithName(itemName);
+		if (item == null) {
+            throw new GroceryStoreException("there is no item called \"" + itemName + "\"");
+        }
+		
 		OrderItem orderItem = findOrderItem(order, itemName);
 
 		if (newQuantity <= 0) {
@@ -86,7 +99,7 @@ public class OrderController {
 				return order;
 			}	
 		}
-		throw new IllegalArgumentException("Order #" + orderNumber + " not found.");
+		throw new GroceryStoreException("there is no order with number \"" + orderNumber + "\"");
 	}
 
 	// Helper method to find the item in the order
@@ -96,6 +109,6 @@ public class OrderController {
 				return orderItem;
 			}
 		}
-		throw new IllegalArgumentException("Item " + itemName + " not found in order.");
+		throw new GroceryStoreException("order does not include item \"" + itemName + "\"");
 	}
 }

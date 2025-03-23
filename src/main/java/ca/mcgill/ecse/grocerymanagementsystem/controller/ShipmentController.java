@@ -1,8 +1,8 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
-import ca.mcgill.ecse.grocerymanagementsystem.model.Shipment;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Shipment;
 import ca.mcgill.ecse.grocerymanagementsystem.model.ShipmentItem;
 
 public class ShipmentController {
@@ -34,7 +34,14 @@ public class ShipmentController {
 		}
 		
 		if (item == null) {
-			throw new IllegalArgumentException("Item '" + itemName + "' was not found");
+			throw new GroceryStoreException("there is no item called \"" + itemName + "\"");
+		}
+
+		// If the item already exists in the order, throw an error
+		for (ShipmentItem si : shipment.getShipmentItems()) {
+			if (si.getItem().getName().equalsIgnoreCase(itemName)) {
+				throw new GroceryStoreException("shipment already includes item \"" + itemName + "\"");
+			}
 		}
 		// Finally, add the item to the shipment (quantity not given so assume 1)
 		shipment.addShipmentItem(1, gms, item);
@@ -70,7 +77,7 @@ public class ShipmentController {
 				return s;
 			}
 		}
-		throw new IllegalArgumentException("Shipment number '" + shipmentNumber + "' not found.");
+		throw new GroceryStoreException("there is no shipment with number \""+ shipmentNumber +"\"");
 	}
 
 	private static ShipmentItem findShipmentItem(Shipment shipment, String itemName) {
