@@ -262,15 +262,16 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 		Shipment shipment = null;
 		List<Shipment> lS = this.getSystem().getShipments();
 		for(Shipment s : lS){
-			if(s.getShipmentNumber() == shipmentNumber.intValue())
+			if(s.getShipmentNumber() == shipmentNumber.intValue()) {
 				shipment = s;
 				break;
+			}
 		}
 		assertNotNull(shipment, "Shipment with ID " + shipmentId + " does not exist.");
 
 		boolean found = false;
 		for (ShipmentItem shipmentItem : shipment.getShipmentItems()) {
-			if (shipmentItem.getItem().getName().equals(item)) {
+			if (shipmentItem.getItem().getName().equals(item) && shipmentItem.getQuantity() > 0) {
 				found = true;
 				break;
 			}
@@ -295,6 +296,7 @@ public class ShipmentStepDefinitions extends StepDefinitions {
 		
 		for (ShipmentItem shipmentItem : shipment.getShipmentItems()) {
 			String itemName = shipmentItem.getItem().getName();
+			System.out.println("found item "+ itemName);
 			boolean alreadyExists = false;
 			for (String name : itemNames) {
 				if (name.equals(itemName)) {
