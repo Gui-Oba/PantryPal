@@ -154,7 +154,7 @@ public class Shipment
   {
     boolean wasRemoved = false;
     //Unable to remove aShipmentItem, as it must always have a shipment
-    if (this.equals(aShipmentItem.getShipment()))
+    if (!this.equals(aShipmentItem.getShipment()))
     {
       shipmentItems.remove(aShipmentItem);
       wasRemoved = true;
