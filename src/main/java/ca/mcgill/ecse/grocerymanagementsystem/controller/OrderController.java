@@ -69,6 +69,17 @@ public class OrderController {
 
 		// Helper method finds the order from its number
 		Order orderToRemove = findOrderByNumber(orderNumber);
+
+		// If order does not exist
+		if (orderToRemove == null) {
+			throw new GroceryStoreException("Order not found");
+		}
+
+		// If order has already been placed
+		if (orderToRemove.getDatePlaced() != null) {
+			throw new GroceryStoreException("cannot delete an order which has already been placed");
+		}
+
 		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		// Remove then delete order
 		gms.removeOrder(orderToRemove);
@@ -105,6 +116,8 @@ public class OrderController {
 		if (order == null) {
             throw new GroceryStoreException("there is no order with number \"" + orderNumber + "\"");
         }
+
+		// NEED TO IMPLEMENT: something to check if the order is already placed
 
 		// Find the item in the system
 		Item item = Item.getWithName(itemName);
