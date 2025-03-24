@@ -119,7 +119,7 @@ public class OrderStepDefinitions extends StepDefinitions {
 
 	@When("the user attempts to delete the order with ID {string}")
 	public void the_user_attempts_to_delete_the_order_with_id(String id) {
-		
+
 		int orderNumber = orderIdToNumber.get(id);
 
 		try {
@@ -281,15 +281,6 @@ public class OrderStepDefinitions extends StepDefinitions {
 
 	@Then("the newly-created order shall not have been placed")
 	public void the_newly_created_order_shall_not_have_been_placed() {
-
-		System.out.println("Debug: Current Order Details:");
-		System.out.println("Order Number: " + this.currentOrder.getOrderNumber());
-		System.out.println("Customer: " + this.currentOrder.getOrderPlacer().getUser().getUsername());
-		System.out.println("Deadline: " + this.currentOrder.getDeadline());
-		System.out.println("Date Placed: " + this.currentOrder.getDatePlaced());
-		System.out.println("Items in Order: " + this.currentOrder.getOrderItems());
-
-
 		assertNotNull(this.currentOrder, "No shipment has been placed.");
     	assertNull(this.currentOrder.getDatePlaced(), "The newly created order has already been placed.");
 	}
@@ -300,9 +291,10 @@ public class OrderStepDefinitions extends StepDefinitions {
 		Order order = null;
 		List<Order> lO = this.getSystem().getOrders();
 		for(Order o : lO){
-			if(o.getOrderNumber() == orderNumber)
+			if(o.getOrderNumber() == orderNumber) {
 				order = o;
 				break;
+			}
 		}
 		assertNotNull(order, "Order with ID " + orderId + " does not exist.");
 
@@ -324,9 +316,10 @@ public class OrderStepDefinitions extends StepDefinitions {
 		Order order = null;
 		List<Order> lO = this.getSystem().getOrders();
 		for(Order o : lO){
-			if(o.getOrderNumber() == orderNumber)
+			if(o.getOrderNumber() == orderNumber) {
 				order = o;
 				break;
+			}
 		}
 		assertNotNull(order, "Order with ID " + orderId + " does not exist.");
 
@@ -346,9 +339,10 @@ public class OrderStepDefinitions extends StepDefinitions {
 		Order order = null;
 		List<Order> lO = this.getSystem().getOrders();
 		for(Order o : lO){
-			if(o.getOrderNumber() == orderNumber)
+			if(o.getOrderNumber() == orderNumber) {
 				order = o;
 				break;
+			}
 		}
 		assertNotNull(order, "Order with ID " + orderId + " does not exist.");
 
