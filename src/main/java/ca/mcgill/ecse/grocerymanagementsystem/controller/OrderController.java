@@ -98,20 +98,28 @@ public class OrderController {
 
 	public static void updateQuantityInOrder(int orderNumber, String itemName, int newQuantity) {
 	
+		// Find the order by its number
 		Order order = findOrderByNumber(orderNumber);
 
+		// If the order does not exist
 		if (order == null) {
             throw new GroceryStoreException("there is no order with number \"" + orderNumber + "\"");
         }
 
+		// Find the item in the system
 		Item item = Item.getWithName(itemName);
+		
+		// If the item does not exist
 		if (item == null) {
             throw new GroceryStoreException("there is no item called \"" + itemName + "\"");
         }
 		
+		// Find the OrderItem
 		OrderItem orderItem = findOrderItem(order, itemName);
 
-		if (newQuantity <= 0) {
+		if (newQuantity < 0) {
+			throw new GroceryStoreException("quantity must be non-negative");
+		} else if (newQuantity == 0) {
 			order.removeOrderItem(orderItem);
 		} else {
 			orderItem.setQuantity(newQuantity);
