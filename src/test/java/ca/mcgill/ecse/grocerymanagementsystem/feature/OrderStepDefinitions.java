@@ -210,6 +210,7 @@ public class OrderStepDefinitions extends StepDefinitions {
     	for (Order o : this.getSystem().getOrders()) {
         	if (o.getOrderPlacer().equals(customer)) {
             	hasOrder = true;
+				currentOrder = o;
             	break;
         	}
     	}
