@@ -127,7 +127,9 @@ public class OrderController {
         }
 
 		// NEED TO IMPLEMENT: something to check if the order is already placed
-
+		if(order.getDatePlaced() != null){
+			throw new GroceryStoreException("order has already been placed");
+		}
 		// Find the item in the system
 		Item item = Item.getWithName(itemName);
 		
