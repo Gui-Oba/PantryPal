@@ -50,12 +50,6 @@ CucumberTestRunner > Cucumber > Create and delete orders > Create and delete ord
       orderAssignee = null
       [32mAnd [0m[32mthe newly-created order shall have deadline [0m[32m[1m"SameDay"[0m            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_deadline(java.lang.String)[0m
       [32mAnd [0m[32mthe newly-created order shall have [0m[32m[1m0[0m[32m items[0m                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_items(java.lang.Integer)[0m
-    Debug: Current Order Details:
-    Order Number: 5
-    Customer: obiwan212
-    Deadline: SameDay
-    Date Placed: null
-    Items in Order: []
       [32mAnd [0m[32mthe newly-created order shall not have been placed[0m               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_not_have_been_placed()[0m
       [32mAnd [0m[32mthe total number of orders shall be [0m[32m[1m5[0m                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
 
@@ -103,12 +97,6 @@ CucumberTestRunner > Cucumber > Create and delete orders > Create and delete ord
       orderAssignee = null
       [32mAnd [0m[32mthe newly-created order shall have deadline [0m[32m[1m"InOneDay"[0m            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_deadline(java.lang.String)[0m
       [32mAnd [0m[32mthe newly-created order shall have [0m[32m[1m0[0m[32m items[0m                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_items(java.lang.Integer)[0m
-    Debug: Current Order Details:
-    Order Number: 10
-    Customer: obiwan212
-    Deadline: InOneDay
-    Date Placed: null
-    Items in Order: []
       [32mAnd [0m[32mthe newly-created order shall not have been placed[0m                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_not_have_been_placed()[0m
       [32mAnd [0m[32mthe total number of orders shall be [0m[32m[1m5[0m                             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
 
@@ -156,12 +144,6 @@ CucumberTestRunner > Cucumber > Create and delete orders > Create and delete ord
       orderAssignee = null
       [32mAnd [0m[32mthe newly-created order shall have deadline [0m[32m[1m"InTwoDays"[0m            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_deadline(java.lang.String)[0m
       [32mAnd [0m[32mthe newly-created order shall have [0m[32m[1m0[0m[32m items[0m                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_items(java.lang.Integer)[0m
-    Debug: Current Order Details:
-    Order Number: 15
-    Customer: anakin501
-    Deadline: InTwoDays
-    Date Placed: null
-    Items in Order: []
       [32mAnd [0m[32mthe newly-created order shall not have been placed[0m                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_not_have_been_placed()[0m
       [32mAnd [0m[32mthe total number of orders shall be [0m[32m[1m5[0m                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
 
@@ -209,12 +191,6 @@ CucumberTestRunner > Cucumber > Create and delete orders > Create and delete ord
       orderAssignee = null
       [32mAnd [0m[32mthe newly-created order shall have deadline [0m[32m[1m"InThreeDays"[0m        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_deadline(java.lang.String)[0m
       [32mAnd [0m[32mthe newly-created order shall have [0m[32m[1m0[0m[32m items[0m                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_items(java.lang.Integer)[0m
-    Debug: Current Order Details:
-    Order Number: 20
-    Customer: alice
-    Deadline: InThreeDays
-    Date Placed: null
-    Items in Order: []
       [32mAnd [0m[32mthe newly-created order shall not have been placed[0m               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_not_have_been_placed()[0m
       [32mAnd [0m[32mthe total number of orders shall be [0m[32m[1m5[0m                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_total_number_of_orders_shall_be(java.lang.Integer)[0m
 
@@ -3298,19 +3274,10 @@ CucumberTestRunner > Cucumber > Update order > Update order - Successfully add a
         | d     | Chicken noodle soup | 5        |
       [32mWhen [0m[32mthe user attempts to add item [0m[32m[1m"Eggs"[0m[32m to the order with ID [0m[32m[1m"c"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_order_with_id(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
-      [31mAnd [0m[31mthe order with ID [0m[31m[1m"c"[0m[31m shall include [0m[31m[1m1[0m[31m [0m[31m[1m"Eggs"[0m                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order with ID c does not exist. ==> expected: not <null>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertNotNull.failNull(AssertNotNull.java:49)
-          	at org.junit.jupiter.api.AssertNotNull.assertNotNull(AssertNotNull.java:35)
-          	at org.junit.jupiter.api.Assertions.assertNotNull(Assertions.java:312)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include(OrderStepDefinitions.java:307)
-          	at ✽.the order with ID "c" shall include 1 "Eggs"(classpath:UpdateOrder.feature:35)[0m
-      [36mAnd [0m[36mthe order with ID [0m[36m[1m"c"[0m[36m shall include [0m[36m[1m1[0m[36m distinct items[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Eggs"[0m                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
+      [32mAnd [0m[32mthe order with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update order > Update order - Successfully add a new item to an order > Update order - Successfully add a new item to an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Successfully add a new item to an order - Examples - Example #1.2 FAILED
-    org.opentest4j.AssertionFailedError at OrderStepDefinitions.java:307
+CucumberTestRunner > Cucumber > Update order > Update order - Successfully add a new item to an order > Update order - Successfully add a new item to an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Successfully add a new item to an order - Examples - Example #1.2 PASSED
 
 CucumberTestRunner > Cucumber > Update order > Update order - Successfully add a new item to an order > Update order - Successfully add a new item to an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Successfully add a new item to an order - Examples - Example #1.3 STANDARD_OUT
 
@@ -3338,19 +3305,10 @@ CucumberTestRunner > Cucumber > Update order > Update order - Successfully add a
         | d     | Chicken noodle soup | 5        |
       [32mWhen [0m[32mthe user attempts to add item [0m[32m[1m"Chicken noodle soup"[0m[32m to the order with ID [0m[32m[1m"c"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_order_with_id(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
-      [31mAnd [0m[31mthe order with ID [0m[31m[1m"c"[0m[31m shall include [0m[31m[1m1[0m[31m [0m[31m[1m"Chicken noodle soup"[0m                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order with ID c does not exist. ==> expected: not <null>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertNotNull.failNull(AssertNotNull.java:49)
-          	at org.junit.jupiter.api.AssertNotNull.assertNotNull(AssertNotNull.java:35)
-          	at org.junit.jupiter.api.Assertions.assertNotNull(Assertions.java:312)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include(OrderStepDefinitions.java:307)
-          	at ✽.the order with ID "c" shall include 1 "Chicken noodle soup"(classpath:UpdateOrder.feature:35)[0m
-      [36mAnd [0m[36mthe order with ID [0m[36m[1m"c"[0m[36m shall include [0m[36m[1m1[0m[36m distinct items[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Chicken noodle soup"[0m                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
+      [32mAnd [0m[32mthe order with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update order > Update order - Successfully add a new item to an order > Update order - Successfully add a new item to an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Successfully add a new item to an order - Examples - Example #1.3 FAILED
-    org.opentest4j.AssertionFailedError at OrderStepDefinitions.java:307
+CucumberTestRunner > Cucumber > Update order > Update order - Successfully add a new item to an order > Update order - Successfully add a new item to an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Successfully add a new item to an order - Examples - Example #1.3 PASSED
 
 CucumberTestRunner > Cucumber > Update order > Update order - Try to add item to an order that doesn't exist > Update order - Try to add item to an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to add item to an order that doesn't exist - Examples - Example #1.1 STANDARD_OUT
 
@@ -3473,19 +3431,10 @@ CucumberTestRunner > Cucumber > Update order > Update order - Try to add item th
       [32mWhen [0m[32mthe user attempts to add item [0m[32m[1m"Dragon tail"[0m[32m to the order with ID [0m[32m[1m"c"[0m       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_order_with_id(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"there is no item called \"Dragon tail\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
       [32mAnd [0m[32mno item shall exist with name [0m[32m[1m"Dragon tail"[0m                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.no_item_shall_exist_with_name(java.lang.String)[0m
-      [31mAnd [0m[31mthe order with ID [0m[31m[1m"c"[0m[31m shall not include any items called [0m[31m[1m"Dragon tail"[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order with ID c does not exist. ==> expected: not <null>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertNotNull.failNull(AssertNotNull.java:49)
-          	at org.junit.jupiter.api.AssertNotNull.assertNotNull(AssertNotNull.java:35)
-          	at org.junit.jupiter.api.Assertions.assertNotNull(Assertions.java:312)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(OrderStepDefinitions.java:331)
-          	at ✽.the order with ID "c" shall not include any items called "Dragon tail"(classpath:UpdateOrder.feature:59)[0m
-      [36mAnd [0m[36mthe order with ID [0m[36m[1m"c"[0m[36m shall include [0m[36m[1m0[0m[36m distinct items[0m                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order with ID [0m[32m[1m"c"[0m[32m shall not include any items called [0m[32m[1m"Dragon tail"[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
+      [32mAnd [0m[32mthe order with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m0[0m[32m distinct items[0m                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update order > Update order - Try to add item that doesn't exist to an order > Update order - Try to add item that doesn't exist to an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to add item that doesn't exist to an order - Examples - Example #1.2 FAILED
-    org.opentest4j.AssertionFailedError at OrderStepDefinitions.java:331
+CucumberTestRunner > Cucumber > Update order > Update order - Try to add item that doesn't exist to an order > Update order - Try to add item that doesn't exist to an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to add item that doesn't exist to an order - Examples - Example #1.2 PASSED
 
 CucumberTestRunner > Cucumber > Update order > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to add an item to an order that already contains that item STANDARD_OUT
 
@@ -3515,7 +3464,7 @@ CucumberTestRunner > Cucumber > Update order > ca.mcgill.ecse.grocerymanagements
           [31mjava.lang.RuntimeException: Unable to create orderItem due to item. See https://manual.umple.org?RE002ViolationofAssociationMultiplicity.html
           	at ca.mcgill.ecse.grocerymanagementsystem.model.OrderItem.<init>(OrderItem.java:51)
           	at ca.mcgill.ecse.grocerymanagementsystem.model.Order.addOrderItem(Order.java:176)
-          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.addItemToOrder(OrderController.java:108)
+          	at ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController.addItemToOrder(OrderController.java:109)
           	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_add_item_to_the_order_with_id(OrderStepDefinitions.java:150)
           	at ✽.the user attempts to add item "Eggs" to the order with ID "a"(classpath:UpdateOrder.feature:68)[0m
       [36mThen [0m[36mthe system shall raise the error [0m[36m[1m"order already includes item \"Eggs\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
@@ -3684,19 +3633,10 @@ CucumberTestRunner > Cucumber > Update order > ca.mcgill.ecse.grocerymanagements
         | d     | Chicken noodle soup | 5        |
       [32mWhen [0m[32mthe user attempts to set the quantity of item [0m[32m[1m"Eggs"[0m[32m in the order with ID [0m[32m[1m"a"[0m[32m to [0m[32m[1m0[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_set_the_quantity_of_item_in_the_order_with_id_to(java.lang.String,java.lang.String,int)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
-      [31mAnd [0m[31mthe order with ID [0m[31m[1m"a"[0m[31m shall not include any items called [0m[31m[1m"Eggs"[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order should not include any items called Eggs ==> expected: <false> but was: <true>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
-          	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
-          	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(OrderStepDefinitions.java:340)
-          	at ✽.the order with ID "a" shall not include any items called "Eggs"(classpath:UpdateOrder.feature:94)[0m
-      [36mAnd [0m[36mthe order with ID [0m[36m[1m"a"[0m[36m shall include [0m[36m[1m0[0m[36m distinct items[0m                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order with ID [0m[32m[1m"a"[0m[32m shall not include any items called [0m[32m[1m"Eggs"[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
+      [32mAnd [0m[32mthe order with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m0[0m[32m distinct items[0m                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update order > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Successfully remove item from order by setting its quantity to zero FAILED
-    org.opentest4j.AssertionFailedError at OrderStepDefinitions.java:340
+CucumberTestRunner > Cucumber > Update order > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Successfully remove item from order by setting its quantity to zero PASSED
 
 CucumberTestRunner > Cucumber > Update order > Update order - Try to update quantity of item in an order that doesn't exist > Update order - Try to update quantity of item in an order that doesn't exist - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Try to update quantity of item in an order that doesn't exist - Examples - Example #1.1 STANDARD_OUT
 
@@ -3817,19 +3757,10 @@ CucumberTestRunner > Cucumber > Update order > Update order - Update quantity of
         | d     | Chicken noodle soup | 5        |
       [32mWhen [0m[32mthe user attempts to set the quantity of item [0m[32m[1m"Eggs"[0m[32m in the order with ID [0m[32m[1m"c"[0m[32m to [0m[32m[1m1[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_user_attempts_to_set_the_quantity_of_item_in_the_order_with_id_to(java.lang.String,java.lang.String,int)[0m
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"order does not include item \"Eggs\""[0m            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
-      [31mAnd [0m[31mthe order with ID [0m[31m[1m"c"[0m[31m shall not include any items called [0m[31m[1m"Eggs"[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order with ID c does not exist. ==> expected: not <null>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertNotNull.failNull(AssertNotNull.java:49)
-          	at org.junit.jupiter.api.AssertNotNull.assertNotNull(AssertNotNull.java:35)
-          	at org.junit.jupiter.api.Assertions.assertNotNull(Assertions.java:312)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(OrderStepDefinitions.java:331)
-          	at ✽.the order with ID "c" shall not include any items called "Eggs"(classpath:UpdateOrder.feature:111)[0m
-      [36mAnd [0m[36mthe order with ID [0m[36m[1m"c"[0m[36m shall include [0m[36m[1m0[0m[36m distinct items[0m                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order with ID [0m[32m[1m"c"[0m[32m shall not include any items called [0m[32m[1m"Eggs"[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_not_include_any_items_called(java.lang.String,java.lang.String)[0m
+      [32mAnd [0m[32mthe order with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m0[0m[32m distinct items[0m                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_order_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Update order > Update order - Update quantity of item when order doesn't contain that item > Update order - Update quantity of item when order doesn't contain that item - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Update quantity of item when order doesn't contain that item - Examples - Example #1.2 FAILED
-    org.opentest4j.AssertionFailedError at OrderStepDefinitions.java:331
+CucumberTestRunner > Cucumber > Update order > Update order - Update quantity of item when order doesn't contain that item > Update order - Update quantity of item when order doesn't contain that item - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Update quantity of item when order doesn't contain that item - Examples - Example #1.2 PASSED
 
 CucumberTestRunner > Cucumber > Update order > Update order - Unsuccessfully update quantity of item in order > Update order - Unsuccessfully update quantity of item in order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update order - Unsuccessfully update quantity of item in order - Examples - Example #1.1 STANDARD_OUT
 
@@ -4000,12 +3931,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 30
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@76a82f33[shipmentNumber:30]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@7997b197[shipmentNumber:30]
       dateOrdered=null
-      groceryManagementSystem = 6bab2585
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@76a82f33[shipmentNumber:30]
+      groceryManagementSystem = 11dee337
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@7997b197[shipmentNumber:30]
       dateOrdered=null
-      groceryManagementSystem = 6bab2585
+      groceryManagementSystem = 11dee337
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Chicken noodle soup"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
     found item Chicken noodle soup
@@ -4040,12 +3971,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id c
     from hash map, the ship number for id c is 36
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@f19c9d2[shipmentNumber:36]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@644c78d4[shipmentNumber:36]
       dateOrdered=null
-      groceryManagementSystem = 7807ac2c
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@f19c9d2[shipmentNumber:36]
+      groceryManagementSystem = 532a02d9
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@644c78d4[shipmentNumber:36]
       dateOrdered=null
-      groceryManagementSystem = 7807ac2c
+      groceryManagementSystem = 532a02d9
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Eggs"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -4079,12 +4010,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id c
     from hash map, the ship number for id c is 40
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@b91d8c4[shipmentNumber:40]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@611f8234[shipmentNumber:40]
       dateOrdered=null
-      groceryManagementSystem = 4b6166aa
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@b91d8c4[shipmentNumber:40]
+      groceryManagementSystem = 7bb3a9fe
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@611f8234[shipmentNumber:40]
       dateOrdered=null
-      groceryManagementSystem = 4b6166aa
+      groceryManagementSystem = 7bb3a9fe
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Chicken noodle soup"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Chicken noodle soup
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -4241,12 +4172,12 @@ CucumberTestRunner > Cucumber > Update shipment > ca.mcgill.ecse.grocerymanageme
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"shipment already includes item \"Eggs\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
     looking for number with id a
     from hash map, the ship number for id a is 58
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@a77614d[shipmentNumber:58]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@7cbee484[shipmentNumber:58]
       dateOrdered=null
-      groceryManagementSystem = 4fd4cae3
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@a77614d[shipmentNumber:58]
+      groceryManagementSystem = 7f811d00
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@7cbee484[shipmentNumber:58]
       dateOrdered=null
-      groceryManagementSystem = 4fd4cae3
+      groceryManagementSystem = 7f811d00
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m200[0m[32m [0m[32m[1m"Eggs"[0m                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -4311,12 +4242,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 66
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@2baa8d82[shipmentNumber:66]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@b91d8c4[shipmentNumber:66]
       dateOrdered=null
-      groceryManagementSystem = 319dead1
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@2baa8d82[shipmentNumber:66]
+      groceryManagementSystem = 4b6166aa
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@b91d8c4[shipmentNumber:66]
       dateOrdered=null
-      groceryManagementSystem = 319dead1
+      groceryManagementSystem = 4b6166aa
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Eggs"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -4350,12 +4281,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 70
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@791cbf87[shipmentNumber:70]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@a77614d[shipmentNumber:70]
       dateOrdered=null
-      groceryManagementSystem = a7e2d9d
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@791cbf87[shipmentNumber:70]
+      groceryManagementSystem = 4fd4cae3
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@a77614d[shipmentNumber:70]
       dateOrdered=null
-      groceryManagementSystem = a7e2d9d
+      groceryManagementSystem = 4fd4cae3
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m3[0m[32m [0m[32m[1m"Eggs"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -4389,12 +4320,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 74
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@754777cd[shipmentNumber:74]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@4a067c25[shipmentNumber:74]
       dateOrdered=null
-      groceryManagementSystem = 2b52c0d6
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@754777cd[shipmentNumber:74]
+      groceryManagementSystem = a1217f9
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@4a067c25[shipmentNumber:74]
       dateOrdered=null
-      groceryManagementSystem = 2b52c0d6
+      groceryManagementSystem = a1217f9
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m42[0m[32m [0m[32m[1m"Eggs"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -4579,12 +4510,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"quantity must be non-negative"[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
     looking for number with id a
     from hash map, the ship number for id a is 98
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@7de0c6ae[shipmentNumber:98]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@791cbf87[shipmentNumber:98]
       dateOrdered=null
-      groceryManagementSystem = a486d78
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@7de0c6ae[shipmentNumber:98]
+      groceryManagementSystem = a7e2d9d
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@791cbf87[shipmentNumber:98]
       dateOrdered=null
-      groceryManagementSystem = a486d78
+      groceryManagementSystem = a7e2d9d
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m200[0m[32m [0m[32m[1m"Eggs"[0m                                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -4618,12 +4549,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"quantity must be non-negative"[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
     looking for number with id a
     from hash map, the ship number for id a is 102
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@cdc3aae[shipmentNumber:102]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@754777cd[shipmentNumber:102]
       dateOrdered=null
-      groceryManagementSystem = 7ef2d7a6
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@cdc3aae[shipmentNumber:102]
+      groceryManagementSystem = 2b52c0d6
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@754777cd[shipmentNumber:102]
       dateOrdered=null
-      groceryManagementSystem = 7ef2d7a6
+      groceryManagementSystem = 2b52c0d6
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m200[0m[32m [0m[32m[1m"Eggs"[0m                                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -4657,12 +4588,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"shipment has already been ordered"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
     looking for number with id b
     from hash map, the ship number for id b is 107
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@5dcbb60[shipmentNumber:107]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@372ea2bc[shipmentNumber:107]
       dateOrdered=2025-02-24
-      groceryManagementSystem = 4c36250e
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@5dcbb60[shipmentNumber:107]
+      groceryManagementSystem = 4cc76301
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@372ea2bc[shipmentNumber:107]
       dateOrdered=2025-02-24
-      groceryManagementSystem = 4c36250e
+      groceryManagementSystem = 4cc76301
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"b"[0m[32m shall include [0m[32m[1m100[0m[32m [0m[32m[1m"Eggs"[0m                                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
     found item Chicken noodle soup
@@ -4697,12 +4628,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"shipment has already been ordered"[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
     looking for number with id b
     from hash map, the ship number for id b is 111
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@21526f6c[shipmentNumber:111]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@2f08c4b[shipmentNumber:111]
       dateOrdered=2025-02-24
-      groceryManagementSystem = 49f5c307
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@21526f6c[shipmentNumber:111]
+      groceryManagementSystem = 3f19b8b3
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@2f08c4b[shipmentNumber:111]
       dateOrdered=2025-02-24
-      groceryManagementSystem = 49f5c307
+      groceryManagementSystem = 3f19b8b3
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"b"[0m[32m shall include [0m[32m[1m150[0m[32m [0m[32m[1m"Chicken noodle soup"[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
     found item Chicken noodle soup

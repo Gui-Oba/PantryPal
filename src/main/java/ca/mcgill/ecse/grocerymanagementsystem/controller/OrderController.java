@@ -97,11 +97,19 @@ public class OrderController {
 		if (order == null) {
             throw new GroceryStoreException("there is no order with number \"" + orderNumber + "\"");
         }
+		if(order.getDatePlaced() != null){
+			throw new GroceryStoreException("order has already been placed");
+		}
 
 		// Get the item form its name
 		Item item = Item.getWithName(itemName);
 		if (item == null) {
 			throw new GroceryStoreException("there is no item called \"" + itemName + "\"");
+		}
+		for(OrderItem oi : order.getOrderItems()){
+			if(oi.getItem().getName().equals(itemName)){
+				throw new GroceryStoreException("order already includes item \""+itemName+"\"");
+			}
 		}
 		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		// Update order with item, assume quantity 1
@@ -134,7 +142,7 @@ public class OrderController {
 		if (newQuantity < 0) {
 			throw new GroceryStoreException("quantity must be non-negative");
 		} else if (newQuantity == 0) {
-			order.removeOrderItem(orderItem);
+			orderItem.delete();
 		} else {
 			orderItem.setQuantity(newQuantity);
 		}
