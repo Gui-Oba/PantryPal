@@ -206,15 +206,17 @@ public class OrderStepDefinitions extends StepDefinitions {
         		}
     		}
 
-    	boolean hasOrder = false;
+    	boolean hasNewOrder = false;
     	for (Order o : this.getSystem().getOrders()) {
         	if (o.getOrderPlacer().equals(customer)) {
-            	hasOrder = true;
-				currentOrder = o;
-            	break;
+				if(!orderIdToNumber.containsValue(o.getOrderNumber())){
+					hasNewOrder = true;
+					currentOrder = o;
+					break;
+				}
         	}
     	}
-    	assertTrue(hasOrder, "Customer " + name + " does not have a new order.");
+    	assertTrue(hasNewOrder, "Customer " + name + " does not have a new order.");
 	}
 
 	@Then("an order shall exist with ID {string}")
@@ -246,15 +248,27 @@ public class OrderStepDefinitions extends StepDefinitions {
 		boolean doesNotExist = true;
 		List<Order> lO = this.getSystem().getOrders();
 		for(Order o : lO){
-			if(o.getOrderNumber() == orderNumber)
+			if(o.getOrderNumber() == orderNumber) {
 				doesNotExist = false;
+				break;
+			}
 		}
 		assertTrue(doesNotExist, "An order with number " + orderNumber + " exists when it should not.");
 	}
 
 	@Then("the newly-created order shall have deadline {string}")
 	public void the_newly_created_order_shall_have_deadline(String deadline) {
+		// Parse the expected deadline
 		DeliveryDeadline expectedDeadline = parseDeliveryDeadline(deadline);
+
+		// Log the expected and actual deadlines
+		System.out.println("Expected deadline: " + expectedDeadline);
+		System.out.println("Actual deadline: " + this.currentOrder.getDeadline());
+
+		// Log additional order details for debugging
+		System.out.println("Order details: " + this.currentOrder.toString());
+
+
     	assertEquals(expectedDeadline, this.currentOrder.getDeadline(), 
         "Newly created order does not have the expected deadline.");
 	}
@@ -267,6 +281,15 @@ public class OrderStepDefinitions extends StepDefinitions {
 
 	@Then("the newly-created order shall not have been placed")
 	public void the_newly_created_order_shall_not_have_been_placed() {
+
+		System.out.println("Debug: Current Order Details:");
+		System.out.println("Order Number: " + this.currentOrder.getOrderNumber());
+		System.out.println("Customer: " + this.currentOrder.getOrderPlacer().getUser().getUsername());
+		System.out.println("Deadline: " + this.currentOrder.getDeadline());
+		System.out.println("Date Placed: " + this.currentOrder.getDatePlaced());
+		System.out.println("Items in Order: " + this.currentOrder.getOrderItems());
+
+
 		assertNotNull(this.currentOrder, "No shipment has been placed.");
     	assertNull(this.currentOrder.getDatePlaced(), "The newly created order has already been placed.");
 	}

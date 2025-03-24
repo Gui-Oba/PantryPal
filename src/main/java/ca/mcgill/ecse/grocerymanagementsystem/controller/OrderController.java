@@ -55,8 +55,9 @@ public class OrderController {
 		}
 
 		// Create a new order marked with current date
-		Date currentDate = new Date(System.currentTimeMillis());
-		Order newOrder = new Order(currentDate, deadline, gms, orderPlacer);
+		//Date currentDate = new Date(System.currentTimeMillis());
+		//Order newOrder = new Order(currentDate, deadline, gms, orderPlacer);
+		Order newOrder = new Order(null, deadline, gms, orderPlacer);
 
 		// Add new order to the system
 		gms.addOrder(newOrder);
