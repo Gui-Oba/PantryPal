@@ -31,6 +31,7 @@ public class Order
   private DeliveryDeadline deadline;
   private int totalCost;
   private int pricePaid;
+  //temporary field to implement step definitions
 
   //Autounique Attributes
   private int orderNumber;

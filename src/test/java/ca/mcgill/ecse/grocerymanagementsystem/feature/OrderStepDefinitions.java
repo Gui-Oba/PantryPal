@@ -73,7 +73,7 @@ public class OrderStepDefinitions extends StepDefinitions {
 
 			String id = row.get("id");
 			int orderNumber = o.getOrderNumber();
-			this.orderIdToNumber.put(id, orderNumber);
+			orderIdToNumber.put(id, orderNumber);
 
 		}
 	}

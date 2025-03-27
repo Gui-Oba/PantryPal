@@ -22,6 +22,7 @@ Feature: Process order
       | Grain of rice       |     1 | perishable      |      100 |      1 |
 
   Scenario Outline: Successfully check out a bulk order of bananas
+    ####NEED TO UPDATE THE ORDER STEP DEFINITION TO INITIALIZE STATE###
     Given the following orders exist in the system
       | id   | datePlaced | deadline   | customer   | assignee | state              |
       | <id> | NULL       | <deadline> | <customer> | NULL     | under construction |
