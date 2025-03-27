@@ -27,13 +27,13 @@ import io.cucumber.java.en.When;
 
 public class OrderStepDefinitions extends StepDefinitions {
 
-	private Map<String, Integer> orderIdToNumber;
+	public static Map<String, Integer> orderIdToNumber;
 	private Order currentOrder;
 
 	@Before
 	public void before() {
 		super.before();
-		this.orderIdToNumber = new HashMap<>();
+		orderIdToNumber = new HashMap<>();
 		this.currentOrder = null;
 	}
 
@@ -380,4 +380,5 @@ public class OrderStepDefinitions extends StepDefinitions {
 			return null;
 		}
 	}
+
 }
