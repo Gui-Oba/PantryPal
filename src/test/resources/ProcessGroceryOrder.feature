@@ -285,6 +285,12 @@ Feature: Process order
     Then the system shall not raise any errors
     And the order shall be "ready for delivery"
 
+
+    # if datePlaces is today make sure that the Date is today's Date
+    # similar to thing in shipment step defintiions: if date is "NULL" convert to null
+    # if the date string is the string"today", then return today's date (another case, similarly)
+          # in controller, find today's date and compare today's date
+    # now, also have to change the order step definitions, check top of doc "given the following orders exit" uses "today", "yesterday"
     Examples: 
       | orderId            | datePlaced | deadline    |
       # Can always assemble order on the day it is due
@@ -399,6 +405,8 @@ Feature: Process order
       | cancelled          | NULL        | order was already cancelled                                          |
       | cancelled          | alice       | order was already cancelled                                          |
 
+
+    #now we have to add a state as a field INTO the model
   Scenario Outline: Successfully deliver order
     Given the following orders exist in the system
       | id    | datePlaced   | deadline   | customer  | assignee | state              |
