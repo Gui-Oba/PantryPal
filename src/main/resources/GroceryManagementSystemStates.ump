@@ -3,7 +3,10 @@ class Order {
 
     status {
         UnderConstruction {
-            
+            addOrderItem(Item i, int q)
+                [this.numberOfOrderItems()<=49 && q<=10 && i.getQuantityInInventory()>=q]
+                / { addOI(Item i, int q); }
+                -> UnderConstruction;
         }
         Pending {
             
@@ -24,9 +27,14 @@ class Order {
 
         }
         Delivered {
-            
+
         }
 
+    }
+
+    private void addOI(Item i, int q){
+        OrderItem o = new OrderItem(q, this.getGroceryManagementSystem(), this, i);
+        this.addOrderItem(o);
     }
 
 }
