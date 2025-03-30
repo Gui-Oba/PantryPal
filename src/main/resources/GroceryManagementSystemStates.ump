@@ -1,0 +1,32 @@
+class Order {
+    depend java.time.LocalDate;
+
+    status {
+        UnderConstruction {
+            
+        }
+        Pending {
+            
+        }
+        Placed {
+            
+        }
+        Cancelled {
+
+        }
+        Placed {
+
+        }
+        InPreparation {
+
+        }
+        ReadyForDelivery {
+
+        }
+        Delivered {
+            
+        }
+
+    }
+
+}
