@@ -3,38 +3,172 @@ class Order {
 
     status {
         UnderConstruction {
-            addOrderItem(Item i, int q)
+            addOI(Item i, int q)
                 [this.numberOfOrderItems()<=49 && q<=10 && i.getQuantityInInventory()>=q]
-                / { addOI(Item i, int q); }
+                / { add(Item i, int q); }
                 -> UnderConstruction;
+
+            //error for number of order items >49
+            addOI(Item i, int q)
+                [this.numberOfOrderItems()>49]
+                / { orderItemMaxCapacity(); }
+                -> UnderConstruction;
+
+            //error for q>10
+            addOI(Item i, int q)
+                [this.numberOfOrderItems()>49]
+                / { qOutOfBounds(); }
+                -> UnderConstruction;
+
+            //error for i.getQuantityInInventory<q
+            addOI(Item i, int q)
+                [i.getQuantityInInventory()<q]
+                / { inventoryMaxCap(i); }
+                -> UnderConstruction;
+
+            //successfully remove item
+            remove(Item i, int q)
+                [existsInOrder(i)]
+                / { removeOI(i); }
+                -> UnderConstruction;
+
+            //unsuccessfully remove item due to in existent item
+            remove(Item i, int q)
+                [!existsInOrder(i)]
+                / { cannotRemove(); }
+                -> UnderConstruction;
+
+            //TODO: successfully change q
+            changeOIQuantity(Item i, int q)
+                []
+                / { }
+                -> UnderConstruction;
+
+            //TODO: item does not exist in order, helper method to display error
+            changeOIQuantity(Item i, int q)
+                []
+                / { }
+                -> UnderConstruction;
+
+            //TODO: new quantity is not valid, helper method to display error
+            changeOIQuantity(Item i, int q)
+                []
+                / { }
+                -> UnderConstruction;
+
+            //checkout
+            checkout()
+               [this.hasOrderItems()]
+               -> Pending;
+
+           //TODO: cancel order. need to delete order(?) as action
+           cancel()
+                []
+                / { }
+                -> Cancelled;
         }
         Pending {
-            
+            //TODO: need to fix calculateCost helper method to do as instructions explain
+            entry / {
+                calculateCost();
+            };
+
+            //TODO: implement using instructions on how to calculate cost using points. use helper method as needed.
+            //use points
+            usePoints()
+                []
+                / { }
+                -> Pending;
+
+            //TODO: place order. ensure order is paid as guard!
+            placeOrder()
+                []
+                / { }
+                -> Placed;
+
+            //TODO: cancel order. need to delete order(?) as action
+            cancel()
+                []
+                / { }
+                -> Cancelled;
         }
         Placed {
-            
-        }
-        Cancelled {
+            //TODO: cancel order. need to delete order(?) as action. MAKE SURE TO RESTORE ORIGINAL NUMBER OF ITEMS IN INVENTORY WITH HELPER METHOD FOR THIS ONE AS AN ACTION!!!!
+            cancel()
+                []
+                / { }
+                -> Cancelled;
 
-        }
-        Placed {
-
+            //TODO: only move to in preparation if employee is assigned. use helper method to assign employee to order.
+            assign(Employee e)
+                []
+                / { }
+                -> InPreparation;
         }
         InPreparation {
+            //TODO: successfully assemble order. to be successfully assembled, "Orders that contain perishable items can only be assembled on their delivery date". check current date to ensure it is equal to the delivery date in helper method.
+            assemble()
+                []
+                / { }
+                -> ReadyForDelivery;
 
+            //TODO: unsuccessfully assemble order. try to assemble order with a perishable item NOT on delivery date. THROW RUNTIME EXCEPTION error.
+            assemble()
+                []
+                / { }
+                -> InPreparation;
         }
         ReadyForDelivery {
-
+            //TODO: change state if current date is the date of delivery. check logic for this by checking date placed + deadline = today.
+            deliver()
+                []
+                / { }
+                -> Delivered;
         }
-        Delivered {
-
-        }
-
+        Delivered {}
+        Cancelled {}
     }
 
-    private void addOI(Item i, int q){
+    private void add(Item i, int q){
         OrderItem o = new OrderItem(q, this.getGroceryManagementSystem(), this, i);
         this.addOrderItem(o);
     }
-
+    private void orderItemMaxCapacity(){
+        throw new RuntimeException(
+            String.format("Error: Order has max number of distinct items."));
+    }
+    private void qOutOfBounds(){
+        throw new RuntimeException(
+        String.format("Error: Cannot order more than 10 of an item."));
+    }
+    private void inventoryMaxCap(Item i){
+        throw new RuntimeException(
+        String.format("Error: item \"%s\" has low inventory.", i.getName()));
+    }
+    private boolean existsInOrder(Item i){
+        for( OrderItem oi : this.getOrderItems()){
+            if (oi.getItem().equals(i))
+                return true;
+        }
+        return false;
+    }
+    private void removeOI(Item i){
+        for( OrderItem oi : this.getOrderItems()){
+            if (oi.getItem().equals(i)){
+                oi.delete();
+                return;
+            }
+        }
+    }
+    private void cannotRemove(){
+        throw new RuntimeException(
+        String.format("Error: Cannot remove an item that does not exist in an order."));
+    }
+    private void calculateCost(){
+        int tc = 0;
+        for( OrderItem oi : this.getOrderItems()){
+            tc = tc + oi.getItem().getPrice();
+        }
+        this.setTotalCost(tc);
+    }
 }
