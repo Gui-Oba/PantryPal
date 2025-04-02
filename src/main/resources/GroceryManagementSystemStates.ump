@@ -76,7 +76,7 @@ class Order {
             //TODO: implement using instructions on how to calculate cost using points. use helper method as needed.
             //use points
             usePoints()
-                []
+                []11
                 / { }
                 -> Pending;
 
@@ -164,6 +164,7 @@ class Order {
         throw new RuntimeException(
         String.format("Error: Cannot remove an item that does not exist in an order."));
     }
+
     private void calculateCost(){
         int tc = 0;
         for( OrderItem oi : this.getOrderItems()){
@@ -171,9 +172,16 @@ class Order {
         }
         this.setTotalCost(tc);
     }
+    private void calculateDiscount (OrderItem oi) {
+        return (1 - (oi.getQuantity() * 0.05));
+    }
+
+
+
 
     // takes in item and the new preferred quantity
     private void updateItemQuantity (Item i, int q) {
+        //setQuantity(q);
         removeOI(i);
         add(i, q);
     }
