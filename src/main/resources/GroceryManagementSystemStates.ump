@@ -38,22 +38,22 @@ class Order {
                 / { cannotRemove(); }
                 -> UnderConstruction;
 
-            //TODO: successfully change q
+            //TO CHECK: successfully change q
             changeOIQuantity(Item i, int q)
-                []
-                / { }
+                [existsInOrder(i) && q <= 10 && i.getQuantityInInventory() >= q]
+                / { updateItemQuantity(i, q) }
                 -> UnderConstruction;
 
-            //TODO: item does not exist in order, helper method to display error
+            //TO CHECK: item does not exist in order, helper method to display error
             changeOIQuantity(Item i, int q)
-                []
-                / { }
+                [!existsInOrder(i)]
+                / { itemNotInOrder(i); }
                 -> UnderConstruction;
 
-            //TODO: new quantity is not valid, helper method to display error
+            //TO CHECK: new quantity is not valid, helper method to display error
             changeOIQuantity(Item i, int q)
-                []
-                / { }
+                [!(q >= 0 && q <= 10)]
+                / { invalidQuantity(q); }
                 -> UnderConstruction;
 
             //checkout
@@ -61,10 +61,10 @@ class Order {
                [this.hasOrderItems()]
                -> Pending;
 
-           //TODO: cancel order. need to delete order(?) as action
+           //TO CHECK: cancel order. need to delete order(?) as action
            cancel()
                 []
-                / { }
+                / { this.delete(); }
                 -> Cancelled;
         }
         Pending {
@@ -89,7 +89,7 @@ class Order {
             //TODO: cancel order. need to delete order(?) as action
             cancel()
                 []
-                / { }
+                / { this.delete(); }
                 -> Cancelled;
         }
         Placed {
@@ -171,4 +171,27 @@ class Order {
         }
         this.setTotalCost(tc);
     }
+
+    // takes in item and the new preferred quantity
+    private void updateItemQuantity (Item i, int q) {
+        removeOI(i);
+        add(i, q);
+    }
+
+    private void itemNotInOrder(Item i) {
+        throw new RuntimeException(
+        String.format("Error: order does not include item \"%s\"", i.getName()));
+    }
+
+    private void invalidQuantity(int q) {
+        if (q < 0) {
+            throw new RuntimeException(
+            String.format("Error: quantity must be non-negative"));
+        } else {
+            throw new RuntimeException(
+            String.format("Error: quantity cannot exceed 10"));
+        }
+    }
+
+
 }
