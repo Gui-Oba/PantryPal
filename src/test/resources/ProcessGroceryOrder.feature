@@ -139,7 +139,7 @@ Feature: Process order
     And "<customer>" shall have <points> points
     And the quantity of item "Eggs" shall be <newQtyEggs>
     And the quantity of item "Chicken noodle soup" shall be <newQtySoup>
-    And the quantity of item "Bananas" shall be <newQtyBananas>
+    And the quantity of item "Banana" shall be <newQtyBananas>
     And the quantity of item "Grain of rice" shall be <newQtyRice>
 
     Examples: 
@@ -276,7 +276,7 @@ Feature: Process order
     Given the following orders exist in the system
       | id                 | datePlaced   | deadline   | customer  | assignee | state          |
       | with_perishable    | <datePlaced> | <deadline> | obiwan212 | alice    | in preparation |
-      | without_perishable | <datePlaced> | <deadline> | anakin212 | bob      | in preparation |
+      | without_perishable | <datePlaced> | <deadline> | anakin501 | bob      | in preparation |
     And the following items are part of orders
       | order              | item                | quantity |
       | with_perishable    | Chicken noodle soup |        1 |
