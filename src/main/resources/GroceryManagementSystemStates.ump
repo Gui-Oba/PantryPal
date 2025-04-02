@@ -68,35 +68,35 @@ class Order {
                 -> Cancelled;
         }
         Pending {
-            //TODO: need to fix calculateCost helper method to do as instructions explain
+            //TO CHECK: fixed calculateCost()  
             entry / {
                 calculateCost();
             };
 
-            //TODO: implement using instructions on how to calculate cost using points. use helper method as needed.
+            //TO CHECK: implement using instructions on how to calculate cost using points. use helper method as needed.
             //use points
             usePoints()
-                []11
-                / { }
+                []
+                / { usePoints(); }
                 -> Pending;
 
-            //TODO: place order. ensure order is paid as guard!
+            //TO FINISH: place order. ensure order is paid as guard!
             placeOrder()
-                []
-                / { }
+                [] // don't know how to place the guard
+                / { removeFromInventory(); }
                 -> Placed;
 
-            //TODO: cancel order. need to delete order(?) as action
+            //TO CHECK: cancel order. need to delete order(?) as action
             cancel()
                 []
                 / { this.delete(); }
                 -> Cancelled;
         }
         Placed {
-            //TODO: cancel order. need to delete order(?) as action. MAKE SURE TO RESTORE ORIGINAL NUMBER OF ITEMS IN INVENTORY WITH HELPER METHOD FOR THIS ONE AS AN ACTION!!!!
+            //TO CHECK: cancel order. need to delete order(?) as action. MAKE SURE TO RESTORE ORIGINAL NUMBER OF ITEMS IN INVENTORY WITH HELPER METHOD FOR THIS ONE AS AN ACTION!!!!
             cancel()
                 []
-                / { }
+                / { restoreQuantities(); this.delete(); }
                 -> Cancelled;
 
             //TODO: only move to in preparation if employee is assigned. use helper method to assign employee to order.
@@ -167,13 +167,18 @@ class Order {
 
     private void calculateCost(){
         int tc = 0;
-        for( OrderItem oi : this.getOrderItems()){
-            tc = tc + (oi.getItem().getPrice()) * calculateDiscount(oi) * oi.getQuantity();
+
+        if (this.getDeadline().equals(sameDay)) {
+            tc = tc + 500;
+        }
+
+        for(OrderItem oi : this.getOrderItems()){
+            tc = tc + (int) ((oi.getItem().getPrice()) * calculateDiscount(oi) * oi.getQuantity());
         }
         this.setTotalCost(tc);
     }
-    private void calculateDiscount (OrderItem oi) {
-        return (1 - (oi.getQuantity() * 0.05));
+    private float calculateDiscount (OrderItem oi) {
+        return (1 - ((oi.getQuantity() - 1) * 0.05));
     }
 
 
@@ -200,6 +205,35 @@ class Order {
             String.format("Error: quantity cannot exceed 10"));
         }
     }
+
+    private void usePoints () {
+        int points = this.getOrderPlacer().getNumberOfPoints();
+        this.setTotalCost(this.getTotalCost() - points);
+    }
+
+    private void removeFromInventory () {
+        private List<OrderItem> orderItems = this.getOrderItems();
+
+        int newQuantityInInventory = 0;
+
+        for (OrderItem i : orderItems) {
+            newQuantityInInventory = i.getItem().getQuantityInInventory() - i.getQuantity();
+            i.getItem().setQuantityInInventory(newQuantityInInventory);
+        }
+
+    }
+
+    private void restoreQuantities () {
+        private List<OrderItem> orderItems = this.getOrderItems();
+
+        int newQuantityInInventory = 0;
+
+        for (OrderItem i : orderItems) {
+            newQuantityInInventory = i.getItem().getQuantityInInventory() + i.getQuantity();
+            i.getItem().setQuantityInInventory(newQuantityInInventory);
+        }
+    }
+
 
 
 }
