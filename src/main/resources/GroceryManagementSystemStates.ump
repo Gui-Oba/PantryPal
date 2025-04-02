@@ -168,7 +168,7 @@ class Order {
     private void calculateCost(){
         int tc = 0;
         for( OrderItem oi : this.getOrderItems()){
-            tc = tc + oi.getItem().getPrice();
+            tc = tc + (oi.getItem().getPrice()) * calculateDiscount(oi) * oi.getQuantity();
         }
         this.setTotalCost(tc);
     }
