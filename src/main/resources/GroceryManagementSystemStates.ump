@@ -38,22 +38,22 @@ class Order {
                 / { cannotRemove(); }
                 -> UnderConstruction;
 
-            //TODO: successfully change q
+            //TO CHECK: successfully change q
             changeOIQuantity(Item i, int q)
-                []
-                / { }
+                [existsInOrder(i) && q <= 10 && i.getQuantityInInventory() >= q]
+                / { updateItemQuantity(i, q) }
                 -> UnderConstruction;
 
-            //TODO: item does not exist in order, helper method to display error
+            //TO CHECK: item does not exist in order, helper method to display error
             changeOIQuantity(Item i, int q)
-                []
-                / { }
+                [!existsInOrder(i)]
+                / { itemNotInOrder(i); }
                 -> UnderConstruction;
 
-            //TODO: new quantity is not valid, helper method to display error
+            //TO CHECK: new quantity is not valid, helper method to display error
             changeOIQuantity(Item i, int q)
-                []
-                / { }
+                [!(q >= 0 && q <= 10)]
+                / { invalidQuantity(q); }
                 -> UnderConstruction;
 
             //checkout
@@ -61,60 +61,60 @@ class Order {
                [this.hasOrderItems()]
                -> Pending;
 
-           //TODO: cancel order. need to delete order(?) as action
+           //TO CHECK: cancel order. need to delete order(?) as action
            cancel()
                 []
-                / { }
+                / { this.delete(); }
                 -> Cancelled;
         }
         Pending {
-            //TODO: need to fix calculateCost helper method to do as instructions explain
+            //TO CHECK: fixed calculateCost()  
             entry / {
                 calculateCost();
             };
 
-            //TODO: implement using instructions on how to calculate cost using points. use helper method as needed.
+            //TO CHECK: implement using instructions on how to calculate cost using points. use helper method as needed.
             //use points
             usePoints()
                 []
-                / { }
+                / { usePoints(); }
                 -> Pending;
 
-            //TODO: place order. ensure order is paid as guard!
+            //TO FINISH: place order. ensure order is paid as guard!
             placeOrder()
-                []
-                / { }
+                [] // don't know how to place the guard
+                / { removeFromInventory(); }
                 -> Placed;
 
-            //TODO: cancel order. need to delete order(?) as action
+            //TO CHECK: cancel order. need to delete order(?) as action
             cancel()
                 []
-                / { }
+                / { this.delete(); }
                 -> Cancelled;
         }
         Placed {
-            //TODO: cancel order. need to delete order(?) as action. MAKE SURE TO RESTORE ORIGINAL NUMBER OF ITEMS IN INVENTORY WITH HELPER METHOD FOR THIS ONE AS AN ACTION!!!!
+            //TO CHECK: cancel order. need to delete order(?) as action. MAKE SURE TO RESTORE ORIGINAL NUMBER OF ITEMS IN INVENTORY WITH HELPER METHOD FOR THIS ONE AS AN ACTION!!!!
             cancel()
                 []
-                / { }
+                / { restoreQuantities(); this.delete(); }
                 -> Cancelled;
 
             //TODO: only move to in preparation if employee is assigned. use helper method to assign employee to order.
             assign(Employee e)
-                []
-                / { }
+                [this.getOrderAssignee() == null]
+                / { this.setOrderAssignee(e); e.addOrdersAssigned(this); }
                 -> InPreparation;
         }
         InPreparation {
             //TODO: successfully assemble order. to be successfully assembled, "Orders that contain perishable items can only be assembled on their delivery date". check current date to ensure it is equal to the delivery date in helper method.
             assemble()
-                []
-                / { }
+                [containsPerishable()]
+                / { cannotBeAssembled() }
                 -> ReadyForDelivery;
 
             //TODO: unsuccessfully assemble order. try to assemble order with a perishable item NOT on delivery date. THROW RUNTIME EXCEPTION error.
             assemble()
-                []
+                [this.assemblyFinished()]
                 / { }
                 -> InPreparation;
         }
@@ -122,7 +122,7 @@ class Order {
             //TODO: change state if current date is the date of delivery. check logic for this by checking date placed + deadline = today.
             //localdate.now ; know when an order was placed + deadline must = now date
             deliver()
-                []
+                [(Date) (this.getDeadline()).equals(Date.getTime())]
                 / { }
                 -> Delivered;
         }
@@ -166,11 +166,108 @@ class Order {
         throw new RuntimeException(
         String.format("Error: Cannot remove an item that does not exist in an order."));
     }
+
     private void calculateCost(){
         int tc = 0;
-        for( OrderItem oi : this.getOrderItems()){
-            tc = tc + oi.getItem().getPrice();
+
+        if (this.getDeadline().equals(sameDay)) {
+            tc = tc + 500;
+        }
+
+        for(OrderItem oi : this.getOrderItems()){
+            tc = tc + (int) ((oi.getItem().getPrice()) * calculateDiscount(oi) * oi.getQuantity());
         }
         this.setTotalCost(tc);
     }
+    private float calculateDiscount (OrderItem oi) {
+        return (1 - ((oi.getQuantity() - 1) * 0.05));
+    }
+
+
+
+
+    // takes in item and the new preferred quantity
+    private void updateItemQuantity (Item i, int q) {
+        //setQuantity(q);
+        removeOI(i);
+        add(i, q);
+    }
+
+    private void itemNotInOrder(Item i) {
+        throw new RuntimeException(
+        String.format("Error: order does not include item \"%s\"", i.getName()));
+    }
+
+    private void invalidQuantity(int q) {
+        if (q < 0) {
+            throw new RuntimeException(
+            String.format("Error: quantity must be non-negative"));
+        } else {
+            throw new RuntimeException(
+            String.format("Error: quantity cannot exceed 10"));
+        }
+    }
+
+    private void usePoints () {
+        int points = this.getOrderPlacer().getNumberOfPoints();
+        this.setTotalCost(this.getTotalCost() - points);
+    }
+
+    private void removeFromInventory () {
+        private List<OrderItem> orderItems = this.getOrderItems();
+
+        int newQuantityInInventory = 0;
+
+        for (OrderItem i : orderItems) {
+            newQuantityInInventory = i.getItem().getQuantityInInventory() - i.getQuantity();
+            i.getItem().setQuantityInInventory(newQuantityInInventory);
+        }
+
+    }
+
+    private void restoreQuantities () {
+        private List<OrderItem> orderItems = this.getOrderItems();
+
+        int newQuantityInInventory = 0;
+
+        for (OrderItem i : orderItems) {
+            newQuantityInInventory = i.getItem().getQuantityInInventory() + i.getQuantity();
+            i.getItem().setQuantityInInventory(newQuantityInInventory);
+        }
+    }
+
+    private boolean containsPerishable () {
+            boolean hasPerishable = false;
+            private List<OrderItem> orderItems = this.getOrderItems();
+
+            for (OrderItem i : orderItems) {
+                if (i.getItem().getIsPerishable()) {hasPerishable = true; break;}
+            }
+
+            if ((Date) (this.getDeadline()).equals(this.getDatePlaced())) {hasPerishable = false;}
+
+            return hasPerishable;
+    }
+
+    private void cannotBeAssembled () {
+        throw new RuntimeException(
+            String.format("cannot finish assembling an order with perishable items before the deadline"));
+    }
+
+    private boolean assemblyFinished () {
+        boolean hasPerishable = false;
+        private List<OrderItem> orderItems = this.getOrderItems();
+        
+        for (OrderItem i : orderItems) {
+                if (i.getItem().getIsPerishable()) {hasPerishable = true; break;}
+        }
+
+        boolean isDeliveryDate = ((Date) (this.getDeadline()).equals(this.getDatePlaced()));
+
+        if ((hasPerishable && isDeliveryDate) || (!hasPerishable)) {return true;}
+
+        return false;
+    }
+
+
 }
