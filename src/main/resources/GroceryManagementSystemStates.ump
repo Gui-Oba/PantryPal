@@ -108,20 +108,20 @@ class Order {
         InPreparation {
             //TODO: successfully assemble order. to be successfully assembled, "Orders that contain perishable items can only be assembled on their delivery date". check current date to ensure it is equal to the delivery date in helper method.
             assemble()
-                []
-                / { }
+                [containsPerishable()]
+                / { cannotBeAssembled() }
                 -> ReadyForDelivery;
 
             //TODO: unsuccessfully assemble order. try to assemble order with a perishable item NOT on delivery date. THROW RUNTIME EXCEPTION error.
             assemble()
-                []
+                [this.assemblyFinished()]
                 / { }
                 -> InPreparation;
         }
         ReadyForDelivery {
             //TODO: change state if current date is the date of delivery. check logic for this by checking date placed + deadline = today.
             deliver()
-                []
+                [(Date) (this.getDeadline()).equals(Date.getTime())]
                 / { }
                 -> Delivered;
         }
@@ -234,6 +234,38 @@ class Order {
         }
     }
 
+    private boolean containsPerishable () {
+            boolean hasPerishable = false;
+            private List<OrderItem> orderItems = this.getOrderItems();
+
+            for (OrderItem i : orderItems) {
+                if (i.getItem().getIsPerishable()) {hasPerishable = true; break;}
+            }
+
+            if ((Date) (this.getDeadline()).equals(this.getDatePlaced())) {hasPerishable = false;}
+
+            return hasPerishable;
+    }
+
+    private void cannotBeAssembled () {
+        throw new RuntimeException(
+            String.format("cannot finish assembling an order with perishable items before the deadline"));
+    }
+
+    private boolean assemblyFinished () {
+        boolean hasPerishable = false;
+        private List<OrderItem> orderItems = this.getOrderItems();
+        
+        for (OrderItem i : orderItems) {
+                if (i.getItem().getIsPerishable()) {hasPerishable = true; break;}
+        }
+
+        boolean isDeliveryDate = ((Date) (this.getDeadline()).equals(this.getDatePlaced()));
+
+        if ((hasPerishable && isDeliveryDate) || (!hasPerishable)) {return true;}
+
+        return false;
+    }
 
 
 }
