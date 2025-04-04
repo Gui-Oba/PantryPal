@@ -199,12 +199,11 @@ class Order {
     }
 
     private void invalidQuantity(int q) {
+        this.setHasErrorMsg(true);
         if (q < 0) {
-            throw new RuntimeException(
-            String.format("Error: quantity must be non-negative"));
+            this.setErrorMsg("Error: quantity must be non-negative");
         } else {
-            throw new RuntimeException(
-            String.format("Error: quantity cannot exceed 10"));
+            this.setErrorMsg("Error: quantity cannot exceed 10");
         }
     }
 
