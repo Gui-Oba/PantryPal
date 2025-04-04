@@ -38,19 +38,19 @@ class Order {
                 / { cannotRemove(); }
                 -> UnderConstruction;
 
-            //TO CHECK: successfully change q
+            //successfully change q
             changeOIQuantity(Item i, int q)
                 [existsInOrder(i) && q <= 10 && i.getQuantityInInventory() >= q]
                 / { updateItemQuantity(i, q) }
                 -> UnderConstruction;
 
-            //TO CHECK: item does not exist in order, helper method to display error
+            //item does not exist in order, helper method to display error
             changeOIQuantity(Item i, int q)
                 [!existsInOrder(i)]
                 / { itemNotInOrder(i); }
                 -> UnderConstruction;
 
-            //TO CHECK: new quantity is not valid, helper method to display error
+            //new quantity is not valid, helper method to display error
             changeOIQuantity(Item i, int q)
                 [!(q >= 0 && q <= 10)]
                 / { invalidQuantity(q); }
@@ -61,9 +61,8 @@ class Order {
                [this.hasOrderItems()]
                -> Pending;
 
-           //TO CHECK: cancel order. need to delete order(?) as action
+           //cancel order. need to delete order(?) as action
             cancel()
-                / { this.delete(); }
                 -> Cancelled;
         }
         Pending {
@@ -72,44 +71,46 @@ class Order {
                 calculateCost();
             };
 
-            //TO CHECK: implement using instructions on how to calculate cost using points. use helper method as needed.
+            
             //use points
             usePoints()
-                []
                 / { usePoints(); }
                 -> Pending;
 
-            !
+            
             placeOrder()
                 [this.getPricedPaid() == this.getTotalCost()] 
                 / { removeFromInventory(); }
                 -> Placed;
 
-            //TO CHECK: cancel order. need to delete order(?) as action
+            //not deleting order
             cancel()
-                []
-                / { this.delete(); }
                 -> Cancelled;
         }
         Placed {
-            //TO CHECK: cancel order. need to delete order(?) as action. MAKE SURE TO RESTORE ORIGINAL NUMBER OF ITEMS IN INVENTORY WITH HELPER METHOD FOR THIS ONE AS AN ACTION!!!!
+            //cancel order. need to delete order(?) as action. MAKE SURE TO RESTORE ORIGINAL NUMBER OF ITEMS IN INVENTORY WITH HELPER METHOD FOR THIS ONE AS AN ACTION!!!!
             cancel()
-                []
-                / { restoreQuantities(); this.delete(); }
+                / { restoreQuantities(); }
                 -> Cancelled;
 
-            //TODO: only move to in preparation if employee is assigned. use helper method to assign employee to order.
+            //only move to in preparation if employee is assigned. use helper method to assign employee to order.
             assign(Employee e)
                 [this.getOrderAssignee() == null]
-                / { this.setOrderAssignee(e); e.addOrdersAssigned(this); }
+                / { this.setOrderAssignee(e); }
                 -> InPreparation;
         }
         InPreparation {
             //TODO: successfully assemble order. to be successfully assembled, "Orders that contain perishable items can only be assembled on their delivery date". check current date to ensure it is equal to the delivery date in helper method.
             assemble()
-                [containsPerishable()]
+                [containsPerishable() && ]
                 / { cannotBeAssembled() }
                 -> ReadyForDelivery;
+
+            //can successfully assemble order if it does not have perishable items
+            assemble()
+                [!containsPerishable()]
+                -> ReadyForDelivery;
+
 
             //TODO: unsuccessfully assemble order. try to assemble order with a perishable item NOT on delivery date. THROW RUNTIME EXCEPTION error.
             assemble()
@@ -188,9 +189,10 @@ class Order {
 
     // takes in item and the new preferred quantity
     private void updateItemQuantity (Item i, int q) {
-        //setQuantity(q);
-        removeOI(i);
-        add(i, q);
+        for( OrderItem oi : this.getOrderItems()){
+            if (oi.getItem().equals(i))
+                oi.setQuantity(q);
+        }
     }
 
     private void itemNotInOrder(Item i) {
@@ -236,16 +238,16 @@ class Order {
     }
 
     private boolean containsPerishable () {
-            boolean hasPerishable = false;
             private List<OrderItem> orderItems = this.getOrderItems();
 
             for (OrderItem i : orderItems) {
-                if (i.getItem().getIsPerishable()) {hasPerishable = true; break;}
+                if (i.getItem().getIsPerishable()) {
+                    return true;
+                }
             }
+            //if ((Date) (this.getDeadline()).equals(this.getDatePlaced())) {hasPerishable = false;}
 
-            if ((Date) (this.getDeadline()).equals(this.getDatePlaced())) {hasPerishable = false;}
-
-            return hasPerishable;
+            return false;
     }
 
     private void cannotBeAssembled () {
