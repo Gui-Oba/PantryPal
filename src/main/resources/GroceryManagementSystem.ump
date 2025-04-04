@@ -40,6 +40,8 @@ class Order {
   autounique orderNumber;
   Date datePlaced;
   enum DeliveryDeadline { sameDay, inOneDay, inTwoDays, inThreeDays}
+  String errorMsg;
+  boolean hasErrorMsg;
   DeliveryDeadline deadline;
   // Total cost of the order, without considering points.
   lazy immutable Integer totalCost;
