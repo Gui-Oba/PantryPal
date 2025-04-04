@@ -5,7 +5,7 @@ class Order {
         UnderConstruction {
             addOI(Item i, int q)
                 [this.numberOfOrderItems()<=49 && q<=10 && i.getQuantityInInventory()>=q]
-                / { add(Item i, int q); }
+                / { add(i, q); }
                 -> UnderConstruction;
 
             //error for number of order items >49
@@ -41,7 +41,7 @@ class Order {
             //successfully change q
             changeOIQuantity(Item i, int q)
                 [existsInOrder(i) && q <= 10 && i.getQuantityInInventory() >= q]
-                / { updateItemQuantity(i, q) }
+                / { updateItemQuantity(i, q); }
                 -> UnderConstruction;
 
             //item does not exist in order, helper method to display error
@@ -66,20 +66,20 @@ class Order {
                 -> Cancelled;
         }
         Pending {
-            //TO CHECK: fixed calculateCost()  
+            //TO CHECK: fixed calculateCost()
             entry / {
                 calculateCost();
             };
 
-            
+
             //use points
-            usePoints()
-                / { usePoints(); }
+            usePointsInOrder()
+                / { useCustomerPoints(); }
                 -> Pending;
 
-            
+
             placeOrder()
-                [this.getPricedPaid() == this.getTotalCost()] 
+                [this.getPricePaid() == this.getTotalCost()]
                 / { removeFromInventory(); addPoints(); }
                 -> Placed;
 
@@ -143,7 +143,7 @@ class Order {
     }
     private void inventoryMaxCap(Item i){
         this.setHasErrorMsg(true);
-        this.setErrorMsg("Error: item \"%s\" has low inventory.", i.getName());
+        this.setErrorMsg("Error: item "+i.getName()+" has low inventory.");
     }
     private boolean existsInOrder(Item i){
         for( OrderItem oi : this.getOrderItems()){
@@ -166,28 +166,31 @@ class Order {
     }
 
 
-    // Cost is calculated this way:
-    // for every order item:
-    //      cost of order item = (cost of item) * (quantity of item) * (discount factor)
-    // (discount factor) is calculated with an additional method below, here's how it's calculated:
-    // for every additional quantity, 5% is subtracted from 100%, so 2 quantities will return 95%, 3 --> 90%, and so on
-    // NOTE: names used here are not the same as the names of the variables used in the code
+    private void calculateCost() {
+        int totalCost = 0;
 
-    private void calculateCost(){
-        int tc = 0;
-
-        if (this.getDeadline().equals(DeliveryDeadline.sameDay)) {
-            tc = tc + 500;
-        }
-
-        for(OrderItem oi : this.getOrderItems()){
-            tc = tc + (int) ((oi.getItem().getPrice()) * oi.getQuantity() * calculateDiscount(oi));
-        }
-        this.setTotalCost(tc);
+    //same day delivery fee
+    if (this.getDeadline() == DeliveryDeadline.SameDay) {
+        totalCost += 500;
     }
 
-    private float calculateDiscount (OrderItem oi) {
-        return (1 - ((oi.getQuantity() - 1) * 0.05));
+    for (OrderItem oi : this.getOrderItems()) {
+        int unitPrice = oi.getItem().getPrice(); // in cents
+        int quantity = oi.getQuantity();
+        int discountMultiplier = calculateDiscountMultiplier(quantity); // scaled to 1000
+
+        //calc discounted cost
+        int itemCost = unitPrice * quantity * discountMultiplier / 1000;
+        totalCost += itemCost;
+    }
+
+    this.setTotalCost(totalCost);
+    }
+
+    private int calculateDiscountMultiplier(int quantity) {
+        int discount = (quantity - 1) * 50;
+        if (discount > 450) discount = 450;
+        return 1000 - discount;
     }
 
 
@@ -203,7 +206,8 @@ class Order {
 
     private void itemNotInOrder(Item i) {
         this.setHasErrorMsg(true);
-        this.setErrorMsg("Error: order does not include item \"%s\"", i.getName());
+        String e = "Error: order does not include item "+ i.getName();
+        this.setErrorMsg(e);
     }
 
     private void invalidQuantity(int q) {
@@ -215,18 +219,17 @@ class Order {
         }
     }
 
-    private void usePoints () {
+    private void useCustomerPoints () {
         int points = this.getOrderPlacer().getNumberOfPoints();
         this.setTotalCost(this.getTotalCost() - points);
         this.getOrderPlacer().setNumberOfPoints(0);
     }
 
     private void removeFromInventory () {
-        private List<OrderItem> orderItems = this.getOrderItems();
 
         int newQuantityInInventory = 0;
 
-        for (OrderItem i : orderItems) {
+        for (OrderItem i : this.getOrderItems()) {
             newQuantityInInventory = i.getItem().getQuantityInInventory() - i.getQuantity();
             i.getItem().setQuantityInInventory(newQuantityInInventory);
         }
@@ -234,26 +237,21 @@ class Order {
     }
 
     private void restoreQuantities () {
-        private List<OrderItem> orderItems = this.getOrderItems();
 
         int newQuantityInInventory = 0;
 
-        for (OrderItem i : orderItems) {
+        for (OrderItem i : this.getOrderItems()) {
             newQuantityInInventory = i.getItem().getQuantityInInventory() + i.getQuantity();
             i.getItem().setQuantityInInventory(newQuantityInInventory);
         }
     }
 
     private boolean containsPerishable () {
-            private List<OrderItem> orderItems = this.getOrderItems();
-
-            for (OrderItem i : orderItems) {
+            for (OrderItem i : this.getOrderItems()) {
                 if (i.getItem().getIsPerishable()) {
                     return true;
                 }
             }
-            //if ((Date) (this.getDeadline()).equals(this.getDatePlaced())) {hasPerishable = false;}
-
             return false;
     }
 
@@ -262,20 +260,6 @@ class Order {
         this.setErrorMsg("cannot finish assembling an order with perishable items before the deadline");
     }
 
-    private boolean assemblyFinished () {
-        boolean hasPerishable = false;
-        private List<OrderItem> orderItems = this.getOrderItems();
-        
-        for (OrderItem i : orderItems) {
-                if (i.getItem().getIsPerishable()) {hasPerishable = true; break;}
-        }
-
-        boolean isDeliveryDate = ((Date) (this.getDeadline()).equals(this.getDatePlaced()));
-
-        if ((hasPerishable && isDeliveryDate) || (!hasPerishable)) {return true;}
-
-        return false;
-    }
 
     private boolean isDateOfDelivery(){
         LocalDate today = LocalDate.now();
@@ -312,7 +296,7 @@ class Order {
         for (OrderItem oi : orderItems) {
             total_points += (oi.getItem().getNumberOfPoints() * oi.getQuantity());
         }
-        this.getOrderPlacer().setNumberOfPoints(this.getOrderPlacer().getNumberOfPoints + total_points);
+        this.getOrderPlacer().setNumberOfPoints(this.getOrderPlacer().getNumberOfPoints() + total_points);
     }
 
 
