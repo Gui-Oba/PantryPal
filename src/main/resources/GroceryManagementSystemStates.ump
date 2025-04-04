@@ -16,7 +16,7 @@ class Order {
 
             //error for q>10
             addOI(Item i, int q)
-                [this.numberOfOrderItems()>49]
+                [q>10]
                 / { qOutOfBounds(); }
                 -> UnderConstruction;
 
@@ -62,8 +62,7 @@ class Order {
                -> Pending;
 
            //TO CHECK: cancel order. need to delete order(?) as action
-           cancel()
-                []
+            cancel()
                 / { this.delete(); }
                 -> Cancelled;
         }
