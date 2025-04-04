@@ -4,7 +4,7 @@
 package ca.mcgill.ecse.grocerymanagementsystem.model;
 
 // line 36 "../../../../../../model.ump"
-// line 118 "../../../../../../model.ump"
+// line 120 "../../../../../../model.ump"
 public class Manager extends UserRole
 {
 
