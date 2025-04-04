@@ -27,13 +27,13 @@ class Order {
                 -> UnderConstruction;
 
             //successfully remove item
-            remove(Item i, int q)
+            remove(Item i)
                 [existsInOrder(i)]
                 / { removeOI(i); }
                 -> UnderConstruction;
 
             //unsuccessfully remove item due to in existent item
-            remove(Item i, int q)
+            remove(Item i)
                 [!existsInOrder(i)]
                 / { cannotRemove(); }
                 -> UnderConstruction;

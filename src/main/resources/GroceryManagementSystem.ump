@@ -41,6 +41,8 @@ class Order {
   Date datePlaced;
   enum DeliveryDeadline { sameDay, inOneDay, inTwoDays, inThreeDays}
   DeliveryDeadline deadline;
+  String errorMsg;
+  boolean hasErrorMsg;
   // Total cost of the order, without considering points.
   lazy immutable Integer totalCost;
   // Amount that the customer actually had to pay for the order.
