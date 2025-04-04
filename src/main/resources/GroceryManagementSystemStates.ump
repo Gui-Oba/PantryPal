@@ -100,10 +100,9 @@ class Order {
                 -> InPreparation;
         }
         InPreparation {
-            //TODO: successfully assemble order. to be successfully assembled, "Orders that contain perishable items can only be assembled on their delivery date". check current date to ensure it is equal to the delivery date in helper method.
+            //successfully assemble order. to be successfully assembled, "Orders that contain perishable items can only be assembled on their delivery date". check current date to ensure it is equal to the delivery date in helper method.
             assemble()
-                [containsPerishable() && ]
-                / { cannotBeAssembled() }
+                [containsPerishable() && isDateOfDelivery()]
                 -> ReadyForDelivery;
 
             //can successfully assemble order if it does not have perishable items
@@ -112,18 +111,17 @@ class Order {
                 -> ReadyForDelivery;
 
 
-            //TODO: unsuccessfully assemble order. try to assemble order with a perishable item NOT on delivery date. THROW RUNTIME EXCEPTION error.
+            //unsuccessfully assemble order. try to assemble order with a perishable item NOT on delivery date.
             assemble()
-                [this.assemblyFinished()]
-                / { }
+                [containsPerishable() && !isDateOfDelivery()]
+                / { cannotBeAssembled(); }
                 -> InPreparation;
         }
         ReadyForDelivery {
-            //TODO: change state if current date is the date of delivery. check logic for this by checking date placed + deadline = today.
+            //change state if current date is the date of delivery. check logic for this by checking date placed + deadline = today.
             //localdate.now ; know when an order was placed + deadline must = now date
             deliver()
-                [(Date) (this.getDeadline()).equals(Date.getTime())]
-                / { }
+                [isDateOfDelivery()]
                 -> Delivered;
         }
         Delivered {}
@@ -267,6 +265,34 @@ class Order {
 
         if ((hasPerishable && isDeliveryDate) || (!hasPerishable)) {return true;}
 
+        return false;
+    }
+
+    private boolean isDateOfDelivery(){
+        LocalDate today = LocalDate.now();
+        LocalDate datePlaced = this.getDatePlaced().toLocalDate();
+
+        DeliveryDeadline deadline = this.getDeadline();
+        if(deadline == DeliveryDeadline.SameDay){
+            if(today.equals(datePlaced))
+                return true;
+            return false;
+        }
+        if(deadline == DeliveryDeadline.InOneDay){
+            if(today.equals(datePlaced.plusDays(1))
+                return true;
+            return false;
+        }
+        if(deadline == DeliveryDeadline.InTwoDays){
+            if(today.equals(datePlaced.plusDays(2))
+                return true;
+            return false;
+        }
+        if(deadline == DeliveryDeadline.InThreeDays){
+            if(today.equals(datePlaced.plusDays(3))
+                return true;
+            return false;
+        }
         return false;
     }
 
