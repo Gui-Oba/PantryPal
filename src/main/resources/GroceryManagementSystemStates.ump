@@ -218,6 +218,7 @@ class Order {
     private void usePoints () {
         int points = this.getOrderPlacer().getNumberOfPoints();
         this.setTotalCost(this.getTotalCost() - points);
+        this.getOrderPlacer().setNumberOfPoints(0);
     }
 
     private void removeFromInventory () {
