@@ -80,7 +80,7 @@ class Order {
             
             placeOrder()
                 [this.getPricedPaid() == this.getTotalCost()] 
-                / { removeFromInventory(); }
+                / { removeFromInventory(); addPoints(); }
                 -> Placed;
 
             //not deleting order
@@ -303,6 +303,16 @@ class Order {
             return false;
         }
         return false;
+    }
+
+    public void addPoints () {
+        int total_points  = 0;
+        List<OrderItem> orderItems = this.getOrderItems();
+
+        for (OrderItem oi : orderItems) {
+            total_points += (oi.getItem().getNumberOfPoints() * oi.getQuantity());
+        }
+        this.getOrderPlacer().setNumberOfPoints(this.getOrderPlacer().getNumberOfPoints + total_points);
     }
 
 
