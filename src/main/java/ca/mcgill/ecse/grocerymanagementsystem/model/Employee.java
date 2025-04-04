@@ -5,7 +5,7 @@ package ca.mcgill.ecse.grocerymanagementsystem.model;
 import java.util.*;
 
 // line 32 "../../../../../../model.ump"
-// line 429 "../../../../../../model.ump"
+// line 430 "../../../../../../model.ump"
 public class Employee extends UserRole
 {
 

@@ -8,7 +8,7 @@ import java.util.*;
 
 // line 40 "../../../../../../model.ump"
 // line 91 "../../../../../../model.ump"
-// line 439 "../../../../../../model.ump"
+// line 440 "../../../../../../model.ump"
 public class Order
 {
 
@@ -200,7 +200,7 @@ public class Order
         if (this.numberOfOrderItems()<=49&&q<=10&&i.getQuantityInInventory()>=q)
         {
         // line 98 "../../../../../../model.ump"
-          add(Item i, int q);
+          add(i, q);
           setStatus(Status.UnderConstruction);
           wasEventProcessed = true;
           break;
@@ -280,7 +280,7 @@ public class Order
         if (existsInOrder(i)&&q<=10&&i.getQuantityInInventory()>=q)
         {
         // line 134 "../../../../../../model.ump"
-          updateItemQuantity(i, q)
+          updateItemQuantity(i, q);
           setStatus(Status.UnderConstruction);
           wasEventProcessed = true;
           break;
@@ -359,7 +359,7 @@ public class Order
     return wasEventProcessed;
   }
 
-  public boolean usePoints()
+  public boolean usePointsInOrder()
   {
     boolean wasEventProcessed = false;
     
@@ -368,7 +368,7 @@ public class Order
     {
       case Pending:
         // line 167 "../../../../../../model.ump"
-        usePoints();
+        useCustomerPoints();
         setStatus(Status.Pending);
         wasEventProcessed = true;
         break;
@@ -729,7 +729,7 @@ public class Order
   // line 235 "../../../../../../model.ump"
    private void inventoryMaxCap(Item i){
     this.setHasErrorMsg(true);
-        this.setErrorMsg("Error: item \"%s\" has low inventory.", i.getName());
+        this.setErrorMsg("Error: item "+i.getName()+" has low inventory.");
   }
 
   // line 239 "../../../../../../model.ump"
@@ -770,7 +770,7 @@ public class Order
    private void calculateCost(){
     int tc = 0;
 
-        if (this.getDeadline().equals(DeliveryDeadline.sameDay)) {
+        if (this.getDeadline() == DeliveryDeadline.SameDay) {
             tc = tc + 500;
         }
 
@@ -800,10 +800,11 @@ public class Order
   // line 295 "../../../../../../model.ump"
    private void itemNotInOrder(Item i){
     this.setHasErrorMsg(true);
-        this.setErrorMsg("Error: order does not include item \"%s\"", i.getName());
+        String e = "Error: order does not include item "+ i.getName();
+        this.setErrorMsg(e);
   }
 
-  // line 300 "../../../../../../model.ump"
+  // line 301 "../../../../../../model.ump"
    private void invalidQuantity(int q){
     this.setHasErrorMsg(true);
         if (q < 0) {
@@ -813,14 +814,14 @@ public class Order
         }
   }
 
-  // line 309 "../../../../../../model.ump"
-   private void usePoints(){
+  // line 310 "../../../../../../model.ump"
+   private void useCustomerPoints(){
     int points = this.getOrderPlacer().getNumberOfPoints();
         this.setTotalCost(this.getTotalCost() - points);
         this.getOrderPlacer().setNumberOfPoints(0);
   }
 
-  // line 315 "../../../../../../model.ump"
+  // line 316 "../../../../../../model.ump"
    private void removeFromInventory(){
     private List<OrderItem> orderItems = this.getOrderItems();
 
@@ -832,7 +833,7 @@ public class Order
         }
   }
 
-  // line 327 "../../../../../../model.ump"
+  // line 328 "../../../../../../model.ump"
    private void restoreQuantities(){
     private List<OrderItem> orderItems = this.getOrderItems();
 
@@ -844,7 +845,7 @@ public class Order
         }
   }
 
-  // line 338 "../../../../../../model.ump"
+  // line 339 "../../../../../../model.ump"
    private boolean containsPerishable(){
     private List<OrderItem> orderItems = this.getOrderItems();
 
@@ -858,13 +859,13 @@ public class Order
             return false;
   }
 
-  // line 351 "../../../../../../model.ump"
+  // line 352 "../../../../../../model.ump"
    private void cannotBeAssembled(){
     this.setHasErrorMsg(true);
         this.setErrorMsg("cannot finish assembling an order with perishable items before the deadline");
   }
 
-  // line 356 "../../../../../../model.ump"
+  // line 357 "../../../../../../model.ump"
    private boolean assemblyFinished(){
     boolean hasPerishable = false;
         private List<OrderItem> orderItems = this.getOrderItems();
@@ -880,7 +881,7 @@ public class Order
         return false;
   }
 
-  // line 371 "../../../../../../model.ump"
+  // line 372 "../../../../../../model.ump"
    private boolean isDateOfDelivery(){
     LocalDate today = LocalDate.now();
         LocalDate datePlaced = this.getDatePlaced().toLocalDate();
@@ -909,7 +910,7 @@ public class Order
         return false;
   }
 
-  // line 399 "../../../../../../model.ump"
+  // line 400 "../../../../../../model.ump"
    public void addPoints(){
     int total_points  = 0;
         List<OrderItem> orderItems = this.getOrderItems();
