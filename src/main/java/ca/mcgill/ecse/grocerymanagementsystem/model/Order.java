@@ -6,7 +6,7 @@ import java.sql.Date;
 import java.util.*;
 
 // line 40 "../../../../../../model.ump"
-// line 123 "../../../../../../model.ump"
+// line 125 "../../../../../../model.ump"
 public class Order
 {
 
@@ -29,6 +29,8 @@ public class Order
   //Order Attributes
   private Date datePlaced;
   private DeliveryDeadline deadline;
+  private String errorMsg;
+  private boolean hasErrorMsg;
   private int totalCost;
   private int pricePaid;
 
@@ -49,10 +51,12 @@ public class Order
   // CONSTRUCTOR
   //------------------------
 
-  public Order(Date aDatePlaced, DeliveryDeadline aDeadline, GroceryManagementSystem aGroceryManagementSystem, Customer aOrderPlacer)
+  public Order(Date aDatePlaced, DeliveryDeadline aDeadline, String aErrorMsg, boolean aHasErrorMsg, GroceryManagementSystem aGroceryManagementSystem, Customer aOrderPlacer)
   {
     datePlaced = aDatePlaced;
     deadline = aDeadline;
+    errorMsg = aErrorMsg;
+    hasErrorMsg = aHasErrorMsg;
     canSetTotalCost = true;
     canSetPricePaid = true;
     orderNumber = nextOrderNumber++;
@@ -88,6 +92,22 @@ public class Order
     wasSet = true;
     return wasSet;
   }
+
+  public boolean setErrorMsg(String aErrorMsg)
+  {
+    boolean wasSet = false;
+    errorMsg = aErrorMsg;
+    wasSet = true;
+    return wasSet;
+  }
+
+  public boolean setHasErrorMsg(boolean aHasErrorMsg)
+  {
+    boolean wasSet = false;
+    hasErrorMsg = aHasErrorMsg;
+    wasSet = true;
+    return wasSet;
+  }
   /* Code from template attribute_SetImmutable */
   public boolean setTotalCost(int aTotalCost)
   {
@@ -117,6 +137,16 @@ public class Order
   public DeliveryDeadline getDeadline()
   {
     return deadline;
+  }
+
+  public String getErrorMsg()
+  {
+    return errorMsg;
+  }
+
+  public boolean getHasErrorMsg()
+  {
+    return hasErrorMsg;
   }
 
   /**
@@ -351,6 +381,8 @@ public class Order
   {
     return super.toString() + "["+
             "orderNumber" + ":" + getOrderNumber()+ "," +
+            "errorMsg" + ":" + getErrorMsg()+ "," +
+            "hasErrorMsg" + ":" + getHasErrorMsg()+ "," +
             "totalCost" + ":" + getTotalCost()+ "," +
             "pricePaid" + ":" + getPricePaid()+ "]" + System.getProperties().getProperty("line.separator") +
             "  " + "datePlaced" + "=" + (getDatePlaced() != null ? !getDatePlaced().equals(this)  ? getDatePlaced().toString().replaceAll("  ","    ") : "this" : "null") + System.getProperties().getProperty("line.separator") +

@@ -136,16 +136,16 @@ class Order {
     }
     //for runtime exception, catch runtime exception in controller and throw grocery store exception
     private void orderItemMaxCapacity(){
-        throw new RuntimeException(
-            String.format("Error: Order has max number of distinct items."));
+        this.setHasErrorMsg(true);
+        this.setErrorMsg("Error: Order has max number of distinct items.");
     }
     private void qOutOfBounds(){
-        throw new RuntimeException(
-        String.format("Error: Cannot order more than 10 of an item."));
+        this.setHasErrorMsg(true);
+        this.setErrorMsg("Error: Cannot order more than 10 of an item.");
     }
     private void inventoryMaxCap(Item i){
-        throw new RuntimeException(
-        String.format("Error: item \"%s\" has low inventory.", i.getName()));
+        this.setHasErrorMsg(true);
+        this.setErrorMsg("Error: item \"%s\" has low inventory.", i.getName());
     }
     private boolean existsInOrder(Item i){
         for( OrderItem oi : this.getOrderItems()){
@@ -163,8 +163,8 @@ class Order {
         }
     }
     private void cannotRemove(){
-        throw new RuntimeException(
-        String.format("Error: Cannot remove an item that does not exist in an order."));
+        this.setHasErrorMsg(true);
+        this.setErrorMsg("Error: Cannot remove an item that does not exist in an order.");
     }
 
     private void calculateCost(){
@@ -194,8 +194,8 @@ class Order {
     }
 
     private void itemNotInOrder(Item i) {
-        throw new RuntimeException(
-        String.format("Error: order does not include item \"%s\"", i.getName()));
+        this.setHasErrorMsg(true);
+        this.setErrorMsg("Error: order does not include item \"%s\"", i.getName());
     }
 
     private void invalidQuantity(int q) {
@@ -250,8 +250,8 @@ class Order {
     }
 
     private void cannotBeAssembled () {
-        throw new RuntimeException(
-            String.format("cannot finish assembling an order with perishable items before the deadline"));
+        this.setHasErrorMsg(true);
+        this.setErrorMsg("cannot finish assembling an order with perishable items before the deadline");
     }
 
     private boolean assemblyFinished () {

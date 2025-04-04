@@ -5,8 +5,8 @@ package ca.mcgill.ecse.grocerymanagementsystem.model;
 import java.sql.Date;
 import java.util.*;
 
-// line 60 "../../../../../../model.ump"
-// line 133 "../../../../../../model.ump"
+// line 62 "../../../../../../model.ump"
+// line 135 "../../../../../../model.ump"
 public class Shipment
 {
 
