@@ -66,7 +66,7 @@ class Order {
                 -> Cancelled;
         }
         Pending {
-            //TO CHECK: fixed calculateCost()
+            //fixed calculateCost()
             entry / {
                 calculateCost();
             };
@@ -169,22 +169,22 @@ class Order {
     private void calculateCost() {
         int totalCost = 0;
 
-    //same day delivery fee
-    if (this.getDeadline() == DeliveryDeadline.SameDay) {
-        totalCost += 500;
-    }
+        //same day delivery fee
+        if (this.getDeadline() == DeliveryDeadline.SameDay) {
+            totalCost += 500;
+        }
 
-    for (OrderItem oi : this.getOrderItems()) {
-        int unitPrice = oi.getItem().getPrice(); // in cents
-        int quantity = oi.getQuantity();
-        int discountMultiplier = calculateDiscountMultiplier(quantity); // scaled to 1000
+        for (OrderItem oi : this.getOrderItems()) {
+            int unitPrice = oi.getItem().getPrice(); // in cents
+            int quantity = oi.getQuantity();
+            int discountMultiplier = calculateDiscountMultiplier(quantity); // scaled to 1000
 
-        //calc discounted cost
-        int itemCost = unitPrice * quantity * discountMultiplier / 1000;
-        totalCost += itemCost;
-    }
+            //calc discounted cost
+            int itemCost = unitPrice * quantity * discountMultiplier / 1000;
+            totalCost += itemCost;
+        }
 
-    this.setTotalCost(totalCost);
+        this.setTotalCost(totalCost);
     }
 
     private int calculateDiscountMultiplier(int quantity) {

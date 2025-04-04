@@ -80,6 +80,27 @@ public class Order
     setStatus(Status.UnderConstruction);
   }
 
+  //second constructor:
+  public Order(Date aDatePlaced, DeliveryDeadline aDeadline, GroceryManagementSystem aGroceryManagementSystem, Customer aOrderPlacer)
+  {
+    datePlaced = aDatePlaced;
+    deadline = aDeadline;
+    orderNumber = nextOrderNumber++;
+    errorMsg = null;
+    hasErrorMsg = false;
+    boolean didAddGroceryManagementSystem = setGroceryManagementSystem(aGroceryManagementSystem);
+    if (!didAddGroceryManagementSystem)
+    {
+      throw new RuntimeException("Unable to create order due to groceryManagementSystem. See https://manual.umple.org?RE002ViolationofAssociationMultiplicity.html");
+    }
+    orderItems = new ArrayList<OrderItem>();
+    boolean didAddOrderPlacer = setOrderPlacer(aOrderPlacer);
+    if (!didAddOrderPlacer)
+    {
+      throw new RuntimeException("Unable to create ordersPlaced due to orderPlacer. See https://manual.umple.org?RE002ViolationofAssociationMultiplicity.html");
+    }
+  }
+
   //------------------------
   // INTERFACE
   //------------------------
