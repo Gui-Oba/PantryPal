@@ -279,17 +279,17 @@ class Order {
             return false;
         }
         if(deadline == DeliveryDeadline.InOneDay){
-            if(today.equals(datePlaced.plusDays(1))
+            if(today.equals(datePlaced.plusDays(1)))
                 return true;
             return false;
         }
         if(deadline == DeliveryDeadline.InTwoDays){
-            if(today.equals(datePlaced.plusDays(2))
+            if(today.equals(datePlaced.plusDays(2)))
                 return true;
             return false;
         }
         if(deadline == DeliveryDeadline.InThreeDays){
-            if(today.equals(datePlaced.plusDays(3))
+            if(today.equals(datePlaced.plusDays(3)))
                 return true;
             return false;
         }
