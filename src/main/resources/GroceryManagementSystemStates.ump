@@ -166,15 +166,23 @@ class Order {
         this.setErrorMsg("Error: Cannot remove an item that does not exist in an order.");
     }
 
+
+    // Cost is calculated this way:
+    // for every order item:
+    //      cost of order item = (cost of item) * (quantity of item) * (discount factor)
+    // (discount factor) is calculated with an additional method below, here's how it's calculated:
+    // for every additional quantity, 5% is subtracted from 100%, so 2 quantities will return 95%, 3 --> 90%, and so on
+    // NOTE: names used here are not the same as the names of the variables used in the code
+
     private void calculateCost(){
         int tc = 0;
 
-        if (this.getDeadline().equals(sameDay)) {
+        if (this.getDeadline().equals(DeliveryDeadline.sameDay)) {
             tc = tc + 500;
         }
 
         for(OrderItem oi : this.getOrderItems()){
-            tc = tc + (int) ((oi.getItem().getPrice()) * calculateDiscount(oi) * oi.getQuantity());
+            tc = tc + (int) ((oi.getItem().getPrice()) * oi.getQuantity() * calculateDiscount(oi));
         }
         this.setTotalCost(tc);
     }
