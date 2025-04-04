@@ -79,9 +79,9 @@ class Order {
                 / { usePoints(); }
                 -> Pending;
 
-            //TO FINISH: place order. ensure order is paid as guard!
+            !
             placeOrder()
-                [] // don't know how to place the guard
+                [this.getPricedPaid() == this.getTotalCost()] 
                 / { removeFromInventory(); }
                 -> Placed;
 
@@ -178,6 +178,7 @@ class Order {
         }
         this.setTotalCost(tc);
     }
+
     private float calculateDiscount (OrderItem oi) {
         return (1 - ((oi.getQuantity() - 1) * 0.05));
     }
