@@ -42,6 +42,7 @@ class Order {
   enum DeliveryDeadline { sameDay, inOneDay, inTwoDays, inThreeDays}
   String errorMsg;
   boolean hasErrorMsg;
+  Integer pointsUsed;
   DeliveryDeadline deadline;
   // Total cost of the order, without considering points.
   lazy immutable Integer totalCost;

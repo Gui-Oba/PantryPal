@@ -6,7 +6,7 @@ import java.util.*;
 import java.sql.Date;
 
 // line 4 "../../../../../../model.ump"
-// line 403 "../../../../../../model.ump"
+// line 416 "../../../../../../model.ump"
 public class GroceryManagementSystem
 {
 
@@ -544,9 +544,9 @@ public class GroceryManagementSystem
     return 0;
   }
   /* Code from template association_AddManyToOne */
-  public Order addOrder(Date aDatePlaced, String aErrorMsg, boolean aHasErrorMsg, Order.DeliveryDeadline aDeadline, Customer aOrderPlacer)
+  public Order addOrder(Date aDatePlaced, String aErrorMsg, boolean aHasErrorMsg, int aPointsUsed, Order.DeliveryDeadline aDeadline, Customer aOrderPlacer)
   {
-    return new Order(aDatePlaced, aErrorMsg, aHasErrorMsg, aDeadline, this, aOrderPlacer);
+    return new Order(aDatePlaced, aErrorMsg, aHasErrorMsg, aPointsUsed, aDeadline, this, aOrderPlacer);
   }
 
   public boolean addOrder(Order aOrder)

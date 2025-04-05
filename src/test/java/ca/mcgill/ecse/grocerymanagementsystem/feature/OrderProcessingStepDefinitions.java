@@ -47,7 +47,9 @@ public class OrderProcessingStepDefinitions extends StepDefinitions{
 	@When("the user attempts to pay for the order with ID {string} {string} their points")
 	public void the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(String orderId,
 			String usingOrWithoutUsing) {
-		boolean usingPoints = usingOrWithoutUsing.equalsIgnoreCase("using");
+		boolean usingPoints = false;
+		if (usingOrWithoutUsing.equalsIgnoreCase("using"))
+			usingPoints = true;
 		//get order num from id
 		Integer orderNumber = OrderStepDefinitions.orderIdToNumber.get(orderId);
 		//set current order

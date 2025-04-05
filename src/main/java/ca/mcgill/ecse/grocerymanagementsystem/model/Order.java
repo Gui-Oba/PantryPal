@@ -7,8 +7,8 @@ import java.sql.Date;
 import java.util.*;
 
 // line 40 "../../../../../../model.ump"
-// line 91 "../../../../../../model.ump"
-// line 433 "../../../../../../model.ump"
+// line 92 "../../../../../../model.ump"
+// line 446 "../../../../../../model.ump"
 public class Order
 {
 
@@ -32,6 +32,7 @@ public class Order
   private Date datePlaced;
   private String errorMsg;
   private boolean hasErrorMsg;
+  private int pointsUsed;
   private DeliveryDeadline deadline;
   private int totalCost;
   private int pricePaid;
@@ -57,11 +58,12 @@ public class Order
   // CONSTRUCTOR
   //------------------------
 
-  public Order(Date aDatePlaced, String aErrorMsg, boolean aHasErrorMsg, DeliveryDeadline aDeadline, GroceryManagementSystem aGroceryManagementSystem, Customer aOrderPlacer)
+  public Order(Date aDatePlaced, String aErrorMsg, boolean aHasErrorMsg, int aPointsUsed, DeliveryDeadline aDeadline, GroceryManagementSystem aGroceryManagementSystem, Customer aOrderPlacer)
   {
     datePlaced = aDatePlaced;
     errorMsg = aErrorMsg;
     hasErrorMsg = aHasErrorMsg;
+    pointsUsed = aPointsUsed;
     deadline = aDeadline;
     canSetTotalCost = true;
     canSetPricePaid = true;
@@ -129,6 +131,14 @@ public class Order
     return wasSet;
   }
 
+  public boolean setPointsUsed(int aPointsUsed)
+  {
+    boolean wasSet = false;
+    pointsUsed = aPointsUsed;
+    wasSet = true;
+    return wasSet;
+  }
+
   public boolean setDeadline(DeliveryDeadline aDeadline)
   {
     boolean wasSet = false;
@@ -170,6 +180,11 @@ public class Order
   public boolean getHasErrorMsg()
   {
     return hasErrorMsg;
+  }
+
+  public int getPointsUsed()
+  {
+    return pointsUsed;
   }
 
   public DeliveryDeadline getDeadline()
@@ -220,7 +235,7 @@ public class Order
       case UnderConstruction:
         if (this.numberOfOrderItems()<=49&&q<=10&&i.getQuantityInInventory()>=q)
         {
-          // line 98 "../../../../../../model.ump"
+          // line 99 "../../../../../../model.ump"
           add(i, q);
           setStatus(Status.UnderConstruction);
           wasEventProcessed = true;
@@ -228,7 +243,7 @@ public class Order
         }
         if (this.numberOfOrderItems()>49)
         {
-          // line 104 "../../../../../../model.ump"
+          // line 105 "../../../../../../model.ump"
           orderItemMaxCapacity();
           setStatus(Status.UnderConstruction);
           wasEventProcessed = true;
@@ -236,7 +251,7 @@ public class Order
         }
         if (q>10)
         {
-          // line 110 "../../../../../../model.ump"
+          // line 111 "../../../../../../model.ump"
           qOutOfBounds();
           setStatus(Status.UnderConstruction);
           wasEventProcessed = true;
@@ -244,7 +259,7 @@ public class Order
         }
         if (i.getQuantityInInventory()<q)
         {
-          // line 116 "../../../../../../model.ump"
+          // line 117 "../../../../../../model.ump"
           inventoryMaxCap(i);
           setStatus(Status.UnderConstruction);
           wasEventProcessed = true;
@@ -268,7 +283,7 @@ public class Order
       case UnderConstruction:
         if (existsInOrder(i))
         {
-          // line 122 "../../../../../../model.ump"
+          // line 123 "../../../../../../model.ump"
           removeOI(i);
           setStatus(Status.UnderConstruction);
           wasEventProcessed = true;
@@ -276,7 +291,7 @@ public class Order
         }
         if (!(existsInOrder(i)))
         {
-          // line 128 "../../../../../../model.ump"
+          // line 129 "../../../../../../model.ump"
           cannotRemove();
           setStatus(Status.UnderConstruction);
           wasEventProcessed = true;
@@ -300,7 +315,7 @@ public class Order
       case UnderConstruction:
         if (existsInOrder(i)&&q<=10&&i.getQuantityInInventory()>=q)
         {
-          // line 134 "../../../../../../model.ump"
+          // line 135 "../../../../../../model.ump"
           updateItemQuantity(i, q);
           setStatus(Status.UnderConstruction);
           wasEventProcessed = true;
@@ -308,7 +323,7 @@ public class Order
         }
         if (!(existsInOrder(i)))
         {
-          // line 140 "../../../../../../model.ump"
+          // line 141 "../../../../../../model.ump"
           itemNotInOrder(i);
           setStatus(Status.UnderConstruction);
           wasEventProcessed = true;
@@ -316,7 +331,7 @@ public class Order
         }
         if ((q<0||q>10))
         {
-          // line 146 "../../../../../../model.ump"
+          // line 147 "../../../../../../model.ump"
           invalidQuantity(q);
           setStatus(Status.UnderConstruction);
           wasEventProcessed = true;
@@ -368,7 +383,7 @@ public class Order
         wasEventProcessed = true;
         break;
       case Placed:
-        // line 183 "../../../../../../model.ump"
+        // line 184 "../../../../../../model.ump"
         restoreQuantities();
         setStatus(Status.Cancelled);
         wasEventProcessed = true;
@@ -388,7 +403,7 @@ public class Order
     switch (aStatus)
     {
       case Pending:
-        // line 167 "../../../../../../model.ump"
+        // line 168 "../../../../../../model.ump"
         useCustomerPoints();
         setStatus(Status.Pending);
         wasEventProcessed = true;
@@ -410,7 +425,7 @@ public class Order
       case Pending:
         if (this.getPricePaid()==this.getTotalCost())
         {
-          // line 173 "../../../../../../model.ump"
+          // line 174 "../../../../../../model.ump"
           removeFromInventory(); addPoints();
           setStatus(Status.Placed);
           wasEventProcessed = true;
@@ -434,7 +449,7 @@ public class Order
       case Placed:
         if (this.getOrderAssignee()==null)
         {
-          // line 189 "../../../../../../model.ump"
+          // line 190 "../../../../../../model.ump"
           this.setOrderAssignee(e);
           setStatus(Status.InPreparation);
           wasEventProcessed = true;
@@ -470,7 +485,7 @@ public class Order
         }
         if (containsPerishable()&&!(isDateOfDelivery()))
         {
-          // line 207 "../../../../../../model.ump"
+          // line 208 "../../../../../../model.ump"
           cannotBeAssembled();
           setStatus(Status.InPreparation);
           wasEventProcessed = true;
@@ -518,7 +533,7 @@ public class Order
     switch(status)
     {
       case Pending:
-        // line 160 "../../../../../../model.ump"
+        // line 161 "../../../../../../model.ump"
         calculateCost();
         break;
     }
@@ -729,7 +744,7 @@ public class Order
     }
   }
 
-  // line 222 "../../../../../../model.ump"
+  // line 223 "../../../../../../model.ump"
   private void add(Item i, int q){
     OrderItem o = new OrderItem(q, this.getGroceryManagementSystem(), this, i);
     this.addOrderItem(o);
@@ -739,25 +754,25 @@ public class Order
   /**
    * for runtime exception, catch runtime exception in controller and throw grocery store exception
    */
-  // line 227 "../../../../../../model.ump"
+  // line 228 "../../../../../../model.ump"
   private void orderItemMaxCapacity(){
     this.setHasErrorMsg(true);
     this.setErrorMsg("Error: Order has max number of distinct items.");
   }
 
-  // line 231 "../../../../../../model.ump"
+  // line 232 "../../../../../../model.ump"
   private void qOutOfBounds(){
     this.setHasErrorMsg(true);
     this.setErrorMsg("Error: Cannot order more than 10 of an item.");
   }
 
-  // line 235 "../../../../../../model.ump"
+  // line 236 "../../../../../../model.ump"
   private void inventoryMaxCap(Item i){
     this.setHasErrorMsg(true);
     this.setErrorMsg("Error: item "+i.getName()+" has low inventory.");
   }
 
-  // line 239 "../../../../../../model.ump"
+  // line 240 "../../../../../../model.ump"
   private boolean existsInOrder(Item i){
     for( OrderItem oi : this.getOrderItems()){
       if (oi.getItem().equals(i))
@@ -766,7 +781,7 @@ public class Order
     return false;
   }
 
-  // line 246 "../../../../../../model.ump"
+  // line 247 "../../../../../../model.ump"
   private void removeOI(Item i){
     for( OrderItem oi : this.getOrderItems()){
       if (oi.getItem().equals(i)){
@@ -776,21 +791,23 @@ public class Order
     }
   }
 
-  // line 254 "../../../../../../model.ump"
+  // line 255 "../../../../../../model.ump"
   private void cannotRemove(){
     this.setHasErrorMsg(true);
     this.setErrorMsg("Error: Cannot remove an item that does not exist in an order.");
   }
 
-  // line 260 "../../../../../../model.ump"
+  // line 261 "../../../../../../model.ump"
   public void calculateCost(){
     int tc = 0;
-    int orderId = this.orderNumber; // assuming this exists
+    int orderId = this.orderNumber;
 
+    System.out.println("[" + orderId + "] Starting cost calculation...");
 
     // Same-day delivery fee
     if (this.getDeadline() == DeliveryDeadline.SameDay) {
-      totalCost += 500;
+      System.out.println("[" + orderId + "] Same-day delivery selected. Adding fee of 500 cents.");
+      tc += 500;
     }
 
     for (OrderItem oi : this.getOrderItems()) {
@@ -799,16 +816,24 @@ public class Order
       int quantity = oi.getQuantity();
       int discountMultiplier = calculateDiscountMultiplier(quantity); // scaled to 1000
 
-
       int itemCost = unitPrice * quantity * discountMultiplier / 1000;
 
+      // Debug statements
+      System.out.println("[" + orderId + "] Processing item: " + itemName);
+      System.out.println("[" + orderId + "]   Unit price (cents): " + unitPrice);
+      System.out.println("[" + orderId + "]   Quantity: " + quantity);
+      System.out.println("[" + orderId + "]   Discount multiplier: " + discountMultiplier);
+      System.out.println("[" + orderId + "]   Discounted item cost (cents): " + itemCost);
+
       tc += itemCost;
+      System.out.println("[" + orderId + "]   Running total cost (cents): " + tc);
     }
 
-    this.totalCost = tc;
+    this.totalCost = tc - pointsUsed;
+    System.out.println("[" + orderId + "] Total cost set to: " + this.totalCost + " cents");
   }
 
-  // line 285 "../../../../../../model.ump"
+  // line 296 "../../../../../../model.ump"
   public int calculateDiscountMultiplier(int quantity){
     int discount = (quantity - 1) * 50;
     if (discount > 450) discount = 450;
@@ -819,7 +844,7 @@ public class Order
   /**
    * takes in item and the new preferred quantity
    */
-  // line 295 "../../../../../../model.ump"
+  // line 306 "../../../../../../model.ump"
   private void updateItemQuantity(Item i, int q){
     for( OrderItem oi : this.getOrderItems()){
       if (oi.getItem().equals(i))
@@ -827,14 +852,14 @@ public class Order
     }
   }
 
-  // line 302 "../../../../../../model.ump"
+  // line 313 "../../../../../../model.ump"
   private void itemNotInOrder(Item i){
     this.setHasErrorMsg(true);
     String e = "Error: order does not include item "+ i.getName();
     this.setErrorMsg(e);
   }
 
-  // line 308 "../../../../../../model.ump"
+  // line 319 "../../../../../../model.ump"
   private void invalidQuantity(int q){
     this.setHasErrorMsg(true);
     if (q < 0) {
@@ -844,14 +869,16 @@ public class Order
     }
   }
 
-  // line 317 "../../../../../../model.ump"
+  // line 328 "../../../../../../model.ump"
   private void useCustomerPoints(){
     int points = this.getOrderPlacer().getNumberOfPoints();
-    this.setTotalCost(this.getTotalCost() - points);
+    this.pointsUsed = points;
+    this.totalCost -= points;
     this.getOrderPlacer().setNumberOfPoints(0);
+    System.out.println("new total cost is "+this.totalCost);
   }
 
-  // line 324 "../../../../../../model.ump"
+  // line 337 "../../../../../../model.ump"
   private void removeFromInventory(){
     int newQuantityInInventory = 0;
 
@@ -861,7 +888,7 @@ public class Order
     }
   }
 
-  // line 335 "../../../../../../model.ump"
+  // line 348 "../../../../../../model.ump"
   private void restoreQuantities(){
     int newQuantityInInventory = 0;
 
@@ -871,7 +898,7 @@ public class Order
     }
   }
 
-  // line 344 "../../../../../../model.ump"
+  // line 357 "../../../../../../model.ump"
   private boolean containsPerishable(){
     for (OrderItem i : this.getOrderItems()) {
       if (i.getItem().getIsPerishable()) {
@@ -881,13 +908,13 @@ public class Order
     return false;
   }
 
-  // line 353 "../../../../../../model.ump"
+  // line 366 "../../../../../../model.ump"
   private void cannotBeAssembled(){
     this.setHasErrorMsg(true);
     this.setErrorMsg("cannot finish assembling an order with perishable items before the deadline");
   }
 
-  // line 359 "../../../../../../model.ump"
+  // line 372 "../../../../../../model.ump"
   private boolean isDateOfDelivery(){
     LocalDate today = LocalDate.now();
     LocalDate datePlaced = this.getDatePlaced().toLocalDate();
@@ -916,7 +943,7 @@ public class Order
     return false;
   }
 
-  // line 387 "../../../../../../model.ump"
+  // line 400 "../../../../../../model.ump"
   public void addPoints(){
     int total_points  = 0;
     List<OrderItem> orderItems = this.getOrderItems();
@@ -934,6 +961,7 @@ public class Order
             "orderNumber" + ":" + getOrderNumber()+ "," +
             "errorMsg" + ":" + getErrorMsg()+ "," +
             "hasErrorMsg" + ":" + getHasErrorMsg()+ "," +
+            "pointsUsed" + ":" + getPointsUsed()+ "," +
             "totalCost" + ":" + getTotalCost()+ "," +
             "pricePaid" + ":" + getPricePaid()+ "]" + System.getProperties().getProperty("line.separator") +
             "  " + "datePlaced" + "=" + (getDatePlaced() != null ? !getDatePlaced().equals(this)  ? getDatePlaced().toString().replaceAll("  ","    ") : "this" : "null") + System.getProperties().getProperty("line.separator") +

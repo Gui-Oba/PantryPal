@@ -17,10 +17,14 @@ public class OrderProcessingController {
 		//find order
 		Order o = findOrderByNumber(orderNumber);
 		if(usePoints){
+			System.out.println("using "+ o.getOrderPlacer().getNumberOfPoints() + " points for this customer!");
 			o.usePointsInOrder();
 		}
+		System.out.println("now the total cost after adding points in controller call is "+o.getTotalCost());
 		o.setPricePaid(o.getTotalCost());
+		System.out.println("now the total cost after adding points in controller call is "+o.getTotalCost());
 		o.placeOrder();
+		System.out.println("now the total cost after adding points in controller call is "+o.getTotalCost());
 		if(o.getHasErrorMsg())
 			throw new GroceryStoreException(o.getErrorMsg());
 	}
