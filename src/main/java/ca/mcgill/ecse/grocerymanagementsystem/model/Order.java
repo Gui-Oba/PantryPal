@@ -767,7 +767,7 @@ public class Order
   // line 232 "../../../../../../model.ump"
    private void qOutOfBounds(){
     this.setHasErrorMsg(true);
-        this.setErrorMsg("Error: Cannot order more than 10 of an item.");
+        this.setErrorMsg("quantity cannot exceed 10");
   }
 
   // line 236 "../../../../../../model.ump"

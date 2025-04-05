@@ -3,11 +3,18 @@ package ca.mcgill.ecse.grocerymanagementsystem.controller;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Employee;
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
+import ca.mcgill.ecse.grocerymanagementsystem.model.User;
 
 public class OrderProcessingController {
 	public static void checkOut(int orderNumber) {
 		//find order
 		Order o = findOrderByNumber(orderNumber);
+		//cannot check out empty order
+		if(o.getOrderItems().isEmpty())
+			throw new GroceryStoreException("cannot check out an empty order");
+		//order must be under construction to be checked out
+		if(o.getStatus() != Order.Status.UnderConstruction)
+			throw new GroceryStoreException("order has already been checked out");
 		o.checkout();
 		if(o.getHasErrorMsg())
 			throw new GroceryStoreException(o.getErrorMsg());
@@ -19,19 +26,34 @@ public class OrderProcessingController {
 		if(usePoints){
 			o.usePointsInOrder();
 		}
-		int tc = o.getTotalCost();
 		o.setPricePaid(o.getTotalCost());
-		int pp = o.getPricePaid();
-		boolean b = o.placeOrder();
+		o.placeOrder();
 		if(o.getHasErrorMsg())
 			throw new GroceryStoreException(o.getErrorMsg());
 	}
 
 	public static void assignOrderToEmployee(int orderNumber, String employeeUsername) {
+		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		//find order
 		Order o = findOrderByNumber(orderNumber);
+		//check all users to see if username even exists
+		boolean foundUsername = false;
+		for(User u : gms.getUsers()){
+			if(u.getUsername().equals(employeeUsername)){
+				foundUsername = true;
+				break;
+			}
+		}
+		if(!foundUsername)
+			throw new GroceryStoreException("there is no user with username \""+employeeUsername+"\"");
 		//find employee by username
 		Employee e = findEmployeeByUsername(employeeUsername);
+		if(o.getStatus() == Order.Status.UnderConstruction || o.getStatus() == Order.Status.Pending)
+			throw new GroceryStoreException("cannot assign employee to order that has not been placed");
+		else if(o.getStatus() == Order.Status.Cancelled)
+			throw new GroceryStoreException("cannot assign employee to an order that has been cancelled");
+		else if(o.getStatus() == Order.Status.ReadyForDelivery || o.getStatus() == Order.Status.Delivered)
+			throw new GroceryStoreException("cannot assign employee to an order that has already been prepared");
 		if(o.getStatus() == Order.Status.Placed)
 			o.assign(e);
 		else
@@ -78,6 +100,6 @@ public class OrderProcessingController {
 				return e;
 			}
 		}
-		throw new GroceryStoreException("there is no employee with username \"" + employeeUsername + "\"");
+		throw new GroceryStoreException("\""+employeeUsername+"\" is not an employee");
 	}
 }

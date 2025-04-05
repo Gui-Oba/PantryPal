@@ -97,15 +97,25 @@ public class OrderController {
 		if (order == null) {
             throw new GroceryStoreException("there is no order with number \"" + orderNumber + "\"");
         }
-		if(order.getDatePlaced() != null){
+//		if(order.getDatePlaced() != null){
+//			throw new GroceryStoreException("order has already been placed");
+//		}
+		if(order.getStatus() == Order.Status.Pending)
+			throw new GroceryStoreException("order has already been checked out");
+		if(order.getStatus() == Order.Status.Delivered)
 			throw new GroceryStoreException("order has already been placed");
-		}
 
 		// Get the item form its name
 		Item item = Item.getWithName(itemName);
 		if (item == null) {
 			throw new GroceryStoreException("there is no item called \"" + itemName + "\"");
 		}
+
+		//check if item is in stock
+		if(item.getQuantityInInventory()==0){
+			throw new GroceryStoreException("item \""+itemName+"\" is out of stock");
+		}
+
 		for(OrderItem oi : order.getOrderItems()){
 			if(oi.getItem().getName().equals(itemName)){
 				throw new GroceryStoreException("order already includes item \""+itemName+"\"");
@@ -143,7 +153,14 @@ public class OrderController {
 
 		if (newQuantity < 0) {
 			throw new GroceryStoreException("quantity must be non-negative");
-		} else if (newQuantity == 0) {
+		}
+		else if(newQuantity >10)
+			throw new GroceryStoreException("quantity cannot exceed 10");
+		else if(order.getStatus() == Order.Status.Pending)
+			throw new GroceryStoreException("order has already been checked out");
+		else if(order.getStatus() == Order.Status.Placed)
+			throw new GroceryStoreException("order has already been placed");
+		else if (newQuantity == 0) {
 			orderItem.delete();
 		} else {
 			orderItem.setQuantity(newQuantity);
