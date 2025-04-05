@@ -926,7 +926,7 @@ public class Order
   }
 
   // line 372 "../../../../../../model.ump"
-   private boolean isDateOfDelivery(){
+   public boolean isDateOfDelivery(){   // Made it public to use in OrderProcessingController
     LocalDate today = LocalDate.now();
         LocalDate datePlaced = this.getDatePlaced().toLocalDate();
 
