@@ -4,7 +4,7 @@
 package ca.mcgill.ecse.grocerymanagementsystem.model;
 
 // line 74 "../../../../../model.ump"
-// line 466 "../../../../../model.ump"
+// line 465 "../../../../../model.ump"
 public class ShipmentItem
 {
 

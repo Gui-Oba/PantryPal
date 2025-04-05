@@ -80,7 +80,7 @@ class Order {
 
             placeOrder()
                 [this.getPricePaid() == this.getTotalCost()]
-                / { removeFromInventory(); addPoints(); }
+                / { removeFromInventory(); addPoints(); setDatePlaced(new java.sql.Date(System.currentTimeMillis())); }
                 -> Placed;
 
             //not deleting order
@@ -235,11 +235,17 @@ class Order {
 
     private void useCustomerPoints(){
         int points = this.getOrderPlacer().getNumberOfPoints();
-        this.pointsUsed = points;
-        this.totalCost -= points;
-        this.getOrderPlacer().setNumberOfPoints(0);
-        System.out.println("new total cost is "+this.totalCost);
-      }
+        if(this.totalCost-points >=0) {
+          this.pointsUsed=points;
+          this.totalCost -= points;
+          this.getOrderPlacer().setNumberOfPoints(0);
+        }
+        else {
+          this.pointsUsed = totalCost;
+          this.getOrderPlacer().setNumberOfPoints(this.getOrderPlacer().getNumberOfPoints()-totalCost);
+          this.totalCost = 0;
+        }
+    }
 
     private void removeFromInventory () {
 

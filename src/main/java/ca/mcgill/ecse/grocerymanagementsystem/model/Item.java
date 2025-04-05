@@ -5,7 +5,7 @@ package ca.mcgill.ecse.grocerymanagementsystem.model;
 import java.util.*;
 
 // line 55 "../../../../../../model.ump"
-// line 451 "../../../../../../model.ump"
+// line 450 "../../../../../../model.ump"
 public class Item
 {
 

@@ -15,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -152,7 +153,14 @@ public class OrderProcessingStepDefinitions extends StepDefinitions{
 	public void the_order_s_date_placed_shall_be_today() {
 		Date actualdate = this.currentOrder.getDatePlaced();
 		Date today = new Date(System.currentTimeMillis());
-		assertEquals(today, actualdate, "The order's date placed is not today when it should be.");
+
+		// Convert java.sql.Date to LocalDate (to ignore time part)
+		LocalDate actualLocalDate = actualdate.toLocalDate();
+		LocalDate todayLocalDate = today.toLocalDate();
+
+		// Compare dates
+		System.out.println("expected " + todayLocalDate + " actual " + actualLocalDate);
+		assertEquals(todayLocalDate, actualLocalDate, "The order's date placed is not today when it should be.");
 	}
 
 	@Then("the total cost of the order shall be {int} cents")

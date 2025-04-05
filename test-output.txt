@@ -3,8 +3,8 @@ Reusing configuration cache.
 > Task :processResources UP-TO-DATE
 > Task :compileJava UP-TO-DATE
 > Task :classes UP-TO-DATE
-> Task :compileTestJava UP-TO-DATE
-> Task :testClasses UP-TO-DATE
+> Task :compileTestJava
+> Task :testClasses
 
 > Task :test FAILED
 
@@ -52,11 +52,11 @@ CucumberTestRunner > Cucumber > Create and delete orders > Create and delete ord
       [32mAnd [0m[32m[0m[32m[1m"obiwan212"[0m[32m shall have a new order[0m                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.shall_have_a_new_order(java.lang.String)[0m
     Expected deadline: SameDay
     Actual deadline: SameDay
-    Order details: ca.mcgill.ecse.grocerymanagementsystem.model.Order@6ffab045[orderNumber:5,errorMsg:null,hasErrorMsg:false,totalCost:0,pricePaid:0]
+    Order details: ca.mcgill.ecse.grocerymanagementsystem.model.Order@3e2943ab[orderNumber:5,errorMsg:null,hasErrorMsg:false,pointsUsed:0,totalCost:0,pricePaid:0]
       datePlaced=null
       deadline=SameDay
-      groceryManagementSystem = 26fb628
-      orderPlacer = 3e2943ab
+      groceryManagementSystem = 70dd7e15
+      orderPlacer = 4a9f80d3
       orderAssignee = null
       [32mAnd [0m[32mthe newly-created order shall have deadline [0m[32m[1m"SameDay"[0m            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_deadline(java.lang.String)[0m
       [32mAnd [0m[32mthe newly-created order shall have [0m[32m[1m0[0m[32m items[0m                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_items(java.lang.Integer)[0m
@@ -109,11 +109,11 @@ CucumberTestRunner > Cucumber > Create and delete orders > Create and delete ord
       [32mAnd [0m[32m[0m[32m[1m"obiwan212"[0m[32m shall have a new order[0m                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.shall_have_a_new_order(java.lang.String)[0m
     Expected deadline: InOneDay
     Actual deadline: InOneDay
-    Order details: ca.mcgill.ecse.grocerymanagementsystem.model.Order@5c48c0c0[orderNumber:10,errorMsg:null,hasErrorMsg:false,totalCost:0,pricePaid:0]
+    Order details: ca.mcgill.ecse.grocerymanagementsystem.model.Order@439a8f59[orderNumber:10,errorMsg:null,hasErrorMsg:false,pointsUsed:0,totalCost:0,pricePaid:0]
       datePlaced=null
       deadline=InOneDay
-      groceryManagementSystem = 10c8f62
-      orderPlacer = 674c583e
+      groceryManagementSystem = 61861a29
+      orderPlacer = 31024624
       orderAssignee = null
       [32mAnd [0m[32mthe newly-created order shall have deadline [0m[32m[1m"InOneDay"[0m            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_deadline(java.lang.String)[0m
       [32mAnd [0m[32mthe newly-created order shall have [0m[32m[1m0[0m[32m items[0m                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_items(java.lang.Integer)[0m
@@ -166,11 +166,11 @@ CucumberTestRunner > Cucumber > Create and delete orders > Create and delete ord
       [32mAnd [0m[32m[0m[32m[1m"anakin501"[0m[32m shall have a new order[0m                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.shall_have_a_new_order(java.lang.String)[0m
     Expected deadline: InTwoDays
     Actual deadline: InTwoDays
-    Order details: ca.mcgill.ecse.grocerymanagementsystem.model.Order@25f7391e[orderNumber:15,errorMsg:null,hasErrorMsg:false,totalCost:0,pricePaid:0]
+    Order details: ca.mcgill.ecse.grocerymanagementsystem.model.Order@25bcd0c7[orderNumber:15,errorMsg:null,hasErrorMsg:false,pointsUsed:0,totalCost:0,pricePaid:0]
       datePlaced=null
       deadline=InTwoDays
-      groceryManagementSystem = 3f23a3a0
-      orderPlacer = 5ab14cb9
+      groceryManagementSystem = 32cb636e
+      orderPlacer = 63cd604c
       orderAssignee = null
       [32mAnd [0m[32mthe newly-created order shall have deadline [0m[32m[1m"InTwoDays"[0m            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_deadline(java.lang.String)[0m
       [32mAnd [0m[32mthe newly-created order shall have [0m[32m[1m0[0m[32m items[0m                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_items(java.lang.Integer)[0m
@@ -223,11 +223,11 @@ CucumberTestRunner > Cucumber > Create and delete orders > Create and delete ord
       [32mAnd [0m[32m[0m[32m[1m"alice"[0m[32m shall have a new order[0m                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.shall_have_a_new_order(java.lang.String)[0m
     Expected deadline: InThreeDays
     Actual deadline: InThreeDays
-    Order details: ca.mcgill.ecse.grocerymanagementsystem.model.Order@5fb97279[orderNumber:20,errorMsg:null,hasErrorMsg:false,totalCost:0,pricePaid:0]
+    Order details: ca.mcgill.ecse.grocerymanagementsystem.model.Order@40dd3977[orderNumber:20,errorMsg:null,hasErrorMsg:false,pointsUsed:0,totalCost:0,pricePaid:0]
       datePlaced=null
       deadline=InThreeDays
-      groceryManagementSystem = 439a8f59
-      orderPlacer = 61861a29
+      groceryManagementSystem = 3a4e343
+      orderPlacer = 6a1d204a
       orderAssignee = null
       [32mAnd [0m[32mthe newly-created order shall have deadline [0m[32m[1m"InThreeDays"[0m        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_deadline(java.lang.String)[0m
       [32mAnd [0m[32mthe newly-created order shall have [0m[32m[1m0[0m[32m items[0m                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_newly_created_order_shall_have_items(java.lang.Integer)[0m
@@ -2388,31 +2388,20 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    now the total cost after adding points in controller call is 728
-    now the total cost after adding points in controller call is 728
-    now the total cost after adding points in controller call is 728
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"eggsoup"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m728[0m[32m cents[0m              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
-      [31mAnd [0m[31mthe order shall be [0m[31m[1m"placed"[0m                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order does not have expected state. ==> expected: <placed> but was: <pending>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(OrderProcessingStepDefinitions.java:134)
-          	at ✽.the order shall be "placed"(classpath:ProcessGroceryOrder.feature:136)[0m
-      [36mAnd [0m[36mthe order's date placed shall be today[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
-      [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36m[0m[36m[1m"alice"[0m[36m shall have [0m[36m[1m9[0m[36m points[0m                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m19[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Chicken noodle soup"[0m[36m shall be [0m[36m[1m1[0m                                  [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Banana"[0m[36m shall be [0m[36m[1m8[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m100[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [32mAnd [0m[32mthe order's date placed shall be today[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+      [32mAnd [0m[32mthe order's assignee shall be [0m[32m[1m"NULL"[0m                                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
+      [32mAnd [0m[32m[0m[32m[1m"alice"[0m[32m shall have [0m[32m[1m9[0m[32m points[0m                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Eggs"[0m[32m shall be [0m[32m[1m19[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m shall be [0m[32m[1m1[0m                                  [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Banana"[0m[32m shall be [0m[32m[1m8[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Grain of rice"[0m[32m shall be [0m[32m[1m100[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.1 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:134
+CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.1 PASSED
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.2 STANDARD_OUT
 
@@ -2486,9 +2475,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    using 2 points for this customer!
-    order is pending and we are using customer points to discount total cost!
-    new total cost is 726
     [86] Starting cost calculation...
     [86] Processing item: Eggs
     [86]   Unit price (cents): 549
@@ -2503,31 +2489,20 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
     [86]   Discounted item cost (cents): 179
     [86]   Running total cost (cents): 728
     [86] Total cost set to: 726 cents
-    now the total cost after adding points in controller call is 726
-    now the total cost after adding points in controller call is 726
-    now the total cost after adding points in controller call is 726
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"eggsoup"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m726[0m[32m cents[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
-      [31mAnd [0m[31mthe order shall be [0m[31m[1m"placed"[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order does not have expected state. ==> expected: <placed> but was: <pending>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(OrderProcessingStepDefinitions.java:134)
-          	at ✽.the order shall be "placed"(classpath:ProcessGroceryOrder.feature:136)[0m
-      [36mAnd [0m[36mthe order's date placed shall be today[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
-      [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36m[0m[36m[1m"alice"[0m[36m shall have [0m[36m[1m7[0m[36m points[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m19[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Chicken noodle soup"[0m[36m shall be [0m[36m[1m1[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Banana"[0m[36m shall be [0m[36m[1m8[0m                                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m100[0m                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [32mAnd [0m[32mthe order's date placed shall be today[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+      [32mAnd [0m[32mthe order's assignee shall be [0m[32m[1m"NULL"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
+      [32mAnd [0m[32m[0m[32m[1m"alice"[0m[32m shall have [0m[32m[1m7[0m[32m points[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Eggs"[0m[32m shall be [0m[32m[1m19[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m shall be [0m[32m[1m1[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Banana"[0m[32m shall be [0m[32m[1m8[0m                                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Grain of rice"[0m[32m shall be [0m[32m[1m100[0m                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.2 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:134
+CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.2 PASSED
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.3 STANDARD_OUT
 
@@ -2601,31 +2576,20 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    now the total cost after adding points in controller call is 728
-    now the total cost after adding points in controller call is 728
-    now the total cost after adding points in controller call is 728
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"eggsoup"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m728[0m[32m cents[0m              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
-      [31mAnd [0m[31mthe order shall be [0m[31m[1m"placed"[0m                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order does not have expected state. ==> expected: <placed> but was: <pending>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(OrderProcessingStepDefinitions.java:134)
-          	at ✽.the order shall be "placed"(classpath:ProcessGroceryOrder.feature:136)[0m
-      [36mAnd [0m[36mthe order's date placed shall be today[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
-      [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36m[0m[36m[1m"anakin501"[0m[36m shall have [0m[36m[1m508[0m[36m points[0m                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m19[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Chicken noodle soup"[0m[36m shall be [0m[36m[1m1[0m                                  [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Banana"[0m[36m shall be [0m[36m[1m8[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m100[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [32mAnd [0m[32mthe order's date placed shall be today[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+      [32mAnd [0m[32mthe order's assignee shall be [0m[32m[1m"NULL"[0m                                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
+      [32mAnd [0m[32m[0m[32m[1m"anakin501"[0m[32m shall have [0m[32m[1m508[0m[32m points[0m                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Eggs"[0m[32m shall be [0m[32m[1m19[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m shall be [0m[32m[1m1[0m                                  [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Banana"[0m[32m shall be [0m[32m[1m8[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Grain of rice"[0m[32m shall be [0m[32m[1m100[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.3 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:134
+CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.3 PASSED
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.4 STANDARD_OUT
 
@@ -2699,9 +2663,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    using 501 points for this customer!
-    order is pending and we are using customer points to discount total cost!
-    new total cost is 227
     [92] Starting cost calculation...
     [92] Processing item: Eggs
     [92]   Unit price (cents): 549
@@ -2716,31 +2677,20 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
     [92]   Discounted item cost (cents): 179
     [92]   Running total cost (cents): 728
     [92] Total cost set to: 227 cents
-    now the total cost after adding points in controller call is 227
-    now the total cost after adding points in controller call is 227
-    now the total cost after adding points in controller call is 227
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"eggsoup"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m227[0m[32m cents[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
-      [31mAnd [0m[31mthe order shall be [0m[31m[1m"placed"[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order does not have expected state. ==> expected: <placed> but was: <pending>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(OrderProcessingStepDefinitions.java:134)
-          	at ✽.the order shall be "placed"(classpath:ProcessGroceryOrder.feature:136)[0m
-      [36mAnd [0m[36mthe order's date placed shall be today[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
-      [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36m[0m[36m[1m"anakin501"[0m[36m shall have [0m[36m[1m7[0m[36m points[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m19[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Chicken noodle soup"[0m[36m shall be [0m[36m[1m1[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Banana"[0m[36m shall be [0m[36m[1m8[0m                                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m100[0m                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [32mAnd [0m[32mthe order's date placed shall be today[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+      [32mAnd [0m[32mthe order's assignee shall be [0m[32m[1m"NULL"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
+      [32mAnd [0m[32m[0m[32m[1m"anakin501"[0m[32m shall have [0m[32m[1m7[0m[32m points[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Eggs"[0m[32m shall be [0m[32m[1m19[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m shall be [0m[32m[1m1[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Banana"[0m[32m shall be [0m[32m[1m8[0m                                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Grain of rice"[0m[32m shall be [0m[32m[1m100[0m                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.4 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:134
+CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.4 PASSED
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.5 STANDARD_OUT
 
@@ -2814,31 +2764,20 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    now the total cost after adding points in controller call is 520
-    now the total cost after adding points in controller call is 520
-    now the total cost after adding points in controller call is 520
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"bananas"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m520[0m[32m cents[0m              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
-      [31mAnd [0m[31mthe order shall be [0m[31m[1m"placed"[0m                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order does not have expected state. ==> expected: <placed> but was: <pending>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(OrderProcessingStepDefinitions.java:134)
-          	at ✽.the order shall be "placed"(classpath:ProcessGroceryOrder.feature:136)[0m
-      [36mAnd [0m[36mthe order's date placed shall be today[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
-      [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36m[0m[36m[1m"obiwan212"[0m[36m shall have [0m[36m[1m220[0m[36m points[0m                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m20[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Chicken noodle soup"[0m[36m shall be [0m[36m[1m2[0m                                  [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Banana"[0m[36m shall be [0m[36m[1m0[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m100[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [32mAnd [0m[32mthe order's date placed shall be today[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+      [32mAnd [0m[32mthe order's assignee shall be [0m[32m[1m"NULL"[0m                                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
+      [32mAnd [0m[32m[0m[32m[1m"obiwan212"[0m[32m shall have [0m[32m[1m220[0m[32m points[0m                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Eggs"[0m[32m shall be [0m[32m[1m20[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m shall be [0m[32m[1m2[0m                                  [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Banana"[0m[32m shall be [0m[32m[1m0[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Grain of rice"[0m[32m shall be [0m[32m[1m100[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.5 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:134
+CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.5 PASSED
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.6 STANDARD_OUT
 
@@ -2912,9 +2851,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    using 212 points for this customer!
-    order is pending and we are using customer points to discount total cost!
-    new total cost is 308
     [99] Starting cost calculation...
     [99] Processing item: Banana
     [99]   Unit price (cents): 100
@@ -2923,31 +2859,20 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
     [99]   Discounted item cost (cents): 520
     [99]   Running total cost (cents): 520
     [99] Total cost set to: 308 cents
-    now the total cost after adding points in controller call is 308
-    now the total cost after adding points in controller call is 308
-    now the total cost after adding points in controller call is 308
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"bananas"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m308[0m[32m cents[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
-      [31mAnd [0m[31mthe order shall be [0m[31m[1m"placed"[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order does not have expected state. ==> expected: <placed> but was: <pending>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(OrderProcessingStepDefinitions.java:134)
-          	at ✽.the order shall be "placed"(classpath:ProcessGroceryOrder.feature:136)[0m
-      [36mAnd [0m[36mthe order's date placed shall be today[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
-      [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36m[0m[36m[1m"obiwan212"[0m[36m shall have [0m[36m[1m8[0m[36m points[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m20[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Chicken noodle soup"[0m[36m shall be [0m[36m[1m2[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Banana"[0m[36m shall be [0m[36m[1m0[0m                                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m100[0m                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [32mAnd [0m[32mthe order's date placed shall be today[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+      [32mAnd [0m[32mthe order's assignee shall be [0m[32m[1m"NULL"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
+      [32mAnd [0m[32m[0m[32m[1m"obiwan212"[0m[32m shall have [0m[32m[1m8[0m[32m points[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Eggs"[0m[32m shall be [0m[32m[1m20[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m shall be [0m[32m[1m2[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Banana"[0m[32m shall be [0m[32m[1m0[0m                                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Grain of rice"[0m[32m shall be [0m[32m[1m100[0m                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.6 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:134
+CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.6 PASSED
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.7 STANDARD_OUT
 
@@ -3021,31 +2946,20 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    now the total cost after adding points in controller call is 1
-    now the total cost after adding points in controller call is 1
-    now the total cost after adding points in controller call is 1
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"smol"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m1[0m[32m cents[0m             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
-      [31mAnd [0m[31mthe order shall be [0m[31m[1m"placed"[0m                                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order does not have expected state. ==> expected: <placed> but was: <pending>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(OrderProcessingStepDefinitions.java:134)
-          	at ✽.the order shall be "placed"(classpath:ProcessGroceryOrder.feature:136)[0m
-      [36mAnd [0m[36mthe order's date placed shall be today[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
-      [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36m[0m[36m[1m"alice"[0m[36m shall have [0m[36m[1m3[0m[36m points[0m                                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m20[0m                                             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Chicken noodle soup"[0m[36m shall be [0m[36m[1m2[0m                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Banana"[0m[36m shall be [0m[36m[1m8[0m                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m99[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [32mAnd [0m[32mthe order's date placed shall be today[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+      [32mAnd [0m[32mthe order's assignee shall be [0m[32m[1m"NULL"[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
+      [32mAnd [0m[32m[0m[32m[1m"alice"[0m[32m shall have [0m[32m[1m3[0m[32m points[0m                                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Eggs"[0m[32m shall be [0m[32m[1m20[0m                                             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m shall be [0m[32m[1m2[0m                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Banana"[0m[32m shall be [0m[32m[1m8[0m                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Grain of rice"[0m[32m shall be [0m[32m[1m99[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.7 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:134
+CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.7 PASSED
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.8 STANDARD_OUT
 
@@ -3119,9 +3033,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    using 2 points for this customer!
-    order is pending and we are using customer points to discount total cost!
-    new total cost is -1
     [106] Starting cost calculation...
     [106] Processing item: Grain of rice
     [106]   Unit price (cents): 1
@@ -3129,32 +3040,21 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
     [106]   Discount multiplier: 1000
     [106]   Discounted item cost (cents): 1
     [106]   Running total cost (cents): 1
-    [106] Total cost set to: -1 cents
-    now the total cost after adding points in controller call is -1
-    now the total cost after adding points in controller call is -1
-    now the total cost after adding points in controller call is -1
+    [106] Total cost set to: 0 cents
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"smol"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
-      [31mAnd [0m[31mthe final cost of the order, after considering points, shall be [0m[31m[1m0[0m[31m cents[0m     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
-          [31morg.opentest4j.AssertionFailedError: The total cost of the order is incorrect after point consideration. ==> expected: <0> but was: <-1>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:579)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(OrderProcessingStepDefinitions.java:168)
-          	at ✽.the final cost of the order, after considering points, shall be 0 cents(classpath:ProcessGroceryOrder.feature:135)[0m
-      [36mAnd [0m[36mthe order shall be [0m[36m[1m"placed"[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36mthe order's date placed shall be today[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
-      [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36m[0m[36m[1m"alice"[0m[36m shall have [0m[36m[1m2[0m[36m points[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m20[0m                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Chicken noodle soup"[0m[36m shall be [0m[36m[1m2[0m                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Banana"[0m[36m shall be [0m[36m[1m8[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m99[0m                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m0[0m[32m cents[0m     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [32mAnd [0m[32mthe order's date placed shall be today[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+      [32mAnd [0m[32mthe order's assignee shall be [0m[32m[1m"NULL"[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
+      [32mAnd [0m[32m[0m[32m[1m"alice"[0m[32m shall have [0m[32m[1m2[0m[32m points[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Eggs"[0m[32m shall be [0m[32m[1m20[0m                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m shall be [0m[32m[1m2[0m                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Banana"[0m[32m shall be [0m[32m[1m8[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Grain of rice"[0m[32m shall be [0m[32m[1m99[0m                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.8 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:168
+CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.8 PASSED
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.9 STANDARD_OUT
 
@@ -3232,31 +3132,20 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    now the total cost after adding points in controller call is 1228
-    now the total cost after adding points in controller call is 1228
-    now the total cost after adding points in controller call is 1228
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"eggsoup"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m1228[0m[32m cents[0m             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
-      [31mAnd [0m[31mthe order shall be [0m[31m[1m"placed"[0m                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order does not have expected state. ==> expected: <placed> but was: <pending>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(OrderProcessingStepDefinitions.java:134)
-          	at ✽.the order shall be "placed"(classpath:ProcessGroceryOrder.feature:136)[0m
-      [36mAnd [0m[36mthe order's date placed shall be today[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
-      [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36m[0m[36m[1m"alice"[0m[36m shall have [0m[36m[1m9[0m[36m points[0m                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m19[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Chicken noodle soup"[0m[36m shall be [0m[36m[1m1[0m                                  [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Banana"[0m[36m shall be [0m[36m[1m8[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m100[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [32mAnd [0m[32mthe order's date placed shall be today[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+      [32mAnd [0m[32mthe order's assignee shall be [0m[32m[1m"NULL"[0m                                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
+      [32mAnd [0m[32m[0m[32m[1m"alice"[0m[32m shall have [0m[32m[1m9[0m[32m points[0m                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Eggs"[0m[32m shall be [0m[32m[1m19[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m shall be [0m[32m[1m1[0m                                  [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Banana"[0m[32m shall be [0m[32m[1m8[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Grain of rice"[0m[32m shall be [0m[32m[1m100[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.9 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:134
+CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.9 PASSED
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.10 STANDARD_OUT
 
@@ -3334,9 +3223,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    using 2 points for this customer!
-    order is pending and we are using customer points to discount total cost!
-    new total cost is 1226
     [110] Starting cost calculation...
     [110] Same-day delivery selected. Adding fee of 500 cents.
     [110] Processing item: Eggs
@@ -3352,31 +3238,20 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
     [110]   Discounted item cost (cents): 179
     [110]   Running total cost (cents): 1228
     [110] Total cost set to: 1226 cents
-    now the total cost after adding points in controller call is 1226
-    now the total cost after adding points in controller call is 1226
-    now the total cost after adding points in controller call is 1226
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"eggsoup"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m1226[0m[32m cents[0m     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
-      [31mAnd [0m[31mthe order shall be [0m[31m[1m"placed"[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order does not have expected state. ==> expected: <placed> but was: <pending>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(OrderProcessingStepDefinitions.java:134)
-          	at ✽.the order shall be "placed"(classpath:ProcessGroceryOrder.feature:136)[0m
-      [36mAnd [0m[36mthe order's date placed shall be today[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
-      [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36m[0m[36m[1m"alice"[0m[36m shall have [0m[36m[1m7[0m[36m points[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m19[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Chicken noodle soup"[0m[36m shall be [0m[36m[1m1[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Banana"[0m[36m shall be [0m[36m[1m8[0m                                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m100[0m                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [32mAnd [0m[32mthe order's date placed shall be today[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+      [32mAnd [0m[32mthe order's assignee shall be [0m[32m[1m"NULL"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
+      [32mAnd [0m[32m[0m[32m[1m"alice"[0m[32m shall have [0m[32m[1m7[0m[32m points[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Eggs"[0m[32m shall be [0m[32m[1m19[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m shall be [0m[32m[1m1[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Banana"[0m[32m shall be [0m[32m[1m8[0m                                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Grain of rice"[0m[32m shall be [0m[32m[1m100[0m                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.10 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:134
+CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.10 PASSED
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.11 STANDARD_OUT
 
@@ -3454,31 +3329,20 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    now the total cost after adding points in controller call is 1020
-    now the total cost after adding points in controller call is 1020
-    now the total cost after adding points in controller call is 1020
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"bananas"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m1020[0m[32m cents[0m             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
-      [31mAnd [0m[31mthe order shall be [0m[31m[1m"placed"[0m                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order does not have expected state. ==> expected: <placed> but was: <pending>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(OrderProcessingStepDefinitions.java:134)
-          	at ✽.the order shall be "placed"(classpath:ProcessGroceryOrder.feature:136)[0m
-      [36mAnd [0m[36mthe order's date placed shall be today[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
-      [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36m[0m[36m[1m"obiwan212"[0m[36m shall have [0m[36m[1m220[0m[36m points[0m                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m20[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Chicken noodle soup"[0m[36m shall be [0m[36m[1m2[0m                                  [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Banana"[0m[36m shall be [0m[36m[1m0[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m100[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [32mAnd [0m[32mthe order's date placed shall be today[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+      [32mAnd [0m[32mthe order's assignee shall be [0m[32m[1m"NULL"[0m                                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
+      [32mAnd [0m[32m[0m[32m[1m"obiwan212"[0m[32m shall have [0m[32m[1m220[0m[32m points[0m                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Eggs"[0m[32m shall be [0m[32m[1m20[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m shall be [0m[32m[1m2[0m                                  [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Banana"[0m[32m shall be [0m[32m[1m0[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Grain of rice"[0m[32m shall be [0m[32m[1m100[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.11 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:134
+CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.11 PASSED
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.12 STANDARD_OUT
 
@@ -3556,9 +3420,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    using 212 points for this customer!
-    order is pending and we are using customer points to discount total cost!
-    new total cost is 808
     [117] Starting cost calculation...
     [117] Same-day delivery selected. Adding fee of 500 cents.
     [117] Processing item: Banana
@@ -3568,31 +3429,20 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
     [117]   Discounted item cost (cents): 520
     [117]   Running total cost (cents): 1020
     [117] Total cost set to: 808 cents
-    now the total cost after adding points in controller call is 808
-    now the total cost after adding points in controller call is 808
-    now the total cost after adding points in controller call is 808
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"bananas"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m808[0m[32m cents[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
-      [31mAnd [0m[31mthe order shall be [0m[31m[1m"placed"[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order does not have expected state. ==> expected: <placed> but was: <pending>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(OrderProcessingStepDefinitions.java:134)
-          	at ✽.the order shall be "placed"(classpath:ProcessGroceryOrder.feature:136)[0m
-      [36mAnd [0m[36mthe order's date placed shall be today[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
-      [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36m[0m[36m[1m"obiwan212"[0m[36m shall have [0m[36m[1m8[0m[36m points[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m20[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Chicken noodle soup"[0m[36m shall be [0m[36m[1m2[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Banana"[0m[36m shall be [0m[36m[1m0[0m                                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m100[0m                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [32mAnd [0m[32mthe order's date placed shall be today[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+      [32mAnd [0m[32mthe order's assignee shall be [0m[32m[1m"NULL"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
+      [32mAnd [0m[32m[0m[32m[1m"obiwan212"[0m[32m shall have [0m[32m[1m8[0m[32m points[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Eggs"[0m[32m shall be [0m[32m[1m20[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m shall be [0m[32m[1m2[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Banana"[0m[32m shall be [0m[32m[1m0[0m                                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Grain of rice"[0m[32m shall be [0m[32m[1m100[0m                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.12 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:134
+CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.12 PASSED
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.13 STANDARD_OUT
 
@@ -3670,31 +3520,20 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    now the total cost after adding points in controller call is 501
-    now the total cost after adding points in controller call is 501
-    now the total cost after adding points in controller call is 501
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"smol"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m501[0m[32m cents[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
-      [31mAnd [0m[31mthe order shall be [0m[31m[1m"placed"[0m                                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order does not have expected state. ==> expected: <placed> but was: <pending>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(OrderProcessingStepDefinitions.java:134)
-          	at ✽.the order shall be "placed"(classpath:ProcessGroceryOrder.feature:136)[0m
-      [36mAnd [0m[36mthe order's date placed shall be today[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
-      [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36m[0m[36m[1m"alice"[0m[36m shall have [0m[36m[1m3[0m[36m points[0m                                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m20[0m                                             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Chicken noodle soup"[0m[36m shall be [0m[36m[1m2[0m                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Banana"[0m[36m shall be [0m[36m[1m8[0m                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m99[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [32mAnd [0m[32mthe order's date placed shall be today[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+      [32mAnd [0m[32mthe order's assignee shall be [0m[32m[1m"NULL"[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
+      [32mAnd [0m[32m[0m[32m[1m"alice"[0m[32m shall have [0m[32m[1m3[0m[32m points[0m                                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Eggs"[0m[32m shall be [0m[32m[1m20[0m                                             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m shall be [0m[32m[1m2[0m                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Banana"[0m[32m shall be [0m[32m[1m8[0m                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Grain of rice"[0m[32m shall be [0m[32m[1m99[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.13 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:134
+CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.13 PASSED
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.14 STANDARD_OUT
 
@@ -3772,9 +3611,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    using 2 points for this customer!
-    order is pending and we are using customer points to discount total cost!
-    new total cost is 499
     [124] Starting cost calculation...
     [124] Same-day delivery selected. Adding fee of 500 cents.
     [124] Processing item: Grain of rice
@@ -3784,22 +3620,20 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
     [124]   Discounted item cost (cents): 1
     [124]   Running total cost (cents): 501
     [124] Total cost set to: 499 cents
-    now the total cost after adding points in controller call is 499
-    now the total cost after adding points in controller call is 499
-    now the total cost after adding points in controller call is 499
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"smol"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m499[0m[32m cents[0m   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
-      [31mAnd [0m[31mthe order shall be [0m[31m[1m"placed"[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order does not have expected state. ==> expected: <placed> but was: <pending>
+      [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [31mAnd [0m[31mthe order's date placed shall be today[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+          [31morg.opentest4j.AssertionFailedError: The order's date placed is not today when it should be. ==> expected: <0> but was: <1>
           	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
           	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
           	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(OrderProcessingStepDefinitions.java:134)
-          	at ✽.the order shall be "placed"(classpath:ProcessGroceryOrder.feature:136)[0m
-      [36mAnd [0m[36mthe order's date placed shall be today[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today(OrderProcessingStepDefinitions.java:157)
+          	at ✽.the order's date placed shall be today(classpath:ProcessGroceryOrder.feature:137)[0m
       [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
       [36mAnd [0m[36m[0m[36m[1m"alice"[0m[36m shall have [0m[36m[1m1[0m[36m points[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
       [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m20[0m                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
@@ -3808,7 +3642,7 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
       [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m99[0m                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.14 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:134
+    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:157
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.15 STANDARD_OUT
 
@@ -3886,31 +3720,20 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    now the total cost after adding points in controller call is 501
-    now the total cost after adding points in controller call is 501
-    now the total cost after adding points in controller call is 501
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"smol"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m501[0m[32m cents[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
-      [31mAnd [0m[31mthe order shall be [0m[31m[1m"placed"[0m                                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-          [31morg.opentest4j.AssertionFailedError: Order does not have expected state. ==> expected: <placed> but was: <pending>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(OrderProcessingStepDefinitions.java:134)
-          	at ✽.the order shall be "placed"(classpath:ProcessGroceryOrder.feature:136)[0m
-      [36mAnd [0m[36mthe order's date placed shall be today[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
-      [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36m[0m[36m[1m"anakin501"[0m[36m shall have [0m[36m[1m502[0m[36m points[0m                                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m20[0m                                             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Chicken noodle soup"[0m[36m shall be [0m[36m[1m2[0m                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Banana"[0m[36m shall be [0m[36m[1m8[0m                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m99[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [32mAnd [0m[32mthe order's date placed shall be today[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+      [32mAnd [0m[32mthe order's assignee shall be [0m[32m[1m"NULL"[0m                                                [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
+      [32mAnd [0m[32m[0m[32m[1m"anakin501"[0m[32m shall have [0m[32m[1m502[0m[32m points[0m                                                   [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Eggs"[0m[32m shall be [0m[32m[1m20[0m                                             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m shall be [0m[32m[1m2[0m                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Banana"[0m[32m shall be [0m[32m[1m8[0m                                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Grain of rice"[0m[32m shall be [0m[32m[1m99[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.15 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:134
+CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.15 PASSED
 
 CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.16 STANDARD_OUT
 
@@ -3988,9 +3811,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
         | eggsoup | Chicken noodle soup | 1        |
         | bananas | Banana              | 8        |
         | smol    | Grain of rice       | 1        |
-    using 501 points for this customer!
-    order is pending and we are using customer points to discount total cost!
-    new total cost is 0
     [130] Starting cost calculation...
     [130] Same-day delivery selected. Adding fee of 500 cents.
     [130] Processing item: Grain of rice
@@ -4000,31 +3820,20 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay
     [130]   Discounted item cost (cents): 1
     [130]   Running total cost (cents): 501
     [130] Total cost set to: 0 cents
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"smol"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
       [32mAnd [0m[32mthe final cost of the order, after considering points, shall be [0m[32m[1m0[0m[32m cents[0m     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_final_cost_of_the_order_after_considering_points_shall_be_cents(java.lang.Integer)[0m
       [32mAnd [0m[32mthe order shall be [0m[32m[1m"placed"[0m                                                 [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_shall_be(java.lang.String)[0m
-      [31mAnd [0m[31mthe order's date placed shall be today[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
-          [31morg.opentest4j.AssertionFailedError: The order's date placed is not today when it should be. ==> expected: <2025-04-05> but was: <null>
-          	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
-          	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
-          	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
-          	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
-          	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
-          	at ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today(OrderProcessingStepDefinitions.java:155)
-          	at ✽.the order's date placed shall be today(classpath:ProcessGroceryOrder.feature:137)[0m
-      [36mAnd [0m[36mthe order's assignee shall be [0m[36m[1m"NULL"[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
-      [36mAnd [0m[36m[0m[36m[1m"anakin501"[0m[36m shall have [0m[36m[1m1[0m[36m points[0m                                             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Eggs"[0m[36m shall be [0m[36m[1m20[0m                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Chicken noodle soup"[0m[36m shall be [0m[36m[1m2[0m                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Banana"[0m[36m shall be [0m[36m[1m8[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
-      [36mAnd [0m[36mthe quantity of item [0m[36m[1m"Grain of rice"[0m[36m shall be [0m[36m[1m99[0m                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+    expected 2025-04-05 actual 2025-04-05
+      [32mAnd [0m[32mthe order's date placed shall be today[0m                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_date_placed_shall_be_today()[0m
+      [32mAnd [0m[32mthe order's assignee shall be [0m[32m[1m"NULL"[0m                                        [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_order_s_assignee_shall_be(java.lang.String)[0m
+      [32mAnd [0m[32m[0m[32m[1m"anakin501"[0m[32m shall have [0m[32m[1m1[0m[32m points[0m                                             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.UserStepDefinitions.shall_have_points(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Eggs"[0m[32m shall be [0m[32m[1m20[0m                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Chicken noodle soup"[0m[32m shall be [0m[32m[1m2[0m                       [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Banana"[0m[32m shall be [0m[32m[1m8[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
+      [32mAnd [0m[32mthe quantity of item [0m[32m[1m"Grain of rice"[0m[32m shall be [0m[32m[1m99[0m                            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ItemStepDefinitions.the_quantity_of_item_shall_be(java.lang.String,java.lang.Integer)[0m
 
-CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.16 FAILED
-    org.opentest4j.AssertionFailedError at OrderProcessingStepDefinitions.java:155
+CucumberTestRunner > Cucumber > Process order > Process order - Successfully pay for an order > Process order - Successfully pay for an order - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Successfully pay for an order - Examples - Example #1.16 PASSED
 
 CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully pay for order due to insufficient stock > Process order - Unsuccessfully pay for order due to insufficient stock - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Process order - Unsuccessfully pay for order due to insufficient stock - Examples - Example #1.1 STANDARD_OUT
 
@@ -4088,9 +3897,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
         | eggsoup | Eggs                | 1        |
         | eggsoup | Chicken noodle soup | 5        |
         | bananas | Banana              | 9        |
-    using 212 points for this customer!
-    order is pending and we are using customer points to discount total cost!
-    new total cost is 1053
     [131] Starting cost calculation...
     [131] Processing item: Eggs
     [131]   Unit price (cents): 549
@@ -4105,9 +3911,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
     [131]   Discounted item cost (cents): 716
     [131]   Running total cost (cents): 1265
     [131] Total cost set to: 1053 cents
-    now the total cost after adding points in controller call is 1053
-    now the total cost after adding points in controller call is 1053
-    now the total cost after adding points in controller call is 1053
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"eggsoup"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"insufficient stock of item \"Chicken noodle soup\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4191,9 +3994,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
         | eggsoup | Eggs                | 1        |
         | eggsoup | Chicken noodle soup | 5        |
         | bananas | Banana              | 9        |
-    now the total cost after adding points in controller call is 1265
-    now the total cost after adding points in controller call is 1265
-    now the total cost after adding points in controller call is 1265
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"eggsoup"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"insufficient stock of item \"Chicken noodle soup\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4277,9 +4077,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
         | eggsoup | Eggs                | 1        |
         | eggsoup | Chicken noodle soup | 5        |
         | bananas | Banana              | 9        |
-    using 212 points for this customer!
-    order is pending and we are using customer points to discount total cost!
-    new total cost is 828
     [136] Starting cost calculation...
     [136] Same-day delivery selected. Adding fee of 500 cents.
     [136] Processing item: Banana
@@ -4289,9 +4086,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
     [136]   Discounted item cost (cents): 540
     [136]   Running total cost (cents): 1040
     [136] Total cost set to: 828 cents
-    now the total cost after adding points in controller call is 828
-    now the total cost after adding points in controller call is 828
-    now the total cost after adding points in controller call is 828
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"bananas"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"insufficient stock of item \"Banana\""[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4375,9 +4169,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
         | eggsoup | Eggs                | 1        |
         | eggsoup | Chicken noodle soup | 5        |
         | bananas | Banana              | 9        |
-    now the total cost after adding points in controller call is 1040
-    now the total cost after adding points in controller call is 1040
-    now the total cost after adding points in controller call is 1040
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"bananas"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"insufficient stock of item \"Banana\""[0m              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4424,9 +4215,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
       [32mAnd [0m[32mthe following items are part of orders[0m                                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_following_items_are_part_of_orders(java.util.List<java.util.Map<java.lang.String, java.lang.String>>)[0m
         | order    | item | quantity |
         | badstate | Eggs | 1        |
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"badstate"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"cannot pay for an order which has not been checked out"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4473,10 +4261,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
       [32mAnd [0m[32mthe following items are part of orders[0m                                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_following_items_are_part_of_orders(java.util.List<java.util.Map<java.lang.String, java.lang.String>>)[0m
         | order    | item | quantity |
         | badstate | Eggs | 1        |
-    using 2 points for this customer!
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"badstate"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m            [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"cannot pay for an order which has not been checked out"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4523,9 +4307,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
       [32mAnd [0m[32mthe following items are part of orders[0m                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_following_items_are_part_of_orders(java.util.List<java.util.Map<java.lang.String, java.lang.String>>)[0m
         | order    | item | quantity |
         | badstate | Eggs | 1        |
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"badstate"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"cannot pay for an order which has already been paid for"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4572,10 +4353,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
       [32mAnd [0m[32mthe following items are part of orders[0m                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_following_items_are_part_of_orders(java.util.List<java.util.Map<java.lang.String, java.lang.String>>)[0m
         | order    | item | quantity |
         | badstate | Eggs | 1        |
-    using 2 points for this customer!
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"badstate"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"cannot pay for an order which has already been paid for"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4622,9 +4399,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
       [32mAnd [0m[32mthe following items are part of orders[0m                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_following_items_are_part_of_orders(java.util.List<java.util.Map<java.lang.String, java.lang.String>>)[0m
         | order    | item | quantity |
         | badstate | Eggs | 1        |
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"badstate"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"cannot pay for an order which has already been paid for"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4671,10 +4445,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
       [32mAnd [0m[32mthe following items are part of orders[0m                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_following_items_are_part_of_orders(java.util.List<java.util.Map<java.lang.String, java.lang.String>>)[0m
         | order    | item | quantity |
         | badstate | Eggs | 1        |
-    using 2 points for this customer!
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"badstate"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"cannot pay for an order which has already been paid for"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4721,9 +4491,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
       [32mAnd [0m[32mthe following items are part of orders[0m                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_following_items_are_part_of_orders(java.util.List<java.util.Map<java.lang.String, java.lang.String>>)[0m
         | order    | item | quantity |
         | badstate | Eggs | 1        |
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"badstate"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"cannot pay for an order which has already been paid for"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4770,10 +4537,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
       [32mAnd [0m[32mthe following items are part of orders[0m                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_following_items_are_part_of_orders(java.util.List<java.util.Map<java.lang.String, java.lang.String>>)[0m
         | order    | item | quantity |
         | badstate | Eggs | 1        |
-    using 2 points for this customer!
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"badstate"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"cannot pay for an order which has already been paid for"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4820,9 +4583,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
       [32mAnd [0m[32mthe following items are part of orders[0m                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_following_items_are_part_of_orders(java.util.List<java.util.Map<java.lang.String, java.lang.String>>)[0m
         | order    | item | quantity |
         | badstate | Eggs | 1        |
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"badstate"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"cannot pay for an order which has already been paid for"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4869,10 +4629,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
       [32mAnd [0m[32mthe following items are part of orders[0m                                                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_following_items_are_part_of_orders(java.util.List<java.util.Map<java.lang.String, java.lang.String>>)[0m
         | order    | item | quantity |
         | badstate | Eggs | 1        |
-    using 2 points for this customer!
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"badstate"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"cannot pay for an order which has already been paid for"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4919,9 +4675,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
       [32mAnd [0m[32mthe following items are part of orders[0m                                                  [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_following_items_are_part_of_orders(java.util.List<java.util.Map<java.lang.String, java.lang.String>>)[0m
         | order    | item | quantity |
         | badstate | Eggs | 1        |
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"badstate"[0m[32m [0m[32m[1m"without using"[0m[32m their points[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"cannot pay for an order which has been cancelled"[0m    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -4968,10 +4721,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Unsuccessfully p
       [32mAnd [0m[32mthe following items are part of orders[0m                                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderStepDefinitions.the_following_items_are_part_of_orders(java.util.List<java.util.Map<java.lang.String, java.lang.String>>)[0m
         | order    | item | quantity |
         | badstate | Eggs | 1        |
-    using 2 points for this customer!
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
-    now the total cost after adding points in controller call is 0
       [32mWhen [0m[32mthe user attempts to pay for the order with ID [0m[32m[1m"badstate"[0m[32m [0m[32m[1m"using"[0m[32m their points[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_pay_for_the_order_with_id_without_using_their_points(java.lang.String,java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"cannot pay for an order which has been cancelled"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -10941,12 +10690,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 30
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@7a11c4c7[shipmentNumber:30]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@1eef9aef[shipmentNumber:30]
       dateOrdered=null
-      groceryManagementSystem = 4cc547a
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@7a11c4c7[shipmentNumber:30]
+      groceryManagementSystem = 11389053
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@1eef9aef[shipmentNumber:30]
       dateOrdered=null
-      groceryManagementSystem = 4cc547a
+      groceryManagementSystem = 11389053
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Chicken noodle soup"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
     found item Chicken noodle soup
@@ -10981,12 +10730,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id c
     from hash map, the ship number for id c is 36
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@db44aa2[shipmentNumber:36]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@578524c3[shipmentNumber:36]
       dateOrdered=null
-      groceryManagementSystem = 2de366bb
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@db44aa2[shipmentNumber:36]
+      groceryManagementSystem = 64c2b546
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@578524c3[shipmentNumber:36]
       dateOrdered=null
-      groceryManagementSystem = 2de366bb
+      groceryManagementSystem = 64c2b546
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Eggs"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -11020,12 +10769,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id c
     from hash map, the ship number for id c is 40
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@3f093abe[shipmentNumber:40]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@7e094740[shipmentNumber:40]
       dateOrdered=null
-      groceryManagementSystem = 61a002b1
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@3f093abe[shipmentNumber:40]
+      groceryManagementSystem = 7a11c4c7
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@7e094740[shipmentNumber:40]
       dateOrdered=null
-      groceryManagementSystem = 61a002b1
+      groceryManagementSystem = 7a11c4c7
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Chicken noodle soup"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Chicken noodle soup
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -11182,12 +10931,12 @@ CucumberTestRunner > Cucumber > Update shipment > ca.mcgill.ecse.grocerymanageme
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"shipment already includes item \"Eggs\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
     looking for number with id a
     from hash map, the ship number for id a is 58
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@4eeea57d[shipmentNumber:58]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@4cc547a[shipmentNumber:58]
       dateOrdered=null
-      groceryManagementSystem = 780ec4a5
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@4eeea57d[shipmentNumber:58]
+      groceryManagementSystem = 7555b920
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@4cc547a[shipmentNumber:58]
       dateOrdered=null
-      groceryManagementSystem = 780ec4a5
+      groceryManagementSystem = 7555b920
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m200[0m[32m [0m[32m[1m"Eggs"[0m                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -11252,12 +11001,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 66
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@72c927f1[shipmentNumber:66]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@5cc5b667[shipmentNumber:66]
       dateOrdered=null
-      groceryManagementSystem = 1ac85b0c
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@72c927f1[shipmentNumber:66]
+      groceryManagementSystem = 61edc883
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@5cc5b667[shipmentNumber:66]
       dateOrdered=null
-      groceryManagementSystem = 1ac85b0c
+      groceryManagementSystem = 61edc883
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Eggs"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -11291,12 +11040,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 70
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@3dd69f5a[shipmentNumber:70]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@758f4f03[shipmentNumber:70]
       dateOrdered=null
-      groceryManagementSystem = 3aa3193a
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@3dd69f5a[shipmentNumber:70]
+      groceryManagementSystem = 182f1e9a
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@758f4f03[shipmentNumber:70]
       dateOrdered=null
-      groceryManagementSystem = 3aa3193a
+      groceryManagementSystem = 182f1e9a
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m3[0m[32m [0m[32m[1m"Eggs"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -11330,12 +11079,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 74
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@59a67c3a[shipmentNumber:74]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@660e9100[shipmentNumber:74]
       dateOrdered=null
-      groceryManagementSystem = 5003041b
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@59a67c3a[shipmentNumber:74]
+      groceryManagementSystem = 69f63d95
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@660e9100[shipmentNumber:74]
       dateOrdered=null
-      groceryManagementSystem = 5003041b
+      groceryManagementSystem = 69f63d95
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m42[0m[32m [0m[32m[1m"Eggs"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -11520,12 +11269,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"quantity must be non-negative"[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
     looking for number with id a
     from hash map, the ship number for id a is 98
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@ca27722[shipmentNumber:98]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@db44aa2[shipmentNumber:98]
       dateOrdered=null
-      groceryManagementSystem = 70ab80e3
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@ca27722[shipmentNumber:98]
+      groceryManagementSystem = 2de366bb
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@db44aa2[shipmentNumber:98]
       dateOrdered=null
-      groceryManagementSystem = 70ab80e3
+      groceryManagementSystem = 2de366bb
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m200[0m[32m [0m[32m[1m"Eggs"[0m                                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -11559,12 +11308,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"quantity must be non-negative"[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
     looking for number with id a
     from hash map, the ship number for id a is 102
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@9573b3b[shipmentNumber:102]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@3f093abe[shipmentNumber:102]
       dateOrdered=null
-      groceryManagementSystem = 67427b69
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@9573b3b[shipmentNumber:102]
+      groceryManagementSystem = 61a002b1
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@3f093abe[shipmentNumber:102]
       dateOrdered=null
-      groceryManagementSystem = 67427b69
+      groceryManagementSystem = 61a002b1
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m200[0m[32m [0m[32m[1m"Eggs"[0m                                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -11598,12 +11347,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"shipment has already been ordered"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
     looking for number with id b
     from hash map, the ship number for id b is 107
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@78461bc4[shipmentNumber:107]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@4eeea57d[shipmentNumber:107]
       dateOrdered=2025-02-24
-      groceryManagementSystem = 544630b7
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@78461bc4[shipmentNumber:107]
+      groceryManagementSystem = 780ec4a5
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@4eeea57d[shipmentNumber:107]
       dateOrdered=2025-02-24
-      groceryManagementSystem = 544630b7
+      groceryManagementSystem = 780ec4a5
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"b"[0m[32m shall include [0m[32m[1m100[0m[32m [0m[32m[1m"Eggs"[0m                                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
     found item Chicken noodle soup
@@ -11638,12 +11387,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"shipment has already been ordered"[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
     looking for number with id b
     from hash map, the ship number for id b is 111
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@64f857e7[shipmentNumber:111]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@e24ddd0[shipmentNumber:111]
       dateOrdered=2025-02-24
-      groceryManagementSystem = 1095f122
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@64f857e7[shipmentNumber:111]
+      groceryManagementSystem = 6f70f32f
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@e24ddd0[shipmentNumber:111]
       dateOrdered=2025-02-24
-      groceryManagementSystem = 1095f122
+      groceryManagementSystem = 6f70f32f
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"b"[0m[32m shall include [0m[32m[1m150[0m[32m [0m[32m[1m"Chicken noodle soup"[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
     found item Chicken noodle soup
@@ -11651,7 +11400,7 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
 
 CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessfully update quantity of item in shipment > Update shipment - Unsuccessfully update quantity of item in shipment - Examples > ca.mcgill.ecse.grocerymanagementsystem.feature.CucumberTestRunner.Update shipment - Unsuccessfully update quantity of item in shipment - Examples - Example #1.4 PASSED
 
-297 tests completed, 81 failed
+297 tests completed, 66 failed
 
 FAILURE: Build failed with an exception.
 
@@ -11663,5 +11412,5 @@ Execution failed for task ':test'.
 > Run with --scan to get full insights.
 
 BUILD FAILED in 1s
-5 actionable tasks: 1 executed, 4 up-to-date
+5 actionable tasks: 2 executed, 3 up-to-date
 Configuration cache entry reused.
