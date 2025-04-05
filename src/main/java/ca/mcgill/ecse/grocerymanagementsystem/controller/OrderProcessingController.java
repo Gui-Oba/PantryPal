@@ -73,9 +73,23 @@ public class OrderProcessingController {
 	public static void finishOrderAssembly(int orderNumber) {
 		//find order
 		Order o = findOrderByNumber(orderNumber);
+		
+		if (!o.hasOrderAssignee()){
+			throw new GroceryStoreException("cannot finish assembling order because it has not been assigned to an employee");
+		}
+		else if (o.getStatus() == Order.Status.ReadyForDelivery || o.getStatus() == Order.Status.Delivered){
+			throw new GroceryStoreException("cannot finish assembling order that has already been assembled");
+		}
+		else if (o.getStatus() == Order.Status.Cancelled){
+			throw new GroceryStoreException("cannot finish assembling order because it was cancelled");
+		}
+		// Assemble order then check if new error was thrown
 		o.assemble();
-		if(o.getHasErrorMsg())
+		if (o.getHasErrorMsg()){
 			throw new GroceryStoreException(o.getErrorMsg());
+		}
+		
+		
 	}
 
 	public static void deliverOrder(int orderNumber) {
