@@ -51,6 +51,7 @@ public class OrderProcessingController {
 		Order o = findOrderByNumber(orderNumber);
 		o.deliver();
 		//TODO: check if need to add error, not included in state machine
+		//TODO: **need to update statemachine.ump to check if delivery date already passed, then state should change as well** - Rachel R.
 	}
 
 	public static void cancelOrder(int orderNumber) {
