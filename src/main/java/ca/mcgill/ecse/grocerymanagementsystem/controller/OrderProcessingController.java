@@ -81,6 +81,14 @@ public class OrderProcessingController {
 	public static void deliverOrder(int orderNumber) {
 		//find order
 		Order o = findOrderByNumber(orderNumber);
+
+		if (o.getStatus() == Order.Status.ReadyForDelivery && o.getDeadline() != Order.DeliveryDeadline.SameDay){
+			throw new GroceryStoreException("cannot mark order as delivered before the delivery date");
+		}
+		else if (o.getStatus() != Order.Status.Delivered && o.getStatus() != Order.Status.ReadyForDelivery){
+			throw new GroceryStoreException("cannot mark an order as delivered if it is not ready for delivery");
+		}
+
 		o.deliver();
 		//TODO: check if need to add error, not included in state machine
 		//TODO: **need to update statemachine.ump to check if delivery date already passed, then state should change as well** - Rachel R.
