@@ -23,6 +23,14 @@ public class OrderProcessingController {
 	public static void payForOrder(int orderNumber, boolean usePoints) {
 		//find order
 		Order o = findOrderByNumber(orderNumber);
+		//cannot pay for an order that has already been placed
+		if(o.getStatus() == Order.Status.Placed || o.getStatus() == Order.Status.ReadyForDelivery || o.getStatus() == Order.Status.InPreparation || o.getStatus() == Order.Status.Delivered)
+			throw new GroceryStoreException("cannot pay for an order which has already been paid for");
+		else if(o.getStatus() == Order.Status.UnderConstruction)
+			throw new GroceryStoreException("cannot pay for an order which has not been checked out");
+		else if(o.getStatus() == Order.Status.Cancelled)
+			throw new GroceryStoreException("cannot pay for an order which has been cancelled");
+
 		if(usePoints){
 			o.usePointsInOrder();
 		}
