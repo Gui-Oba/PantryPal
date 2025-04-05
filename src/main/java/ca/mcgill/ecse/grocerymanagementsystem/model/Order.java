@@ -8,7 +8,7 @@ import java.util.*;
 
 // line 40 "../../../../../../model.ump"
 // line 91 "../../../../../../model.ump"
-// line 433 "../../../../../../model.ump"
+// line 432 "../../../../../../model.ump"
 public class Order
 {
 
@@ -893,24 +893,24 @@ public class Order
 
     DeliveryDeadline deadline = this.getDeadline();
     if(deadline == DeliveryDeadline.SameDay){
-      if(today.equals(datePlaced))
+      if(today.equals(datePlaced) || datePlaced.isBefore(today))
         return true;
       return false;
     }
-    if(deadline == DeliveryDeadline.InOneDay){
-      if(today.equals(datePlaced.plusDays(1)))
-        return true;
-      return false;
+    if (deadline == DeliveryDeadline.SameDay) {
+      return !datePlaced.isAfter(today); // true if today or before
     }
-    if(deadline == DeliveryDeadline.InTwoDays){
-      if(today.equals(datePlaced.plusDays(2)))
-        return true;
-      return false;
+    if (deadline == DeliveryDeadline.InOneDay) {
+      LocalDate expectedDate = datePlaced.plusDays(1);
+      return !expectedDate.isAfter(today); // true if today or before
     }
-    if(deadline == DeliveryDeadline.InThreeDays){
-      if(today.equals(datePlaced.plusDays(3)))
-        return true;
-      return false;
+    if (deadline == DeliveryDeadline.InTwoDays) {
+      LocalDate expectedDate = datePlaced.plusDays(2);
+      return !expectedDate.isAfter(today);
+    }
+    if (deadline == DeliveryDeadline.InThreeDays) {
+      LocalDate expectedDate = datePlaced.plusDays(3);
+      return !expectedDate.isAfter(today);
     }
     return false;
   }

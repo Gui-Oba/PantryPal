@@ -1,8 +1,8 @@
 Reusing configuration cache.
 > Task :processTestResources UP-TO-DATE
-> Task :processResources UP-TO-DATE
 > Task :compileJava UP-TO-DATE
-> Task :classes UP-TO-DATE
+> Task :processResources
+> Task :classes
 > Task :compileTestJava UP-TO-DATE
 > Task :testClasses UP-TO-DATE
 
@@ -1316,7 +1316,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully che
         | order | item   | quantity |
         | a     | Banana | 1        |
     user is checking out!
-    checking order out!
     calculating cost!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"a"[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
@@ -1355,7 +1354,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully che
         | order | item   | quantity |
         | b     | Banana | 2        |
     user is checking out!
-    checking order out!
     calculating cost!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"b"[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
@@ -1394,7 +1392,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully che
         | order | item   | quantity |
         | c     | Banana | 3        |
     user is checking out!
-    checking order out!
     calculating cost!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"c"[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
@@ -1433,7 +1430,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully che
         | order | item   | quantity |
         | d     | Banana | 8        |
     user is checking out!
-    checking order out!
     calculating cost!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"d"[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
@@ -1472,7 +1468,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully che
         | order | item   | quantity |
         | e     | Banana | 9        |
     user is checking out!
-    checking order out!
     calculating cost!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"e"[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
@@ -1511,7 +1506,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully che
         | order | item   | quantity |
         | f     | Banana | 10       |
     user is checking out!
-    checking order out!
     calculating cost!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"f"[0m      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
@@ -1551,7 +1545,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully che
         | g     | Eggs                | 1        |
         | g     | Chicken noodle soup | 1        |
     user is checking out!
-    checking order out!
     calculating cost!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"g"[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
@@ -1592,7 +1585,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully che
         | g     | Eggs                | 5        |
         | g     | Chicken noodle soup | 3        |
     user is checking out!
-    checking order out!
     calculating cost!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"g"[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
@@ -1633,7 +1625,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully che
         | g     | Eggs                | 5        |
         | g     | Chicken noodle soup | 3        |
     user is checking out!
-    checking order out!
     calculating cost!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"g"[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
@@ -1674,7 +1665,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully che
         | g     | Eggs                | 1        |
         | g     | Chicken noodle soup | 1        |
     user is checking out!
-    checking order out!
     calculating cost!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"g"[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
@@ -1715,7 +1705,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Successfully che
         | g     | Eggs                | 5        |
         | g     | Chicken noodle soup | 3        |
     user is checking out!
-    checking order out!
     calculating cost!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"g"[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [32mThen [0m[32mthe system shall not raise any errors[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
@@ -1752,7 +1741,6 @@ CucumberTestRunner > Cucumber > Process order > ca.mcgill.ecse.grocerymanagement
         | id    | datePlaced | deadline  | customer | assignee | state              |
         | empty | NULL       | InTwoDays | alice    | NULL     | under construction |
     user is checking out!
-    checking order out!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"empty"[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"cannot check out an empty order"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -1796,7 +1784,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Try to check out
         | badstate | Eggs                | 5        |
         | badstate | Chicken noodle soup | 2        |
     user is checking out!
-    checking order out!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"badstate"[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"order has already been checked out"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -1843,7 +1830,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Try to check out
         | badstate | Eggs                | 5        |
         | badstate | Chicken noodle soup | 2        |
     user is checking out!
-    checking order out!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"badstate"[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"order has already been checked out"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -1890,7 +1876,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Try to check out
         | badstate | Eggs                | 5        |
         | badstate | Chicken noodle soup | 2        |
     user is checking out!
-    checking order out!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"badstate"[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"order has already been checked out"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -1937,7 +1922,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Try to check out
         | badstate | Eggs                | 5        |
         | badstate | Chicken noodle soup | 2        |
     user is checking out!
-    checking order out!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"badstate"[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"order has already been checked out"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -1984,7 +1968,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Try to check out
         | badstate | Eggs                | 5        |
         | badstate | Chicken noodle soup | 2        |
     user is checking out!
-    checking order out!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"badstate"[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"order has already been checked out"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -2031,7 +2014,6 @@ CucumberTestRunner > Cucumber > Process order > Process order - Try to check out
         | badstate | Eggs                | 5        |
         | badstate | Chicken noodle soup | 2        |
     user is checking out!
-    checking order out!
       [32mWhen [0m[32mthe user attempts to check out the order with ID [0m[32m[1m"badstate"[0m           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.OrderProcessingStepDefinitions.the_user_attempts_to_check_out_the_order_with_id(java.lang.String)[0m
       [31mThen [0m[31mthe system shall raise the error [0m[31m[1m"order has already been checked out"[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
           [31morg.opentest4j.AssertionFailedError: an error should be raised ==> expected: not <null>
@@ -9273,12 +9255,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 30
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@5c1bd44c[shipmentNumber:30]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@578524c3[shipmentNumber:30]
       dateOrdered=null
-      groceryManagementSystem = 9f46d94
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@5c1bd44c[shipmentNumber:30]
+      groceryManagementSystem = 64c2b546
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@578524c3[shipmentNumber:30]
       dateOrdered=null
-      groceryManagementSystem = 9f46d94
+      groceryManagementSystem = 64c2b546
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Chicken noodle soup"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
     found item Chicken noodle soup
@@ -9313,12 +9295,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                               [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id c
     from hash map, the ship number for id c is 36
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@69f63d95[shipmentNumber:36]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@27e0f2f5[shipmentNumber:36]
       dateOrdered=null
-      groceryManagementSystem = 9cd25ff
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@69f63d95[shipmentNumber:36]
+      groceryManagementSystem = 3574e198
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@27e0f2f5[shipmentNumber:36]
       dateOrdered=null
-      groceryManagementSystem = 9cd25ff
+      groceryManagementSystem = 3574e198
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Eggs"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -9352,12 +9334,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                              [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id c
     from hash map, the ship number for id c is 40
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@27e0f2f5[shipmentNumber:40]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@6db66836[shipmentNumber:40]
       dateOrdered=null
-      groceryManagementSystem = 3574e198
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@27e0f2f5[shipmentNumber:40]
+      groceryManagementSystem = db44aa2
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@6db66836[shipmentNumber:40]
       dateOrdered=null
-      groceryManagementSystem = 3574e198
+      groceryManagementSystem = db44aa2
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Chicken noodle soup"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Chicken noodle soup
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"c"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                             [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -9514,12 +9496,12 @@ CucumberTestRunner > Cucumber > Update shipment > ca.mcgill.ecse.grocerymanageme
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"shipment already includes item \"Eggs\""[0m [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
     looking for number with id a
     from hash map, the ship number for id a is 58
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@6db66836[shipmentNumber:58]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@2de366bb[shipmentNumber:58]
       dateOrdered=null
-      groceryManagementSystem = db44aa2
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@6db66836[shipmentNumber:58]
+      groceryManagementSystem = 3f093abe
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@2de366bb[shipmentNumber:58]
       dateOrdered=null
-      groceryManagementSystem = db44aa2
+      groceryManagementSystem = 3f093abe
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m200[0m[32m [0m[32m[1m"Eggs"[0m                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -9584,12 +9566,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 66
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@780ec4a5[shipmentNumber:66]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@6f70f32f[shipmentNumber:66]
       dateOrdered=null
-      groceryManagementSystem = e24ddd0
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@780ec4a5[shipmentNumber:66]
+      groceryManagementSystem = 548e76f1
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@6f70f32f[shipmentNumber:66]
       dateOrdered=null
-      groceryManagementSystem = e24ddd0
+      groceryManagementSystem = 548e76f1
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m [0m[32m[1m"Eggs"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -9623,12 +9605,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 70
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@6f70f32f[shipmentNumber:70]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@5aabbb29[shipmentNumber:70]
       dateOrdered=null
-      groceryManagementSystem = 548e76f1
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@6f70f32f[shipmentNumber:70]
+      groceryManagementSystem = 72c927f1
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@5aabbb29[shipmentNumber:70]
       dateOrdered=null
-      groceryManagementSystem = 548e76f1
+      groceryManagementSystem = 72c927f1
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m3[0m[32m [0m[32m[1m"Eggs"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -9662,12 +9644,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Successfully
       [32mThen [0m[32mthe system shall not raise any errors[0m                                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_not_raise_any_errors()[0m
     looking for number with id a
     from hash map, the ship number for id a is 74
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@72c927f1[shipmentNumber:74]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@3dd69f5a[shipmentNumber:74]
       dateOrdered=null
-      groceryManagementSystem = 1ac85b0c
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@72c927f1[shipmentNumber:74]
+      groceryManagementSystem = 3aa3193a
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@3dd69f5a[shipmentNumber:74]
       dateOrdered=null
-      groceryManagementSystem = 1ac85b0c
+      groceryManagementSystem = 3aa3193a
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m42[0m[32m [0m[32m[1m"Eggs"[0m                                           [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct item[0m                                     [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -9852,12 +9834,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"quantity must be non-negative"[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
     looking for number with id a
     from hash map, the ship number for id a is 98
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@5003041b[shipmentNumber:98]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@16fb356[shipmentNumber:98]
       dateOrdered=null
-      groceryManagementSystem = 724bade8
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@5003041b[shipmentNumber:98]
+      groceryManagementSystem = 6bc248ed
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@16fb356[shipmentNumber:98]
       dateOrdered=null
-      groceryManagementSystem = 724bade8
+      groceryManagementSystem = 6bc248ed
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m200[0m[32m [0m[32m[1m"Eggs"[0m                                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -9891,12 +9873,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"quantity must be non-negative"[0m                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
     looking for number with id a
     from hash map, the ship number for id a is 102
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@16fb356[shipmentNumber:102]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@23a9ba52[shipmentNumber:102]
       dateOrdered=null
-      groceryManagementSystem = 6bc248ed
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@16fb356[shipmentNumber:102]
+      groceryManagementSystem = ca27722
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@23a9ba52[shipmentNumber:102]
       dateOrdered=null
-      groceryManagementSystem = 6bc248ed
+      groceryManagementSystem = ca27722
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m200[0m[32m [0m[32m[1m"Eggs"[0m                                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"a"[0m[32m shall include [0m[32m[1m1[0m[32m distinct items[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include_distinct_items(java.lang.String,java.lang.Integer)[0m
@@ -9930,12 +9912,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"shipment has already been ordered"[0m                      [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
     looking for number with id b
     from hash map, the ship number for id b is 107
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@23a9ba52[shipmentNumber:107]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@70ab80e3[shipmentNumber:107]
       dateOrdered=2025-02-24
-      groceryManagementSystem = ca27722
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@23a9ba52[shipmentNumber:107]
+      groceryManagementSystem = 9573b3b
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@70ab80e3[shipmentNumber:107]
       dateOrdered=2025-02-24
-      groceryManagementSystem = ca27722
+      groceryManagementSystem = 9573b3b
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"b"[0m[32m shall include [0m[32m[1m100[0m[32m [0m[32m[1m"Eggs"[0m                                          [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
     found item Chicken noodle soup
@@ -9970,12 +9952,12 @@ CucumberTestRunner > Cucumber > Update shipment > Update shipment - Unsuccessful
       [32mThen [0m[32mthe system shall raise the error [0m[32m[1m"shipment has already been ordered"[0m                                    [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ErrorStepDefinitions.the_system_shall_raise_the_error(java.lang.String)[0m
     looking for number with id b
     from hash map, the ship number for id b is 111
-    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@70ab80e3[shipmentNumber:111]
+    FOUND CORRESPONDING SHIPMENTca.mcgill.ecse.grocerymanagementsystem.model.Shipment@67427b69[shipmentNumber:111]
       dateOrdered=2025-02-24
-      groceryManagementSystem = 9573b3b
-    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@70ab80e3[shipmentNumber:111]
+      groceryManagementSystem = 78461bc4
+    ca.mcgill.ecse.grocerymanagementsystem.model.Shipment@67427b69[shipmentNumber:111]
       dateOrdered=2025-02-24
-      groceryManagementSystem = 9573b3b
+      groceryManagementSystem = 78461bc4
       [32mAnd [0m[32mthe shipment with ID [0m[32m[1m"b"[0m[32m shall include [0m[32m[1m150[0m[32m [0m[32m[1m"Chicken noodle soup"[0m                                         [90m# ca.mcgill.ecse.grocerymanagementsystem.feature.ShipmentStepDefinitions.the_shipment_with_id_shall_include(java.lang.String,java.lang.Integer,java.lang.String)[0m
     found item Eggs
     found item Chicken noodle soup
@@ -9995,5 +9977,5 @@ Execution failed for task ':test'.
 > Run with --scan to get full insights.
 
 BUILD FAILED in 1s
-5 actionable tasks: 1 executed, 4 up-to-date
+5 actionable tasks: 2 executed, 3 up-to-date
 Configuration cache entry reused.
