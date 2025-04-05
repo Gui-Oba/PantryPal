@@ -157,6 +157,8 @@ public class Order
     return wasSet;
   }
 
+  //add set status method for testin
+
   public Date getDatePlaced()
   {
     return datePlaced;
@@ -504,6 +506,10 @@ public class Order
     }
 
     return wasEventProcessed;
+  }
+
+  public void setStatusOrder(Status aStatus){
+    status = aStatus;
   }
 
   private void setStatus(Status aStatus)

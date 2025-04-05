@@ -1,5 +1,6 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
+import ca.mcgill.ecse.grocerymanagementsystem.model.Employee;
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
 
@@ -20,22 +21,39 @@ public class OrderProcessingController {
 		}
 		o.setPricePaid(o.getTotalCost());
 		o.placeOrder();
+		if(o.getHasErrorMsg())
+			throw new GroceryStoreException(o.getErrorMsg());
 	}
 
 	public static void assignOrderToEmployee(int orderNumber, String employeeUsername) {
-		throw new RuntimeException("TODO");
+		//find order
+		Order o = findOrderByNumber(orderNumber);
+		//find employee by username
+		Employee e = findEmployeeByUsername(employeeUsername);
+		o.assign(e);
+		if(o.getHasErrorMsg())
+			throw new GroceryStoreException(o.getErrorMsg());
 	}
 
 	public static void finishOrderAssembly(int orderNumber) {
-		throw new RuntimeException("TODO");
+		//find order
+		Order o = findOrderByNumber(orderNumber);
+		o.assemble();
+		if(o.getHasErrorMsg())
+			throw new GroceryStoreException(o.getErrorMsg());
 	}
 
 	public static void deliverOrder(int orderNumber) {
-		throw new RuntimeException("TODO");
+		//find order
+		Order o = findOrderByNumber(orderNumber);
+		o.deliver();
+		//TODO: check if need to add error, not included in state machine
 	}
 
 	public static void cancelOrder(int orderNumber) {
-		throw new RuntimeException("TODO");
+		//find order
+		Order o = findOrderByNumber(orderNumber);
+		o.cancel();
 	}
 
 	private static Order findOrderByNumber(int orderNumber) {
@@ -46,5 +64,14 @@ public class OrderProcessingController {
 			}
 		}
 		throw new GroceryStoreException("there is no order with number \"" + orderNumber + "\"");
+	}
+	private static Employee findEmployeeByUsername(String employeeUsername) {
+		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
+		for (Employee e : gms.getEmployees()) {
+			if (e.getUser().getUsername().equals(employeeUsername)) {
+				return e;
+			}
+		}
+		throw new GroceryStoreException("there is no employee with username \"" + employeeUsername + "\"");
 	}
 }

@@ -77,7 +77,7 @@ public class OrderController {
 		}
 
 		// If order has already been placed
-		if (orderToRemove.getDatePlaced() != null) {
+		if (orderToRemove.getStatus() == Order.Status.Placed || orderToRemove.getStatus() == Order.Status.InPreparation || orderToRemove.getStatus() == Order.Status.ReadyForDelivery || orderToRemove.getStatus() == Order.Status.Delivered) {
 			throw new GroceryStoreException("cannot delete an order which has already been placed");
 		}
 

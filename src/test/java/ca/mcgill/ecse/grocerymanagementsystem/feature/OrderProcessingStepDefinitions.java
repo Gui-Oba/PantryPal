@@ -112,7 +112,21 @@ public class OrderProcessingStepDefinitions extends StepDefinitions{
 	@Then("the order shall be {string}")
 	public void the_order_shall_be(String expectedState) {
 		assertNotNull(this.currentOrder, "Order does not exist.");
-		String actualState = "Hello";																			//******need to replace with state field from order******//
+		String actualState = null;
+		if(this.currentOrder.getStatus() == Order.Status.Placed)
+			actualState = "placed";
+		if(this.currentOrder.getStatus() == Order.Status.Delivered)
+			actualState = "delivered";
+		if(this.currentOrder.getStatus() == Order.Status.ReadyForDelivery)
+			actualState = "ready for delivery";
+		if(this.currentOrder.getStatus() == Order.Status.UnderConstruction)
+			actualState = "under construction";
+		if(this.currentOrder.getStatus() == Order.Status.Cancelled)
+			actualState = "cancelled";
+		if(this.currentOrder.getStatus() == Order.Status.Pending)
+			actualState = "pending";
+		if(this.currentOrder.getStatus() == Order.Status.InPreparation)
+			actualState = "in preparation";
 		assertEquals(expectedState, actualState, "Order does not have expected state.");
 	}
 

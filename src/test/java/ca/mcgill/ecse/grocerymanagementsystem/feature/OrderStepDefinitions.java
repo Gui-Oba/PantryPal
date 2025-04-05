@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -14,12 +15,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryStoreException;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
-import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
-import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
-import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
-import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
+import ca.mcgill.ecse.grocerymanagementsystem.model.*;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order.DeliveryDeadline;
-import ca.mcgill.ecse.grocerymanagementsystem.model.OrderItem;
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -46,9 +43,10 @@ public class OrderStepDefinitions extends StepDefinitions {
 
 			// get the order date - convert to Date
 			String dateStr = row.get("datePlaced");
-			Date date = "NULL".equals(dateStr)
-					? null
-					: Date.valueOf(dateStr);
+			Date date = null;
+			if(!dateStr.equals("NULL"))
+				date = parseDate(dateStr);
+
 
 			// find the customer with the given username
 			String username = row.get("customer");
@@ -71,6 +69,37 @@ public class OrderStepDefinitions extends StepDefinitions {
 				system,
 				customer);
 
+			//set order status
+			String s = row.get("state");
+			Order.Status status = null;
+			if(s.equals("under construction"))
+				status = Order.Status.UnderConstruction;
+			else if (s.equals("pending"))
+				status = Order.Status.Pending;
+			else if (s.equals("placed"))
+				status = Order.Status.Placed;
+			else if (s.equals("in preparation"))
+				status = Order.Status.InPreparation;
+			else if (s.equals("ready for delivery"))
+				status = Order.Status.ReadyForDelivery;
+			else if (s.equals("delivered"))
+				status = Order.Status.Delivered;
+			else if (s.equals("cancelled"))
+				status = Order.Status.Cancelled;
+			o.setStatusOrder(status);
+
+			//get order assignee
+			String assignee = row.get("assignee");
+			if(assignee.equals("NULL"))
+				o.setOrderAssignee(null);
+			else {
+				for (Employee e : this.getSystem().getEmployees()) {
+					if (e.getUser().getUsername().equals(assignee))
+						o.setOrderAssignee(e);
+				}
+			}
+
+			//map to hashmap
 			String id = row.get("id");
 			int orderNumber = o.getOrderNumber();
 			orderIdToNumber.put(id, orderNumber);
@@ -379,6 +408,30 @@ public class OrderStepDefinitions extends StepDefinitions {
 		default:
 			return null;
 		}
+	}
+	public Date parseDate(String input) {
+		LocalDate localDate;
+
+		switch (input.toLowerCase()) {
+			case "today":
+				localDate = LocalDate.now();
+				break;
+			case "yesterday":
+				localDate = LocalDate.now().minusDays(1);
+				break;
+			case "two days ago":
+				localDate = LocalDate.now().minusDays(2);
+				break;
+			case "three days ago":
+				localDate = LocalDate.now().minusDays(3);
+				break;
+			default:
+				localDate = null;
+				break;
+		}
+		if(localDate != null)
+			return Date.valueOf(localDate);
+		return null;
 	}
 
 }
