@@ -4,7 +4,7 @@
 package ca.mcgill.ecse.grocerymanagementsystem.model;
 
 // line 23 "../../../../../../model.ump"
-// line 412 "../../../../../../model.ump"
+// line 413 "../../../../../../model.ump"
 public class UserRole
 {
 

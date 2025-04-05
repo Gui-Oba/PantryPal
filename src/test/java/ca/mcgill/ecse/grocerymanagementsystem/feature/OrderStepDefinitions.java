@@ -74,8 +74,9 @@ public class OrderStepDefinitions extends StepDefinitions {
 			Order.Status status = null;
 			if(s.equals("under construction"))
 				status = Order.Status.UnderConstruction;
-			else if (s.equals("pending"))
+			else if (s.equals("pending")) {
 				status = Order.Status.Pending;
+			}
 			else if (s.equals("placed"))
 				status = Order.Status.Placed;
 			else if (s.equals("in preparation"))
@@ -130,6 +131,10 @@ public class OrderStepDefinitions extends StepDefinitions {
 					item = i;
 			}
 			new OrderItem(quantity, this.getSystem(), x, item);
+			if(x.getStatus() == Order.Status.Pending) {
+				System.out.println("items being added to order set to pending");
+				x.calculateCost();
+			}
 		}
 	}
 

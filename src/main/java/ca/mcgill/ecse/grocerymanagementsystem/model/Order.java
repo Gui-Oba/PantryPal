@@ -8,7 +8,7 @@ import java.util.*;
 
 // line 40 "../../../../../../model.ump"
 // line 91 "../../../../../../model.ump"
-// line 432 "../../../../../../model.ump"
+// line 433 "../../../../../../model.ump"
 public class Order
 {
 
@@ -783,32 +783,33 @@ public class Order
   }
 
   // line 260 "../../../../../../model.ump"
-  private void calculateCost(){
-    //delete this
-    System.out.println("calculating cost!");
-
+  public void calculateCost(){
     int tc = 0;
+    int orderId = this.orderNumber; // assuming this exists
 
-    //same day delivery fee
+
+    // Same-day delivery fee
     if (this.getDeadline() == DeliveryDeadline.SameDay) {
-      tc += 500;
+      totalCost += 500;
     }
 
     for (OrderItem oi : this.getOrderItems()) {
+      String itemName = oi.getItem().getName();
       int unitPrice = oi.getItem().getPrice(); // in cents
       int quantity = oi.getQuantity();
       int discountMultiplier = calculateDiscountMultiplier(quantity); // scaled to 1000
 
-      // Calculate discounted cost per item:
+
       int itemCost = unitPrice * quantity * discountMultiplier / 1000;
+
       tc += itemCost;
     }
 
     this.totalCost = tc;
   }
 
-  // line 284 "../../../../../../model.ump"
-  private int calculateDiscountMultiplier(int quantity){
+  // line 285 "../../../../../../model.ump"
+  public int calculateDiscountMultiplier(int quantity){
     int discount = (quantity - 1) * 50;
     if (discount > 450) discount = 450;
     return 1000 - discount;
@@ -818,7 +819,7 @@ public class Order
   /**
    * takes in item and the new preferred quantity
    */
-  // line 294 "../../../../../../model.ump"
+  // line 295 "../../../../../../model.ump"
   private void updateItemQuantity(Item i, int q){
     for( OrderItem oi : this.getOrderItems()){
       if (oi.getItem().equals(i))
@@ -826,14 +827,14 @@ public class Order
     }
   }
 
-  // line 301 "../../../../../../model.ump"
+  // line 302 "../../../../../../model.ump"
   private void itemNotInOrder(Item i){
     this.setHasErrorMsg(true);
     String e = "Error: order does not include item "+ i.getName();
     this.setErrorMsg(e);
   }
 
-  // line 307 "../../../../../../model.ump"
+  // line 308 "../../../../../../model.ump"
   private void invalidQuantity(int q){
     this.setHasErrorMsg(true);
     if (q < 0) {
@@ -843,14 +844,14 @@ public class Order
     }
   }
 
-  // line 316 "../../../../../../model.ump"
+  // line 317 "../../../../../../model.ump"
   private void useCustomerPoints(){
     int points = this.getOrderPlacer().getNumberOfPoints();
     this.setTotalCost(this.getTotalCost() - points);
     this.getOrderPlacer().setNumberOfPoints(0);
   }
 
-  // line 323 "../../../../../../model.ump"
+  // line 324 "../../../../../../model.ump"
   private void removeFromInventory(){
     int newQuantityInInventory = 0;
 
@@ -860,7 +861,7 @@ public class Order
     }
   }
 
-  // line 334 "../../../../../../model.ump"
+  // line 335 "../../../../../../model.ump"
   private void restoreQuantities(){
     int newQuantityInInventory = 0;
 
@@ -870,7 +871,7 @@ public class Order
     }
   }
 
-  // line 343 "../../../../../../model.ump"
+  // line 344 "../../../../../../model.ump"
   private boolean containsPerishable(){
     for (OrderItem i : this.getOrderItems()) {
       if (i.getItem().getIsPerishable()) {
@@ -880,13 +881,13 @@ public class Order
     return false;
   }
 
-  // line 352 "../../../../../../model.ump"
+  // line 353 "../../../../../../model.ump"
   private void cannotBeAssembled(){
     this.setHasErrorMsg(true);
     this.setErrorMsg("cannot finish assembling an order with perishable items before the deadline");
   }
 
-  // line 358 "../../../../../../model.ump"
+  // line 359 "../../../../../../model.ump"
   private boolean isDateOfDelivery(){
     LocalDate today = LocalDate.now();
     LocalDate datePlaced = this.getDatePlaced().toLocalDate();
@@ -915,7 +916,7 @@ public class Order
     return false;
   }
 
-  // line 386 "../../../../../../model.ump"
+  // line 387 "../../../../../../model.ump"
   public void addPoints(){
     int total_points  = 0;
     List<OrderItem> orderItems = this.getOrderItems();

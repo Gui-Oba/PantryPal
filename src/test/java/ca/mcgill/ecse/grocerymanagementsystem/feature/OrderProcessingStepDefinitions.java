@@ -156,6 +156,7 @@ public class OrderProcessingStepDefinitions extends StepDefinitions{
 	@Then("the total cost of the order shall be {int} cents")
 	public void the_total_cost_of_the_order_shall_be_cents(Integer expectedCost) {
 		int actualCost = this.currentOrder.getTotalCost();
+		System.out.print("the total cost in the step def check is "+actualCost);
 		assertEquals(expectedCost, actualCost, "The total cost of the order is incorrect.");
 	}
 
