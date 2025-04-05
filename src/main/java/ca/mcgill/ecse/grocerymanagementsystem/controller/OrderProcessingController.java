@@ -30,7 +30,10 @@ public class OrderProcessingController {
 		Order o = findOrderByNumber(orderNumber);
 		//find employee by username
 		Employee e = findEmployeeByUsername(employeeUsername);
-		o.assign(e);
+		if(o.getStatus() == Order.Status.Placed)
+			o.assign(e);
+		else
+			o.setOrderAssignee(e);
 		if(o.getHasErrorMsg())
 			throw new GroceryStoreException(o.getErrorMsg());
 	}

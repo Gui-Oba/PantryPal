@@ -36,6 +36,8 @@ public class OrderProcessingStepDefinitions extends StepDefinitions{
 		//set current order
 		currentOrder = getOrderByNumber(orderNumber);
 		try {
+			//delete this
+			System.out.println("user is checking out!");
 			OrderProcessingController.checkOut(orderNumber);
 		} catch (GroceryStoreException e) {
 			StepDefinitions.error = e;
@@ -138,7 +140,9 @@ public class OrderProcessingStepDefinitions extends StepDefinitions{
 
 	@Then("the order's assignee shall be {string}")
 	public void the_order_s_assignee_shall_be(String employeeUsername) {
-		String actualEmployeeUsername = this.currentOrder.getOrderAssignee().getUser().getUsername();
+		String actualEmployeeUsername = "NULL";
+		if(this.currentOrder.getOrderAssignee()!=null)
+			actualEmployeeUsername = this.currentOrder.getOrderAssignee().getUser().getUsername();
 		assertEquals(employeeUsername, actualEmployeeUsername, "The order's assignee is incorrect.");
 	}
 

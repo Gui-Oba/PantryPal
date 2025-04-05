@@ -334,6 +334,8 @@ public class Order
 
   public boolean checkout()
   {
+    //delete this
+    System.out.println("checking order out!");
     boolean wasEventProcessed = false;
     
     Status aStatus = status;
@@ -795,11 +797,14 @@ public class Order
    */
   // line 267 "../../../../../../model.ump"
    private void calculateCost(){
-    int totalCost = 0;
+     //delete this
+     System.out.println("calculating cost!");
+
+    int tc = 0;
 
     //same day delivery fee
     if (this.getDeadline() == DeliveryDeadline.SameDay) {
-        totalCost += 500;
+        tc += 500;
     }
 
     for (OrderItem oi : this.getOrderItems()) {
@@ -809,10 +814,10 @@ public class Order
 
         // Calculate discounted cost per item:
         int itemCost = unitPrice * quantity * discountMultiplier / 1000;
-        totalCost += itemCost;
+        tc += itemCost;
     }
 
-    this.setTotalCost(totalCost);
+    this.totalCost = tc;
   }
 
   // line 288 "../../../../../../model.ump"
