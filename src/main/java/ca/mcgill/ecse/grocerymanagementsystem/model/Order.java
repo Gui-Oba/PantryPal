@@ -431,7 +431,11 @@ public class Order
         {
         // line 174 "../../../../../../model.ump"
           removeFromInventory(); addPoints(); setDatePlaced(new java.sql.Date(System.currentTimeMillis()));
-          setStatus(Status.Placed);
+          
+          if (!this.hasErrorMsg)
+          {
+            setStatus(Status.Placed);
+          }
           wasEventProcessed = true;
           break;
         }
@@ -890,7 +894,7 @@ public class Order
      }
 
   // line 337 "../../../../../../model.ump"
-   private void removeFromInventory(){
+  private void removeFromInventory(){
     int newQuantityInInventory = 0;
 
         for (OrderItem i : this.getOrderItems()) {

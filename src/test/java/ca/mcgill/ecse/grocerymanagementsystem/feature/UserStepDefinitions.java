@@ -23,8 +23,9 @@ import io.cucumber.java.en.When;
  * Step definitions related to users, customers, employees, and managers.
  */
 public class UserStepDefinitions extends StepDefinitions {
-	private Customer currentCustomer;
+	public Customer currentCustomer;
 	private Employee currentEmployee;
+
 	
 	@Before
 	public void before() {
@@ -76,15 +77,20 @@ public class UserStepDefinitions extends StepDefinitions {
 			String username, String password, String address) {
 		try {
 			UserController.registerNewCustomer(username, password, address);
+			User u = User.getWithUsername(username);
+			this.currentCustomer = getCustomerAccount(u);
 		} catch (GroceryStoreException e) {
 			StepDefinitions.error = e;
 		}
 	}
 
+
 	@When("{string} attempts to add a customer account with address {string}")
 	public void attempts_to_add_a_customer_account_with_address(String username, String address) {
 		try {
 			UserController.addCustomerAccount(username, address);
+			User u = User.getWithUsername(username);
+			this.currentCustomer = getCustomerAccount(u);
 		} catch (GroceryStoreException e) {
 			StepDefinitions.error = e;
 		}

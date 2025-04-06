@@ -3,7 +3,9 @@ package ca.mcgill.ecse.grocerymanagementsystem.controller;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Employee;
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
+import ca.mcgill.ecse.grocerymanagementsystem.model.OrderItem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.User;
+
 
 public class OrderProcessingController {
 	public static void checkOut(int orderNumber) {
@@ -31,11 +33,28 @@ public class OrderProcessingController {
 		else if(o.getStatus() == Order.Status.Cancelled)
 			throw new GroceryStoreException("cannot pay for an order which has been cancelled");
 
-		if(usePoints){
+		int newQuantityInInventory = 0;
+		boolean stockAvailable = true;
+		for (OrderItem i : o.getOrderItems()) {
+      		newQuantityInInventory = i.getItem().getQuantityInInventory() - i.getQuantity();
+
+      		if (newQuantityInInventory < 0) {
+        	o.setHasErrorMsg(true);
+        	o.setErrorMsg("insufficient stock of item \"" + i.getItem().getName() + "\"");
+        	stockAvailable = false;
+			break;
+			}
+      	}
+
+		if(usePoints && stockAvailable){
 			o.usePointsInOrder();
 		}
+
 		o.setPricePaid(o.getTotalCost());
-		o.placeOrder();
+
+		if (stockAvailable) 
+			o.placeOrder();
+
 		if(o.getHasErrorMsg())
 			throw new GroceryStoreException(o.getErrorMsg());
 	}
