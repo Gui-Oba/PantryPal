@@ -37,6 +37,8 @@ public class OrderProcessingStepDefinitions extends StepDefinitions{
 		Integer orderNumber = OrderStepDefinitions.orderIdToNumber.get(orderId);
 		//set current order
 		currentOrder = getOrderByNumber(orderNumber);
+		
+
 		try {
 			//delete this
 			System.out.println("user is checking out!");
@@ -61,6 +63,9 @@ public class OrderProcessingStepDefinitions extends StepDefinitions{
 			UserStepDefinitions.setCurrentCustomer(currentCustomer);
         try {
 			OrderProcessingController.payForOrder(orderNumber, usingPoints);
+			//UserStepDefinitionsr.currentCustomer = currentOrder.getOrderPlacer();
+
+
 		} catch (GroceryStoreException e) {
 			StepDefinitions.error = e;
 		}

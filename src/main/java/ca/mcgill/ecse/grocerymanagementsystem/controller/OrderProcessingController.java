@@ -7,6 +7,7 @@ import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
 import ca.mcgill.ecse.grocerymanagementsystem.model.OrderItem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.User;
 
+
 public class OrderProcessingController {
 	public static void checkOut(int orderNumber) {
 		//find order
@@ -41,11 +42,28 @@ public class OrderProcessingController {
 			}
 		}
 
-		if(usePoints){
+		int newQuantityInInventory = 0;
+		boolean stockAvailable = true;
+		for (OrderItem i : o.getOrderItems()) {
+      		newQuantityInInventory = i.getItem().getQuantityInInventory() - i.getQuantity();
+
+      		if (newQuantityInInventory < 0) {
+        	o.setHasErrorMsg(true);
+        	o.setErrorMsg("insufficient stock of item \"" + i.getItem().getName() + "\"");
+        	stockAvailable = false;
+			break;
+			}
+      	}
+
+		if(usePoints && stockAvailable){
 			o.usePointsInOrder();
 		}
+
 		o.setPricePaid(o.getTotalCost());
-		o.placeOrder();
+
+		if (stockAvailable) 
+			o.placeOrder();
+
 		if(o.getHasErrorMsg())
 			throw new GroceryStoreException(o.getErrorMsg());
 	}

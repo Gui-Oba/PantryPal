@@ -246,17 +246,15 @@ class Order {
           this.totalCost = 0;
         }
     }
-
-    private void removeFromInventory () {
-
-        int newQuantityInInventory = 0;
+    
+  private void removeFromInventory(){
+    int newQuantityInInventory = 0;
 
         for (OrderItem i : this.getOrderItems()) {
             newQuantityInInventory = i.getItem().getQuantityInInventory() - i.getQuantity();
             i.getItem().setQuantityInInventory(newQuantityInInventory);
         }
-
-    }
+  }
 
     private void restoreQuantities () {
 
@@ -283,7 +281,7 @@ class Order {
     }
 
 
-    private boolean isDateOfDelivery(){
+    public boolean isDateOfDelivery(){
         LocalDate today = LocalDate.now();
         LocalDate datePlaced = this.getDatePlaced().toLocalDate();
 
