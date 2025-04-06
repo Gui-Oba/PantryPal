@@ -179,7 +179,7 @@ Feature: Process order
     Then the system shall raise the error "<error>"
     And the order shall be "pending"
     And the order's assignee shall be "NULL"
-    And "obiwan212" shall have 212 points
+    And the customer shall have 212 points
     And the quantity of item "Eggs" shall be 20
     And the quantity of item "Chicken noodle soup" shall be 2
     And the quantity of item "Banana" shall be 8
