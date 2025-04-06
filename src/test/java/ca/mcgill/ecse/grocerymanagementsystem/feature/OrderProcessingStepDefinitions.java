@@ -4,6 +4,7 @@ import java.sql.*;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryStoreException;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderProcessingController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Then;
@@ -55,6 +56,9 @@ public class OrderProcessingStepDefinitions extends StepDefinitions{
 		Integer orderNumber = OrderStepDefinitions.orderIdToNumber.get(orderId);
 		//set current order
 		currentOrder = getOrderByNumber(orderNumber);
+		Customer currentCustomer = currentOrder.getOrderPlacer();
+		if(currentCustomer != null)
+			UserStepDefinitions.setCurrentCustomer(currentCustomer);
         try {
 			OrderProcessingController.payForOrder(orderNumber, usingPoints);
 		} catch (GroceryStoreException e) {

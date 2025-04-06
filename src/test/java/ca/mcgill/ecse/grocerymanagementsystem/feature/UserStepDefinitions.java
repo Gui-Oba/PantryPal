@@ -23,7 +23,7 @@ import io.cucumber.java.en.When;
  * Step definitions related to users, customers, employees, and managers.
  */
 public class UserStepDefinitions extends StepDefinitions {
-	private Customer currentCustomer;
+	private static Customer currentCustomer;
 	private Employee currentEmployee;
 	
 	@Before
@@ -287,5 +287,9 @@ public class UserStepDefinitions extends StepDefinitions {
 			}
 		}
 		return null;
+	}
+
+	public static void setCurrentCustomer(Customer c){
+		currentCustomer = c;
 	}
 }
