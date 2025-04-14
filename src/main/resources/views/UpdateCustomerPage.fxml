@@ -7,6 +7,6 @@
 <AnchorPane fx:id="anchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.grocerymanagementsystem.view.UpdateCustomerPageController">
    <children>
       <Button layoutX="26.0" layoutY="28.0" mnemonicParsing="false" onAction="#handleBackToCustomer" text="Back" />
-      <Text layoutX="177.0" layoutY="168.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Register / Update / delete Customer" />
+      <Text layoutX="179.0" layoutY="59.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Register / Update / delete Customer" />
    </children>
 </AnchorPane>
