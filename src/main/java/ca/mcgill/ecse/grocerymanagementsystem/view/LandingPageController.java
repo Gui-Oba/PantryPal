@@ -1,6 +1,8 @@
 /**
  * Sample Skeleton for 'LandingPage.fxml' Controller Class
  */
+package ca.mcgill.ecse.grocerymanagementsystem.view;
+
 
 import java.net.URL;
 import java.util.ResourceBundle;
