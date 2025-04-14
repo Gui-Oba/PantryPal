@@ -4,8 +4,8 @@ import java.net.URL;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.TitledPane;
 import javafx.stage.Stage;
 
 public class GroceryStoreView extends Application {
@@ -15,8 +15,10 @@ public class GroceryStoreView extends Application {
 		//String message = "Hello there!";
 		//Scene scene = new Scene(new StackPane(new Label(message)), 640, 480);
 
-		URL mainPageUrl = getClass().getResource("/views/MainPage.fxml");
-		TitledPane mainPage = FXMLLoader.load(mainPageUrl);
+		//URL mainPageUrl = getClass().getResource("/views/MainPage.fxml");
+		//TitledPane mainPage = FXMLLoader.load(mainPageUrl);
+		URL mainPageUrl = getClass().getResource("/views/LandingPage.fxml");
+		Parent mainPage = FXMLLoader.load(mainPageUrl);
 		Scene scene = new Scene(mainPage, 640, 480);
 
 		stage.setScene(scene);

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.TextField?>
+<<<<<<< HEAD
+=======
+
+<?import com.gluonhq.charm.glisten.control.TextField?>
+>>>>>>> 429e963d35a43839d11f86553d5714011251d468
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>

@@ -1,12 +1,11 @@
 /**
  * Sample Skeleton for 'LandingPage.fxml' Controller Class
  */
-package ca.mcgill.ecse.grocerymanagementsystem.view;
 
+package ca.mcgill.ecse.grocerymanagementsystem.view;
 
 import java.net.URL;
 import java.util.ResourceBundle;
-
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
