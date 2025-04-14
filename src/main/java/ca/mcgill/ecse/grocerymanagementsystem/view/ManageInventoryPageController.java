@@ -8,7 +8,8 @@ import javafx.scene.layout.AnchorPane;
 public class ManageInventoryPageController{
     @FXML
     private AnchorPane anchorPane;
-    
+
+    //button to go back to main Manager.fxml page that shows all options for the manager
     @FXML
     public void handleBackToManager() {
         try {
