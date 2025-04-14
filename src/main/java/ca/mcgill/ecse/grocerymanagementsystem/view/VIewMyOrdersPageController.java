@@ -1,9 +1,13 @@
 package ca.mcgill.ecse.grocerymanagementsystem.view;
 
+import java.util.List;
+
+import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryManagementSystemController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.ItemController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -16,11 +20,6 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.CheckBoxTableCell;
 import javafx.scene.layout.AnchorPane;
-
-import java.util.List;
-
-import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryManagementSystemController;
-import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
 
 public class VIewMyOrdersPageController {
 
