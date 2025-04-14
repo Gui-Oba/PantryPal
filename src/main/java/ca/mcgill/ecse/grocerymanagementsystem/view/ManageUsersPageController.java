@@ -3,6 +3,7 @@ package ca.mcgill.ecse.grocerymanagementsystem.view;
 import java.util.List;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryManagementSystemController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryStoreException;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOUser;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
@@ -14,6 +15,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -51,6 +53,12 @@ public class ManageUsersPageController {
     private TextField nameEnterField;
     @FXML 
     private TextField phoneEnterField;
+    @FXML 
+    private TextField addressEnterField;
+    @FXML 
+    private TextField passwordEnterField;
+    @FXML
+    private Label errorLabel;
 
 
     @FXML
@@ -122,6 +130,8 @@ public class ManageUsersPageController {
         addCustomerButton.setVisible(false);
         deleteUserButton.setVisible(false);
         updateInfoButton.setVisible(false);
+        errorLabel.setText("");
+        errorLabel.setVisible(false); 
 
         //show input fields and add/cancel buttons
         usernameEnterField.setVisible(true);
@@ -129,18 +139,30 @@ public class ManageUsersPageController {
         phoneEnterField.setVisible(true);
         addButton.setVisible(true);
         cancelButton.setVisible(true);
+        addressEnterField.setVisible(true);
+        passwordEnterField.setVisible(true);
 
         //clear previous input
         usernameEnterField.clear();
         nameEnterField.clear();
         phoneEnterField.clear();
+        addressEnterField.clear();
+        passwordEnterField.clear();
 
         //deselect any selected user
         userTable.getSelectionModel().clearSelection();
     }
     @FXML
     public void handleDeleteUser() {
-        System.out.println("update user");
+        TOUser selectedUser = userTable.getSelectionModel().getSelectedItem();
+
+        if (selectedUser == null) {
+            System.out.println("No user selected.");
+            return;
+        }
+
+        String username = selectedUser.getUsername();
+
     }
     @FXML
     public void handleUpdateInfo() {
@@ -161,27 +183,42 @@ public class ManageUsersPageController {
         String username = usernameEnterField.getText();
         String name = nameEnterField.getText();
         String phone = phoneEnterField.getText();
+        String address = addressEnterField.getText();
+        String password = passwordEnterField.getText();
 
-        if (username.isBlank() || name.isBlank() || phone.isBlank()) {
-            System.out.println("Please fill in all fields.");
+        // Clear previous errors
+        errorLabel.setVisible(false);
+        errorLabel.setText("");
+
+        if (username.isBlank() || name.isBlank() || phone.isBlank() || address.isBlank() || password.isBlank()) {
+            errorLabel.setText("Please fill in all fields.");
+            errorLabel.setVisible(true);
             return;
         }
 
-        if (User.hasWithUsername(username)) {
-            System.out.println("Username already exists.");
-            return;
+        try {
+            // Call controller method
+            UserController.registerNewCustomer(username, password, address);
+
+            // Now update name and phone separately 
+            UserController.updateName(username, name);
+            UserController.updatePhoneNumber(username, phone);
+            UserController.updateAddress(username, address);
+
+            // Refresh table
+            List<TOUser> users = UserController.getAllUsers();
+            userTable.setItems(FXCollections.observableList(users));
+
+            // Reset view
+            handleCancel();
+        } 
+        catch (GroceryStoreException e) {
+            UserController.deleteCustomer(username);
+            errorLabel.setText(e.getMessage());
+            errorLabel.setVisible(true);
         }
 
-        GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
-        User user = new User(username, "defaultPW", name, phone, gms);  // default password for now
-        new Customer(user, "Default Address", 0, gms); // dummy address/points
-
-        // Refresh table
-        List<TOUser> users = UserController.getAllUsers();
-        userTable.setItems(FXCollections.observableList(users));
-
-        // Reset view
-        handleCancel();
+        
     }
     @FXML
     public void handleCancel() {
@@ -189,6 +226,8 @@ public class ManageUsersPageController {
         usernameEnterField.setVisible(false);
         nameEnterField.setVisible(false);
         phoneEnterField.setVisible(false);
+        addressEnterField.setVisible(false);
+        passwordEnterField.setVisible(false);
         addButton.setVisible(false);
         cancelButton.setVisible(false);
 
@@ -200,6 +239,9 @@ public class ManageUsersPageController {
         boolean userSelected = selectedUser != null;
         updateInfoButton.setVisible(userSelected);
         deleteUserButton.setVisible(userSelected);
+
+        errorLabel.setVisible(false);
+        errorLabel.setText("");
     }
 
 
