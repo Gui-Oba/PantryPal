@@ -7,3 +7,11 @@ class TOUser {
     String phoneNumber;
     String roles; //comma separated roles
 }
+class TOItem {
+    immutable;
+    String name;
+    Integer quantity;
+    Integer price;
+    String type;
+    Integer points;
+}
