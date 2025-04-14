@@ -3,6 +3,7 @@ import java.util.List;
 
 import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Employee;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Manager;
 import ca.mcgill.ecse.grocerymanagementsystem.model.User;
 import ca.mcgill.ecse.grocerymanagementsystem.model.UserRole;
@@ -31,5 +32,20 @@ public class TOConverter {
             }
         }
         return new TOUser(username, name, phoneNumber, roles);
+	}
+    public static TOItem convert(Item i) {
+        String name = i.getName();
+        int quantity = i.getQuantityInInventory();
+        int price = i.getPrice();
+        boolean p = i.getIsPerishable();
+        String type = "";
+        if(p){
+            type = "Perishable";
+        }
+        else{
+            type = "Non-Perishable";
+        }
+        int points = i.getNumberOfPoints();
+        return new TOItem(name, quantity, price, type, points);
 	}
 }

@@ -1,6 +1,12 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
-import ca.mcgill.ecse.grocerymanagementsystem.model.*;
+import java.util.ArrayList;
+import java.util.List;
+
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOConverter;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOItem;
+import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
 
 public class ItemController {
 
@@ -65,5 +71,19 @@ public class ItemController {
 		if (name == null || name.trim().length() == 0) {
 			throw new GroceryStoreException("name is required");
 		}
+	}
+
+    public static void updateQuantityII(String name, int q){
+        Item i = Item.getWithName(name);
+        i.setQuantityInInventory(q);
+    }
+    
+    public static List<TOItem> getAllItems(){
+		GroceryManagementSystem sys = GroceryManagementSystemController.getGroceryManagementSystem();
+		List<TOItem> items = new ArrayList<>();
+		for(Item i : sys.getItems()){
+            items.add(TOConverter.convert(i));
+        }
+        return items;
 	}
 }
