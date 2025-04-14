@@ -176,6 +176,21 @@ public class OrderController {
         return false;
     }
 
+	public static boolean hasCustomerOrderedItem(String customerUsername, String itemName) {
+	    GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
+
+	    // Find the customer by username
+	    Customer customer = gms.getCustomers().stream()
+	        .filter(c -> c.getUser().getUsername().equals(customerUsername))
+	        .findFirst()
+	        .orElseThrow(() -> new GroceryStoreException("Customer not found"));
+
+	    // Check if the customer has previously ordered the item
+	    return customer.getOrdersPlaced().stream()
+	        .flatMap(order -> order.getOrderItems().stream())
+	        .anyMatch(orderItem -> orderItem.getItem().getName().equals(itemName));
+	}
+
 	// Helper method to find the order from its order number
 	private static Order findOrderByNumber(int orderNumber) {
 		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();

@@ -18,6 +18,7 @@ public class TOItem
   private int price;
   private String type;
   private int points;
+  private boolean previouslyOrdered;
 
   //------------------------
   // CONSTRUCTOR
@@ -59,6 +60,14 @@ public class TOItem
   public int getPoints()
   {
     return points;
+  }
+
+  public boolean isPreviouslyOrdered() {
+    return previouslyOrdered;
+  }
+
+  public void setPreviouslyOrdered(boolean previouslyOrdered) {
+    this.previouslyOrdered = previouslyOrdered;
   }
 
   public void delete()

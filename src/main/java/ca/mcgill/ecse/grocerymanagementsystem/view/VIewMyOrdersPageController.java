@@ -5,9 +5,9 @@ import java.util.List;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryManagementSystemController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.ItemController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOItem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
-import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -65,11 +65,15 @@ public class VIewMyOrdersPageController {
         Customer currentCustomer = gms.getCustomers().get(0); // Replace with actual logic to get the logged-in customer
 
         // Fetch all items and determine if they were previously ordered
-        List<Item> allItems = ItemController.getAllItems();
+        String customerUsername = currentCustomer.getUser().getUsername();
+        List<TOItem> allItems = ItemController.getAllItems(); // Use TOItem instead of Item
         items = FXCollections.observableArrayList();
-        for (Item item : allItems) {
-            String previouslyOrdered = OrderController.hasCustomerOrderedItem(currentCustomer, item) ? "Yes" : "No";
-            items.add(new ItemRow(item.getName(), String.valueOf(item.getQuantityInInventory()), previouslyOrdered, false));
+        for (TOItem item : allItems) {
+            // Check if the customer has previously ordered the item
+            boolean previouslyOrdered = OrderController.hasCustomerOrderedItem(customerUsername, item.getName());
+
+            // Add the item to the observable list
+            items.add(new ItemRow(item.getName(), String.valueOf(item.getQuantity()), previouslyOrdered ? "Yes" : "No", false));
         }
     }
 
