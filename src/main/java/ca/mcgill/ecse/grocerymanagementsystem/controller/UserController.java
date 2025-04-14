@@ -1,7 +1,11 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Pattern;
 
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOConverter;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOUser;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Employee;
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
@@ -225,4 +229,14 @@ public class UserController {
 		}
 		return phoneNumber;
 	}
+
+	public static List<TOUser> getAllUsers(){
+		GroceryManagementSystem sys = GroceryManagementSystemController.getGroceryManagementSystem();
+		List<TOUser> users = new ArrayList<>();
+		for(User u : sys.getUsers()){
+			users.add(TOConverter.convert(u));
+		}
+		return users;
+	}
+
 }
