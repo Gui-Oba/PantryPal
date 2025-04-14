@@ -15,11 +15,11 @@
       <Text layoutX="140.0" layoutY="60.0" strokeType="OUTSIDE" strokeWidth="0.0" text="checkout / pay for order (we can do this on a diferent page)" />
       <Text layoutX="283.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Cancel order" />
       <Text layoutX="172.0" layoutY="102.0" strokeType="OUTSIDE" strokeWidth="0.0" text="view personal order history(past 3 purchases or smth)" />
-      <TableView layoutX="71.0" layoutY="107.0" prefHeight="235.0" prefWidth="487.0">
+      <TableView fx:id="tableView" layoutX="71.0" layoutY="107.0" prefHeight="235.0" prefWidth="487.0">
         <columns>
           <TableColumn fx:id="itemColumn" prefWidth="152.25048065185547" text="Item" />
             <TableColumn fx:id="quantityColumn" prefWidth="73.74952697753906" text="Quantity" />
-            <TableColumn fx:id="previousColumn" prefWidth="155.84295654296875" text="Previously Ordered" />
+            <TableColumn fx:id="previouslyOrderedColumn" prefWidth="155.84295654296875" text="Previously Ordered" />
             <TableColumn fx:id="addToOrderColumn" prefWidth="105.91732788085938" text="Add To Order" />
         </columns>
       </TableView>

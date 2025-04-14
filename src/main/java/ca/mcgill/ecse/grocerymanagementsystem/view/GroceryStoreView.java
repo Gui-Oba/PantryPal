@@ -4,6 +4,7 @@ import java.net.URL;
 import java.util.HashSet;
 import java.util.Set;
 
+import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryManagementSystemController;
 import javafx.application.Application;
 import javafx.event.Event;
 import javafx.event.EventType;
@@ -35,9 +36,11 @@ public class GroceryStoreView extends Application {
 
 	@Override
 	public void start(Stage stage) throws Exception {
-		// https://github.com/openjfx/samples/blob/master/HelloFX/Gradle/hellofx/src/main/java/HelloFX.java
+		 // https://github.com/openjfx/samples/blob/master/HelloFX/Gradle/hellofx/src/main/java/HelloFX.java
 		//String message = "Hello there!";
 		//Scene scene = new Scene(new StackPane(new Label(message)), 640, 480);
+
+		GroceryManagementSystemController.initializeTestData();
 
 		//URL mainPageUrl = getClass().getResource("/views/MainPage.fxml");
 		//TitledPane mainPage = FXMLLoader.load(mainPageUrl);
