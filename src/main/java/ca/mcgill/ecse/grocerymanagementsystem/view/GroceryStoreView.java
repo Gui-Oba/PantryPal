@@ -5,7 +5,7 @@ import java.net.URL;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.layout.Pane;
+import javafx.scene.control.TitledPane;
 import javafx.stage.Stage;
 
 public class GroceryStoreView extends Application {
@@ -16,7 +16,7 @@ public class GroceryStoreView extends Application {
 		//Scene scene = new Scene(new StackPane(new Label(message)), 640, 480);
 
 		URL mainPageUrl = getClass().getResource("/views/MainPage.fxml");
-		Pane mainPage = FXMLLoader.load(mainPageUrl);
+		TitledPane mainPage = FXMLLoader.load(mainPageUrl);
 		Scene scene = new Scene(mainPage, 640, 480);
 
 		stage.setScene(scene);
