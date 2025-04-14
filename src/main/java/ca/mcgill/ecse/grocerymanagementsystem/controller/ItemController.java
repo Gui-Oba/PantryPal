@@ -1,6 +1,9 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
-import ca.mcgill.ecse.grocerymanagementsystem.model.*;
+import java.util.List;
+
+import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
 
 public class ItemController {
 
@@ -66,4 +69,9 @@ public class ItemController {
 			throw new GroceryStoreException("name is required");
 		}
 	}
+
+    public static List<Item> getAllItems() {
+        GroceryManagementSystem sys = GroceryManagementSystemController.getGroceryManagementSystem();
+        return sys.getItems(); // Assuming getItems() returns a list of all items in the system.
+    }
 }

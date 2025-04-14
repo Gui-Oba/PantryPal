@@ -1,7 +1,5 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
-import java.sql.Date;
-
 import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
@@ -166,6 +164,17 @@ public class OrderController {
 			orderItem.setQuantity(newQuantity);
 		}
 	}
+
+	public static boolean hasCustomerOrderedItem(Customer customer, Item item) {
+        for (Order order : customer.getOrdersPlaced()) {
+            for (OrderItem orderItem : order.getOrderItems()) {
+                if (orderItem.getItem().equals(item)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 
 	// Helper method to find the order from its order number
 	private static Order findOrderByNumber(int orderNumber) {
