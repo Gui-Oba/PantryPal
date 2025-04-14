@@ -4,11 +4,12 @@
 
 import java.net.URL;
 import java.util.ResourceBundle;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
 
-public class PleaseProvideControllerClassName {
+public class LandingPageController {
 
     @FXML // ResourceBundle that was given to the FXMLLoader
     private ResourceBundle resources;
