@@ -2,12 +2,9 @@ package ca.mcgill.ecse.grocerymanagementsystem.view;
 
 import java.util.List;
 
-import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryManagementSystemController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.ItemController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOItem;
-import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
-import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -43,6 +40,8 @@ public class VIewMyOrdersPageController {
 
     private ObservableList<ItemRow> items;
 
+    private String currentCustomer; // Store the current customer identifier
+
     @FXML
     public void initialize() {
         // Initialize the table columns
@@ -54,23 +53,27 @@ public class VIewMyOrdersPageController {
         // Set the checkbox column to use CheckBoxTableCell
         addToOrderColumn.setCellFactory(CheckBoxTableCell.forTableColumn(addToOrderColumn));
 
+        // Set the current customer (this should be passed from the previous view or controller)
+        currentCustomer = ItemController.getCurrentCustomer(); // Fetch the current customer from the controller
+
         // Load data into the table
         loadItems();
         tableView.setItems(items);
     }
 
     private void loadItems() {
-        // Fetch the current customer and their orders
-        GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
-        Customer currentCustomer = gms.getCustomers().get(0); // Replace with actual logic to get the logged-in customer
+        if (currentCustomer == null || currentCustomer.isEmpty()) {
+            System.err.println("Error: No customer is currently logged in.");
+            return;
+        }
 
-        // Fetch all items and determine if they were previously ordered
-        String customerUsername = currentCustomer.getUser().getUsername();
-        List<TOItem> allItems = ItemController.getAllItems(); // Use TOItem instead of Item
+        // Fetch all items as transferable objects
+        List<TOItem> allItems = ItemController.getAllItems();
         items = FXCollections.observableArrayList();
+
         for (TOItem item : allItems) {
-            // Check if the customer has previously ordered the item
-            boolean previouslyOrdered = OrderController.hasCustomerOrderedItem(customerUsername, item.getName());
+            // Check if the customer has previously ordered the item using the controller
+            boolean previouslyOrdered = OrderController.hasCustomerOrderedItem(currentCustomer, item.getName());
 
             // Add the item to the observable list
             items.add(new ItemRow(item.getName(), String.valueOf(item.getQuantity()), previouslyOrdered ? "Yes" : "No", false));

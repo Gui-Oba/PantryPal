@@ -18,6 +18,27 @@ import ca.mcgill.ecse.grocerymanagementsystem.model.UserRole;
 public class UserController {
 	private static final Pattern PHONE_NUMBER_PATTERN = Pattern.compile("\\(\\d{3,3}\\) \\d{3,3}-\\d{4,4}");
 	private static final String PHONE_NUMBER_FORMAT_EXPLANATION = "(xxx) xxx-xxxx";
+
+	private static User currentUser; // Static field to store the current user
+
+	/**
+	 * Set the current user.
+	 * @param user The user to set as the current user.
+	 */
+	public static void setCurrentUser(User user) {
+		currentUser = user;
+	}
+
+	/**
+	 * Get the currently active user.
+	 * @return The current user.
+	 */
+	public static User getCurrentUser() {
+		if (currentUser == null) {
+			throw new GroceryStoreException("No user is currently active");
+		}
+		return currentUser;
+	}
 	
 	/**
 	 * Create a customer account for someone who does not have any accounts yet.
