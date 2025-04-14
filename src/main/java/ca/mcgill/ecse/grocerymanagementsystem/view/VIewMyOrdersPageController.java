@@ -4,15 +4,11 @@
 
 package ca.mcgill.ecse.grocerymanagementsystem.view;
 
-import java.net.URL;
-import java.util.ResourceBundle;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.AnchorPane;
-
 public class VIewMyOrdersPageController {
     @FXML // fx:id="anchorPane"
     private AnchorPane anchorPane; // Value injected by FXMLLoader
