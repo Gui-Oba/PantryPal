@@ -39,8 +39,6 @@ public class ManageUsersPageController {
     @FXML
 	private TableColumn<TOUser, String> rolesColumn;
     @FXML 
-    private Button updateInfoButton;
-    @FXML 
     private Button deleteUserButton;
     @FXML private Button addCustomerButton;
     @FXML 
@@ -116,8 +114,6 @@ public class ManageUsersPageController {
         //listener for delete and update buttons:
         userTable.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             boolean userSelected = newSelection != null;
-        
-            updateInfoButton.setVisible(userSelected);
             deleteUserButton.setVisible(userSelected);
         });
 
@@ -129,7 +125,6 @@ public class ManageUsersPageController {
         //hide all regular action buttons
         addCustomerButton.setVisible(false);
         deleteUserButton.setVisible(false);
-        updateInfoButton.setVisible(false);
         errorLabel.setText("");
         errorLabel.setVisible(false); 
 
@@ -167,10 +162,6 @@ public class ManageUsersPageController {
         List<TOUser> users = UserController.getAllUsers();
         userTable.setItems(FXCollections.observableList(users));
 
-    }
-    @FXML
-    public void handleUpdateInfo() {
-        System.out.println("Delete chlicj");
     }
     @FXML
     public void handleBackToManager() {
@@ -241,7 +232,6 @@ public class ManageUsersPageController {
         // Recheck table selection
         TOUser selectedUser = userTable.getSelectionModel().getSelectedItem();
         boolean userSelected = selectedUser != null;
-        updateInfoButton.setVisible(userSelected);
         deleteUserButton.setVisible(userSelected);
 
         errorLabel.setVisible(false);
