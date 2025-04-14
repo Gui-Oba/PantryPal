@@ -30,7 +30,7 @@
                   </Text>
                   <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="-3.0" layoutY="201.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../../../../Marwann.cartoon.png" />
+                        <Image url="@/images/Marwann.png" />
                      </image>
                   </ImageView>
                   <TextField fx:id="getEnteredUsername" layoutX="207.0" layoutY="171.0" promptText="Username" />
@@ -43,7 +43,7 @@
                   <Button layoutX="256.0" layoutY="286.0" mnemonicParsing="false" text="Sign up" />
                   <ImageView fitHeight="78.0" fitWidth="89.0" layoutX="90.0" layoutY="174.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../../../../voice%20buble.png" />
+                        <Image url="@/images/voice_bubble.png" />
                      </image>
                   </ImageView>
                   <Text layoutX="104.0" layoutY="208.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Get Started" />

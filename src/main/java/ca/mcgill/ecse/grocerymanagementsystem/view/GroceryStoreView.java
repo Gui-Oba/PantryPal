@@ -15,7 +15,7 @@ public class GroceryStoreView extends Application {
 		//String message = "Hello there!";
 		//Scene scene = new Scene(new StackPane(new Label(message)), 640, 480);
 
-		URL mainPageUrl = getClass().getResource("/views/MainPage.fxml");
+		URL mainPageUrl = getClass().getResource("/views/LandingPage.fxml");
 		Pane mainPage = FXMLLoader.load(mainPageUrl);
 		Scene scene = new Scene(mainPage, 640, 480);
 
