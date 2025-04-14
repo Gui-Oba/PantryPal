@@ -23,9 +23,7 @@ public class TOConverter {
                 roles += "Employee";
             } else if (r instanceof Customer) {
                 roles += "Customer";
-            } else {
-                roles += "Unknown";
-            }
+            } 
 
             //add comma if more roles
             if (i < rolesList.size() - 1) {
