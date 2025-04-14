@@ -1,0 +1,9 @@
+namespace ca.mcgill.ecse.grocerymanagementsystem.controller.transfer;
+
+class TOUser {
+    immutable;
+    String username;
+    String name;
+    String phoneNumber;
+    String roles; //comma separated roles
+}
