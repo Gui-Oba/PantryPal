@@ -162,6 +162,10 @@ public class ManageUsersPageController {
         }
 
         String username = selectedUser.getUsername();
+        UserController.deleteUser(username);
+        // Refresh table
+        List<TOUser> users = UserController.getAllUsers();
+        userTable.setItems(FXCollections.observableList(users));
 
     }
     @FXML

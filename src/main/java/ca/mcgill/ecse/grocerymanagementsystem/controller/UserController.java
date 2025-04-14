@@ -239,4 +239,13 @@ public class UserController {
 		return users;
 	}
 
+	public static void deleteUser(String username){
+		User u = findUser(username);
+		if(isCustomer(u)){
+			deleteCustomer(username);
+		}
+		else if (isEmployee(u)){
+			deleteEmployee(username);
+		}
+	}
 }
