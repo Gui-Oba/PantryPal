@@ -2,14 +2,9 @@ package ca.mcgill.ecse.grocerymanagementsystem.view;
 
 import java.util.List;
 
-import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryManagementSystemController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryStoreException;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOUser;
-import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
-import ca.mcgill.ecse.grocerymanagementsystem.model.Employee;
-import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
-import ca.mcgill.ecse.grocerymanagementsystem.model.User;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -66,43 +61,10 @@ public class ManageUsersPageController {
 		nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         phoneNumberColumn.setCellValueFactory(new PropertyValueFactory<>("phoneNumber"));
         rolesColumn.setCellValueFactory(new PropertyValueFactory<>("roles"));
-//////////
-//DELETE THIS LATER, ALL JUST FOR TESTING PURPOSES
-        //add test data
-        GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
-
-        // Add 10 Customers
-        String[] customerNames = {
-            "Alice Green", "Ben Tran", "Carmen Diaz", "David Wu", "Ella Thompson",
-            "Fiona Lee", "George Kim", "Hannah Patel", "Ian Brooks", "Julia Chen"
-        };
-
-        for (int i = 0; i < customerNames.length; i++) {
-            String username = "customer" + (i + 1);
-            if (User.getWithUsername(username) == null) {
-                User cust = new User(username, "pw" + (i + 1), customerNames[i], "44420000" + (i + 1), gms);
-                new Customer(cust, "Address " + (i + 1), 10 * (i + 1), gms); // points = 10, 20, ..., 100
-            }
-        }
-
-        // Add 10 Employees
-        String[] employeeNames = {
-            "Kevin Smith", "Laura Martin", "Mark Johnson", "Nina Davis", "Oscar Hernandez",
-            "Paula King", "Quinn Rogers", "Ryan Scott", "Sophie Lewis", "Tina Moore"
-        };
-
-        for (int i = 0; i < employeeNames.length; i++) {
-            String username = "employee" + (i + 1);
-            if (User.getWithUsername(username) == null) {
-                User emp = new User(username, "pw" + (i + 11), employeeNames[i], "55510000" + (i + 1), gms);
-                new Employee(emp, gms);
-            }
-        }
+   
 
         List<TOUser> users1 = UserController.getAllUsers();
         userTable.setItems(FXCollections.observableList(users1));
-///////////
-/////
 
         //Handle refresh events
         userTable.addEventHandler(GroceryStoreView.REFRESH, e -> {
