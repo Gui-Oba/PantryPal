@@ -18,7 +18,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.CheckBoxTableCell;
 import javafx.scene.layout.AnchorPane;
 
-public class VIewMyOrdersPageController {
+public class ViewMyOrdersPageController {
 
     @FXML
     private AnchorPane anchorPane;
