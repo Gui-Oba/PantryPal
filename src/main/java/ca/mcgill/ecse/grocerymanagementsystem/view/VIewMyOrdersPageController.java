@@ -1,5 +1,6 @@
 package ca.mcgill.ecse.grocerymanagementsystem.view;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.ItemController;
@@ -42,6 +43,8 @@ public class ViewMyOrdersPageController {
 
     private String currentCustomer; // Store the current customer identifier
 
+    private List<String> selectedItemsForOrder = new ArrayList<>(); // List to store selected items
+
     @FXML
     public void initialize() {
         // Initialize the table columns
@@ -66,6 +69,9 @@ public class ViewMyOrdersPageController {
         // Load data into the table
         loadItems();
         tableView.setItems(items);
+
+        // Add a button or trigger to save the selected items
+        // Example: Add a "Save Order" button in the FXML and link it to handleSaveOrder
     }
 
     private void loadItems() {
@@ -84,6 +90,47 @@ public class ViewMyOrdersPageController {
 
             // Add the item to the observable list
             items.add(new ItemRow(item.getName(), String.valueOf(item.getQuantity()), previouslyOrdered ? "Yes" : "No", false));
+        }
+    }
+
+    @FXML
+    void handleSaveOrder(ActionEvent event) {
+        selectedItemsForOrder.clear(); // Clear the list before saving
+        for (ItemRow itemRow : items) {
+            if (itemRow.addToOrderProperty().get()) { // Check if the checkbox is selected
+                selectedItemsForOrder.add(itemRow.itemProperty().get()); // Add the item name to the list
+            }
+        }
+        System.out.println("Selected items for order: " + selectedItemsForOrder); // Debugging output
+        // Optionally, pass this list to a controller or save it for further processing
+    }
+
+    @FXML
+    void handleCheckout(ActionEvent event) {
+        selectedItemsForOrder.clear(); // Clear the list before saving
+        for (ItemRow itemRow : items) {
+            if (itemRow.addToOrderProperty().get()) { // Check if the checkbox is selected
+                selectedItemsForOrder.add(itemRow.itemProperty().get()); // Add the item name to the list
+            }
+        }
+
+        if (selectedItemsForOrder.isEmpty()) {
+            System.out.println("No items selected for checkout.");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/CheckoutPage.fxml")); // New pane
+            Parent checkoutView = loader.load();
+
+            // Pass the selected items to the new controller
+            CheckoutPageController controller = loader.getController();
+            controller.setSelectedItems(selectedItemsForOrder);
+
+            AnchorPane parent = (AnchorPane) anchorPane.getParent();
+            parent.getChildren().setAll(checkoutView);
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 

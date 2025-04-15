@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane fx:id="anchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.grocerymanagementsystem.view.CheckoutPageController">
+   <children>
+      <TableView fx:id="itemsTableView" layoutX="50.0" layoutY="50.0" prefHeight="250.0" prefWidth="500.0">
+         <columns>
+            <TableColumn fx:id="selectedItemColumn" prefWidth="242.41922760009766" text="Selected Item" />
+            <TableColumn fx:id="selectQuantityColumn" prefWidth="257.0807800292969" text="Select Quantity" />
+         </columns>
+      </TableView>
+      <Button fx:id="confirmOrderButton" layoutX="455.0" layoutY="333.0" mnemonicParsing="false" onAction="#handleConfirmOrder" text="Confirm Order" />
+      <Button fx:id="backButton" layoutX="50.0" layoutY="333.0" mnemonicParsing="false" onAction="#handleBack" text="Back" />
+      <Label fx:id="errorLabel" layoutX="50.0" layoutY="302.0" prefHeight="21.0" prefWidth="498.0" textFill="red" visible="false" />
+   </children>
+</AnchorPane>
