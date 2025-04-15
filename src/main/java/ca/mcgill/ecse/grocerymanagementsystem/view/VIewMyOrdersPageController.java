@@ -50,8 +50,15 @@ public class ViewMyOrdersPageController {
         previouslyOrderedColumn.setCellValueFactory(data -> data.getValue().previouslyOrderedProperty());
         addToOrderColumn.setCellValueFactory(data -> data.getValue().addToOrderProperty());
 
-        // Set the checkbox column to use CheckBoxTableCell
-        addToOrderColumn.setCellFactory(CheckBoxTableCell.forTableColumn(addToOrderColumn));
+        // Set the checkbox column to use CheckBoxTableCell and allow user interaction
+        addToOrderColumn.setCellFactory(column -> {
+            CheckBoxTableCell<ItemRow, Boolean> cell = new CheckBoxTableCell<>();
+            cell.setEditable(true); // Enable editing
+            return cell;
+        });
+
+        tableView.setEditable(true); // Enable table editing
+        addToOrderColumn.setEditable(true); // Enable editing for the checkbox column
 
         // Set the current customer (this should be passed from the previous view or controller)
         currentCustomer = ItemController.getCurrentCustomer(); // Fetch the current customer from the controller
