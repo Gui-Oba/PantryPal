@@ -73,7 +73,7 @@ public class GroceryManagementSystemController {
 			int[] quantities = {50, 30, 25, 40, 60, 20, 70, 90, 35, 15};
 			int[] prices = {100, 250, 200, 120, 130, 500, 300, 150, 400, 450};
 			boolean[] perishables = {true, true, true, true, true, true, true, false, false, true};
-			int[] points = {5, 8, 6, 4, 5, 10, 6, 3, 7, 8};
+			int[] points = {5, 5, 5, 4, 5, 1, 5, 3, 3, 4};
 
 			for (int i = 0; i < itemNames.length; i++) {
 				String name = itemNames[i];

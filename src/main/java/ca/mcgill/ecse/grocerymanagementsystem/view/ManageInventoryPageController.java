@@ -84,9 +84,14 @@ public class ManageInventoryPageController{
         //Show/hide update/delete buttons based on selection
         itemTable.getSelectionModel().selectedItemProperty().addListener((obs, oldItem, newItem) -> {
             boolean itemSelected = newItem != null;
-            updateItemButton.setVisible(itemSelected);
-            deleteItemButton.setVisible(itemSelected);
-        });
+        
+            // Only show update/delete buttons if not in add/update mode
+            boolean addModeActive = addButton.isVisible() || cancelButton.isVisible();
+            boolean updateModeActive = updateButton.isVisible() || cancelUpdateButton.isVisible();
+        
+            updateItemButton.setVisible(itemSelected && !addModeActive && !updateModeActive);
+            deleteItemButton.setVisible(itemSelected && !addModeActive && !updateModeActive);
+        });        
 
 	}
     @FXML
