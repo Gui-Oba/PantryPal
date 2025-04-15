@@ -4,8 +4,6 @@ import java.util.List;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.ItemController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOItem;
-import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
-import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -71,30 +69,10 @@ public class ManageInventoryPageController{
         priceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
         pointsColumn.setCellValueFactory(new PropertyValueFactory<>("points"));
-///
-/// 
-/// DELETE THIS LATER, FOR TESTING ONLY
-        // Add test data
-        GroceryManagementSystem gms = ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryManagementSystemController.getGroceryManagementSystem();
-        String[] itemNames = {
-            "Banana", "Milk", "Bread", "Apple", "Orange",
-            "Chicken", "Eggs", "Rice", "Cereal", "Cheese"
-        };
-        int[] quantities = {50, 30, 25, 40, 60, 20, 70, 90, 35, 15};
-        int[] prices = {100, 250, 200, 120, 130, 500, 300, 150, 400, 450};
-        boolean[] perishables = {true, true, true, true, true, true, true, false, false, true};
-        int[] points = {5, 8, 6, 4, 5, 10, 6, 3, 7, 8};
 
-        for (int i = 0; i < itemNames.length; i++) {
-            String name = itemNames[i];
-            if (Item.getWithName(name) == null) {
-                new Item(name, quantities[i], prices[i], perishables[i], points[i], gms);
-            }
-        }
+        
         itemTable.setItems(FXCollections.observableList(ItemController.getAllItems()));
-///
-/// 
-/// 
+
 
         //Handle refresh events
         itemTable.addEventHandler(GroceryStoreView.REFRESH, e -> {
@@ -106,9 +84,14 @@ public class ManageInventoryPageController{
         //Show/hide update/delete buttons based on selection
         itemTable.getSelectionModel().selectedItemProperty().addListener((obs, oldItem, newItem) -> {
             boolean itemSelected = newItem != null;
-            updateItemButton.setVisible(itemSelected);
-            deleteItemButton.setVisible(itemSelected);
-        });
+        
+            // Only show update/delete buttons if not in add/update mode
+            boolean addModeActive = addButton.isVisible() || cancelButton.isVisible();
+            boolean updateModeActive = updateButton.isVisible() || cancelUpdateButton.isVisible();
+        
+            updateItemButton.setVisible(itemSelected && !addModeActive && !updateModeActive);
+            deleteItemButton.setVisible(itemSelected && !addModeActive && !updateModeActive);
+        });        
 
 	}
     @FXML

@@ -1,6 +1,9 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
+import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Employee;
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Manager;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
 import ca.mcgill.ecse.grocerymanagementsystem.model.User;
@@ -34,26 +37,50 @@ public class GroceryManagementSystemController {
 	        GroceryManagementSystem gms = getGroceryManagementSystem();
 
 	        // Add sample customers
-	        UserController.registerNewCustomer("customer1", "password1", "123 Main St");
-	        UserController.registerNewCustomer("customer2", "password2", "456 Elm St");
-	        UserController.registerNewCustomer("customer3", "password3", "789 Oak St");
+	        // Add 10 Customers
+			String[] customerNames = {
+				"Alice Green", "Ben Tran", "Carmen Diaz", "David Wu", "Ella Thompson",
+				"Fiona Lee", "George Kim", "Hannah Patel", "Ian Brooks", "Julia Chen"
+			};
 
-	        // Add sample employees
-	        UserController.registerNewEmployee("employee1");
-	        UserController.registerNewEmployee("employee2");
-	        UserController.registerNewEmployee("employee3");
+			for (int i = 0; i < customerNames.length; i++) {
+				String username = "customer" + (i + 1);
+				if (User.getWithUsername(username) == null) {
+					User cust = new User(username, "pw" + (i + 1), customerNames[i], "44420000" + (i + 1), gms);
+					new Customer(cust, "Address " + (i + 1), 10 * (i + 1), gms); // points = 10, 20, ..., 100
+				}
+			}
+
+	        // Add 10 Employees
+			String[] employeeNames = {
+				"Kevin Smith", "Laura Martin", "Mark Johnson", "Nina Davis", "Oscar Hernandez",
+				"Paula King", "Quinn Rogers", "Ryan Scott", "Sophie Lewis", "Tina Moore"
+			};
+
+			for (int i = 0; i < employeeNames.length; i++) {
+				String username = "employee" + (i + 1);
+				if (User.getWithUsername(username) == null) {
+					User emp = new User(username, "pw" + (i + 11), employeeNames[i], "55510000" + (i + 1), gms);
+					new Employee(emp, gms);
+				}
+			}
 
 	        // Add sample items
-	        ItemController.create("Apple", true, 2, 100); // 100 cents = $1
-	        ItemController.updateQuantityII("Apple", 50); // Set quantity to 50
-	        ItemController.create("Banana", true, 1, 50); // 50 cents = $0.50
-	        ItemController.updateQuantityII("Banana", 30); // Set quantity to 30
-	        ItemController.create("Cereal", false, 3, 500); // 500 cents = $5
-	        ItemController.updateQuantityII("Cereal", 20); // Set quantity to 20
-	        ItemController.create("Milk", true, 2, 200); // 200 cents = $2
-	        ItemController.updateQuantityII("Milk", 40); // Set quantity to 40
-	        ItemController.create("Bread", false, 1, 150); // 150 cents = $1.50
-	        ItemController.updateQuantityII("Bread", 25); // Set quantity to 25
+			String[] itemNames = {
+				"Banana", "Milk", "Bread", "Apple", "Orange",
+				"Chicken", "Eggs", "Rice", "Cereal", "Cheese"
+			};
+			int[] quantities = {50, 30, 25, 40, 60, 20, 70, 90, 35, 15};
+			int[] prices = {100, 250, 200, 120, 130, 500, 300, 150, 400, 450};
+			boolean[] perishables = {true, true, true, true, true, true, true, false, false, true};
+			int[] points = {5, 5, 5, 4, 5, 1, 5, 3, 3, 4};
+
+			for (int i = 0; i < itemNames.length; i++) {
+				String name = itemNames[i];
+				if (Item.getWithName(name) == null) {
+					new Item(name, quantities[i], prices[i], perishables[i], points[i], gms);
+				}
+			}
 
 	        // Simulate previously ordered items for customer1
 	        OrderController.createOrder("customer1", Order.DeliveryDeadline.SameDay);
