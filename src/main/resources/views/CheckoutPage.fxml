@@ -14,7 +14,7 @@
             <TableColumn fx:id="selectQuantityColumn" prefWidth="257.0807800292969" text="Select Quantity" />
          </columns>
       </TableView>
-      <Button fx:id="confirmOrderButton" layoutX="455.0" layoutY="333.0" mnemonicParsing="false" onAction="#handleConfirmOrder" text="Confirm Order" />
+      <Button fx:id="confirmOrderButton" layoutX="487.0" layoutY="351.0" mnemonicParsing="false" onAction="#handleConfirmOrder" text="Checkout" />
       <Button fx:id="backButton" layoutX="50.0" layoutY="333.0" mnemonicParsing="false" onAction="#handleBack" text="Back" />
       <Label fx:id="errorLabel" layoutX="50.0" layoutY="302.0" prefHeight="21.0" prefWidth="498.0" textFill="red" visible="false" />
    </children>

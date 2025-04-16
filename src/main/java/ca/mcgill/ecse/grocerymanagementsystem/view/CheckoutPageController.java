@@ -10,6 +10,8 @@ import java.util.List;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryStoreException;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.ItemController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOItem;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -82,17 +84,10 @@ public class CheckoutPageController {
                 }
 
                 // Use ItemController to fetch the item
-                TOItem item;
-                try {
-                    item = ItemController.getAllItems().stream()
-                            .filter(i -> i.getName().equals(row.getItemName()))
-                            .findFirst()
-                            .orElseThrow(() -> new GroceryStoreException("Item not found in inventory: " + row.getItemName()));
-                } catch (GroceryStoreException e) {
-                    errorLabel.setText(e.getMessage());
-                    errorLabel.setVisible(true);
-                    return;
-                }
+                TOItem item = ItemController.getAllItems().stream()
+                        .filter(i -> i.getName().equals(row.getItemName()))
+                        .findFirst()
+                        .orElseThrow(() -> new GroceryStoreException("Item not found in inventory: " + row.getItemName()));
 
                 // Check if the requested quantity exceeds available inventory
                 if (quantity > item.getQuantity()) {
@@ -117,7 +112,11 @@ public class CheckoutPageController {
             // Pass the selected items and customer information to the new controller
             CustomerCartPageController controller = loader.getController();
             controller.setOrderSummary(orderSummary);
-            controller.setCustomerInfo(ItemController.getCurrentCustomer());
+
+            // Fetch customer info and points
+            String customerUsername = UserController.getCurrentUser().getUsername();
+            int customerPoints = Integer.parseInt(OrderController.getCurrentUserOrderDetails()[1]);
+            controller.setCustomerInfo(customerUsername, customerPoints);
 
             AnchorPane parent = (AnchorPane) anchorPane.getParent();
             parent.getChildren().setAll(customerCartView);

@@ -191,6 +191,45 @@ public class OrderController {
 	        .anyMatch(orderItem -> orderItem.getItem().getName().equals(itemName));
 	}
 
+	/**
+	 * Get the current user's active order number and points.
+	 * @return A string array where the first element is the order number and the second is the number of points.
+	 */
+	public static String[] getCurrentUserOrderDetails() {
+	    User currentUser = UserController.getCurrentUser();
+	    GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
+
+	    // Find the customer associated with the current user
+	    Customer customer = gms.getCustomers().stream()
+	        .filter(c -> c.getUser().equals(currentUser))
+	        .findFirst()
+	        .orElseThrow(() -> new GroceryStoreException("The current user is not a customer"));
+
+	    // Find the active order for the customer
+	    Order activeOrder = customer.getOrdersPlaced().stream()
+	        .filter(order -> order.getStatus() == Order.Status.UnderConstruction)
+	        .findFirst()
+	        .orElseGet(() -> {
+	            // Use addOrdersPlaced to create a new order
+	            return customer.addOrdersPlaced(null, null, false, 0, Order.DeliveryDeadline.SameDay, gms);
+	        });
+
+	    // Return the order number and points
+	    return new String[]{String.valueOf(activeOrder.getOrderNumber()), String.valueOf(customer.getNumberOfPoints())};
+	}
+
+	/**
+	 * Calculate the total points required to pay for an order.
+	 * @param orderNumber The order number.
+	 * @return The total points required.
+	 */
+	public static int calculateRequiredPoints(int orderNumber) {
+	    Order order = findOrderByNumber(orderNumber);
+	    return order.getOrderItems().stream()
+	        .mapToInt(item -> item.getItem().getNumberOfPoints() * item.getQuantity())
+	        .sum();
+	}
+
 	// Helper method to find the order from its order number
 	private static Order findOrderByNumber(int orderNumber) {
 		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();

@@ -145,6 +145,35 @@ public class ViewMyOrdersPageController {
         }
     }
 
+    @FXML
+    void handlePayOrder(ActionEvent event) {
+        selectedItemsForOrder.clear(); // Clear the list before saving
+        for (ItemRow itemRow : items) {
+            if (itemRow.addToOrderProperty().get()) { // Check if the checkbox is selected
+                selectedItemsForOrder.add(itemRow.itemProperty().get()); // Add the item name to the list
+            }
+        }
+
+        if (selectedItemsForOrder.isEmpty()) {
+            System.out.println("No items selected for payment.");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/CheckoutPage.fxml"));
+            Parent checkoutView = loader.load();
+
+            // Pass the selected items to the CheckoutPageController
+            CheckoutPageController controller = loader.getController();
+            controller.setSelectedItems(selectedItemsForOrder);
+
+            AnchorPane parent = (AnchorPane) anchorPane.getParent();
+            parent.getChildren().setAll(checkoutView);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     // Inner class to represent a row in the table
     public static class ItemRow {
         private final SimpleStringProperty item;
