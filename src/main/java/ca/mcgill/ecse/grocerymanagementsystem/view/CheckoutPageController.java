@@ -11,6 +11,7 @@ import java.util.List;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryStoreException;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.ItemController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderProcessingController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOItem;
 import javafx.collections.FXCollections;
@@ -48,6 +49,9 @@ public class CheckoutPageController {
     private Button backButton;
 
     @FXML
+    private Button deleteOrderButton; // New button for deleting an order
+
+    @FXML
     private Label errorLabel; // Label to display error messages
 
     private ObservableList<ItemRow> selectedItems;
@@ -72,6 +76,12 @@ public class CheckoutPageController {
     void handleConfirmOrder(ActionEvent event) {
         errorLabel.setText(""); // Clear previous error messages
         errorLabel.setVisible(false);
+
+        if (selectedItems.isEmpty()) {
+            errorLabel.setText("Error: The order cannot be empty.");
+            errorLabel.setVisible(true);
+            return;
+        }
 
         List<String> orderSummary = new ArrayList<>();
         for (ItemRow row : selectedItems) {
@@ -104,23 +114,35 @@ public class CheckoutPageController {
             }
         }
 
-        // Navigate to CustomerCartPage if the order is valid
         try {
+            // Retrieve the current user's active order details
+            String[] orderDetails = OrderController.getCurrentUserOrderDetails();
+            int orderNumber = Integer.parseInt(orderDetails[0]);
+
+            // Change the state of the order to Pending
+            OrderProcessingController.checkOut(orderNumber);
+
+            // Navigate to Customer Cart page if the order is valid
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/CustomerCartPage.fxml"));
             Parent customerCartView = loader.load();
 
-            // Pass the selected items and customer information to the new controller
+            // Pass the order summary to the CustomerCartPageController
             CustomerCartPageController controller = loader.getController();
             controller.setOrderSummary(orderSummary);
 
             // Fetch customer info and points
             String customerUsername = UserController.getCurrentUser().getUsername();
-            int customerPoints = Integer.parseInt(OrderController.getCurrentUserOrderDetails()[1]);
+            int customerPoints = Integer.parseInt(orderDetails[1]);
             controller.setCustomerInfo(customerUsername, customerPoints);
+
+            // Display "Order Created" message
+            controller.displayOrderCreatedMessage();
 
             AnchorPane parent = (AnchorPane) anchorPane.getParent();
             parent.getChildren().setAll(customerCartView);
         } catch (Exception e) {
+            errorLabel.setText("Error: " + e.getMessage());
+            errorLabel.setVisible(true);
             e.printStackTrace();
         }
     }
@@ -135,6 +157,29 @@ public class CheckoutPageController {
             parent.getChildren().add(viewMyOrdersView); // Add the new view
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    @FXML
+    void handleDeleteOrder(ActionEvent event) {
+        errorLabel.setText(""); // Clear previous error messages
+        errorLabel.setVisible(false);
+
+        try {
+            // Retrieve the current user's active order details
+            String[] orderDetails = OrderController.getCurrentUserOrderDetails();
+            int orderNumber = Integer.parseInt(orderDetails[0]);
+
+            // Delete the order
+            OrderController.deleteOrder(orderNumber);
+            errorLabel.setText("Order deleted successfully.");
+            errorLabel.setVisible(true);
+
+            // Navigate back to the View My Orders page
+            handleBack(event);
+        } catch (Exception e) {
+            errorLabel.setText("Error: " + e.getMessage());
+            errorLabel.setVisible(true);
         }
     }
 
