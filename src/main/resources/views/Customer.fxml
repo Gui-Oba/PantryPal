@@ -9,5 +9,6 @@
       <Text layoutX="28.0" layoutY="54.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Where Would you like to start?" />
       <Button layoutX="84.0" layoutY="131.0" mnemonicParsing="false" onAction="#handleUpdateCustomerClicked" text="Update Customer" />
       <Button layoutX="382.0" layoutY="131.0" mnemonicParsing="false" onAction="#handleViewMyOrdersClicked" text="View My Orders" />
+      <Button layoutX="233.0" layoutY="200.0" mnemonicParsing="false" onAction="#handleManageOrderClicked" text="Manage Order" />
    </children>
 </AnchorPane>

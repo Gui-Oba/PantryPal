@@ -2,9 +2,9 @@ package ca.mcgill.ecse.grocerymanagementsystem.view;
 
 import java.util.List;
 
-import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryStoreException;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderProcessingController;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -67,6 +67,13 @@ public class CustomerCartPageController {
             int orderNumber = Integer.parseInt(orderDetails[0]);
             int availablePoints = Integer.parseInt(orderDetails[1]);
 
+            // Check if the order is in the correct state
+            Order.Status orderStatus = OrderController.getOrderStatus(orderNumber);
+            if (orderStatus != Order.Status.Pending) {
+                customerInfoTextArea.setText("Error: The order must be checked out before payment.");
+                return;
+            }
+
             // Check if the user wants to pay with points
             boolean usePoints = usePointsCheckBox.isSelected();
 
@@ -83,21 +90,13 @@ public class CustomerCartPageController {
             OrderProcessingController.payForOrder(orderNumber, usePoints);
 
             // Display confirmation message
-            customerInfoTextArea.setText(usePoints 
-                ? "Order has been successfully paid for using points!" 
-                : "Order has been successfully paid for!");
+            customerInfoTextArea.setText("Order paid successfully.");
 
             // Hide the cancel button and show the back button
             cancelOrderButton.setVisible(false);
             backButton.setVisible(true);
-        } catch (NumberFormatException e) {
-            customerInfoTextArea.setText("Error: Invalid order details. Please try again.");
-            e.printStackTrace();
-        } catch (GroceryStoreException e) {
-            customerInfoTextArea.setText("Error: " + e.getMessage());
-            e.printStackTrace();
         } catch (Exception e) {
-            customerInfoTextArea.setText("An unexpected error occurred. Please try again.");
+            customerInfoTextArea.setText("Error: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -105,12 +104,21 @@ public class CustomerCartPageController {
     @FXML
     void handleCancelOrder(ActionEvent event) {
         try {
+            // Retrieve the current user's active order details
+            String[] orderDetails = OrderController.getCurrentUserOrderDetails();
+            int orderNumber = Integer.parseInt(orderDetails[0]);
+
+            // Cancel the order
+            OrderProcessingController.cancelOrder(orderNumber);
+
+            // Navigate back to the View My Orders page
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ViewMyOrdersPage.fxml"));
             Parent viewMyOrdersView = loader.load();
             AnchorPane parent = (AnchorPane) anchorPane.getParent();
             parent.getChildren().clear(); // Clear existing children
             parent.getChildren().add(viewMyOrdersView); // Add the new view
         } catch (Exception e) {
+            customerInfoTextArea.setText("Error: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -126,5 +134,9 @@ public class CustomerCartPageController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public void displayOrderCreatedMessage() {
+        customerInfoTextArea.setText("Order Created");
     }
 }
