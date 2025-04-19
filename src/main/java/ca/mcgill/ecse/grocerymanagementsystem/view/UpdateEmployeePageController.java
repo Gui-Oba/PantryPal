@@ -75,7 +75,7 @@ public class UpdateEmployeePageController {
                 throw new IllegalArgumentException("Employee not found.");
             }
             else {
-                messageLabel.setText(employee.getUser().getUsername() + " found. Please update the employee details.");
+                messageLabel.setText(employee.getUser().getUsername() + " found. Please update the employee details:");
                 //messageLabel.setText("Please update the employee details.");
                 messageLabel.setVisible(true);
                 phoneUpdateField.setVisible(true);
