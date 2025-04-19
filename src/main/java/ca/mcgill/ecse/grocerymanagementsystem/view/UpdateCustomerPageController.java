@@ -71,13 +71,13 @@ public class UpdateCustomerPageController {
     void handleUpdateCustomer(ActionEvent event) {
         try {
             String username = usernameField.getText();
+            String address = addressField.getText();
             String name = nameField.getText();
             String phone = phoneField.getText();
-            String address = addressField.getText();
 
+            UserController.updateAddress(username, address);
             UserController.updateName(username, name);
             UserController.updatePhoneNumber(username, phone);
-            UserController.updateAddress(username, address);
 
             errorLabel.setText("Customer updated successfully.");
         } catch (GroceryStoreException e) {

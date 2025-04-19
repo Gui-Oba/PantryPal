@@ -119,6 +119,14 @@ public class CheckoutPageController {
             String[] orderDetails = OrderController.getCurrentUserOrderDetails();
             int orderNumber = Integer.parseInt(orderDetails[0]);
 
+            // Add items to the order
+            for (ItemRow row : selectedItems) {
+                int quantity = Integer.parseInt(row.getQuantityInput().getText());
+                for (int i = 0; i < quantity; i++) {
+                    OrderController.addItemToOrder(orderNumber, row.getItemName());
+                }
+            }
+
             // Change the state of the order to Pending
             OrderProcessingController.checkOut(orderNumber);
 

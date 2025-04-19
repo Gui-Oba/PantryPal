@@ -1,0 +1,12 @@
+<VBox spacing="10">
+    <Label text="Order Management" />
+    <TextField fx:id="orderNumberField" promptText="Order Number" />
+    <TextField fx:id="itemNameField" promptText="Item Name" />
+    <Button text="Create Order" onAction="#handleCreateOrder" />
+    <Button text="Delete Order" onAction="#handleDeleteOrder" />
+    <Button text="Add Item to Order" onAction="#handleAddItemToOrder" />
+    <Button text="Remove Item from Order" onAction="#handleRemoveItemFromOrder" />
+    <Button text="Proceed to Checkout" onAction="#handleCheckoutOrder" />
+    <Button text="Pay for Order" onAction="#handlePayOrder" />
+    <Button text="Cancel Order" onAction="#handleCancelOrder" />
+</VBox>

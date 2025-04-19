@@ -250,4 +250,9 @@ public class OrderController {
 		}
 		throw new GroceryStoreException("order does not include item \"" + itemName + "\"");
 	}
+
+	public static Order.Status getOrderStatus(int orderNumber) {
+	    Order order = findOrderByNumber(orderNumber);
+	    return order.getStatus();
+	}
 }
