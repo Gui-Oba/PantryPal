@@ -37,4 +37,16 @@ public class CustomerController {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    void handleManageOrderClicked(ActionEvent event) {
+        try {
+            Parent orderPageView = FXMLLoader.load(getClass().getResource("/views/OrderPage.fxml"));
+            AnchorPane parent = (AnchorPane) anchorPane.getParent(); // customerContentPane
+            parent.getChildren().setAll(orderPageView);
+        } 
+        catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

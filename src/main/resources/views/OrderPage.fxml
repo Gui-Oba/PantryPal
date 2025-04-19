@@ -1,4 +1,9 @@
-<VBox spacing="10">
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="ca.mcgill.ecse.grocerymanagementsystem.view.OrderPageController" spacing="10">
     <Label text="Order Management" />
     <TextField fx:id="orderNumberField" promptText="Order Number" />
     <TextField fx:id="itemNameField" promptText="Item Name" />
