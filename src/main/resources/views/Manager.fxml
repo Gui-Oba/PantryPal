@@ -7,13 +7,13 @@
 
 <AnchorPane fx:id="anchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="356.0" prefWidth="559.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.grocerymanagementsystem.view.ManagerController">
    <children>
-      <Button layoutX="100.0" layoutY="124.0" mnemonicParsing="false" onAction="#handleManageInventoryItemsClicked" text="Manage Inventory Items" />
-      <Button layoutX="337.0" layoutY="124.0" mnemonicParsing="false" onAction="#handleManageOrdersClicked" text="Manage Orders" />
-      <Button layoutX="100.0" layoutY="229.0" mnemonicParsing="false" onAction="#handleManageShipmentsClicked" text="Manage Shipments" />
-      <Button layoutX="340.0" layoutY="229.0" mnemonicParsing="false" onAction="#handleManageUsersClicked" text="Manage Users" />
-      <Text layoutX="33.0" layoutY="61.0" strokeType="OUTSIDE" strokeWidth="0.0" text="What would you like to do?">
+      <Button layoutX="80.0" layoutY="130.0" prefWidth="150" mnemonicParsing="false" onAction="#handleManageInventoryItemsClicked" text="Manage Inventory Items" />
+      <Button layoutX="80.0" layoutY="165.0" prefWidth="150" mnemonicParsing="false" onAction="#handleManageOrdersClicked" text="Manage Orders" />
+      <Button layoutX="80.0" layoutY="200.0" prefWidth="150" mnemonicParsing="false" onAction="#handleManageShipmentsClicked" text="Manage Shipments" />
+      <Button layoutX="80.0" layoutY="235.0" prefWidth="150" mnemonicParsing="false" onAction="#handleManageUsersClicked" text="Manage Users" />
+      <Text layoutX="80.0" layoutY="100.0" strokeType="OUTSIDE" strokeWidth="0.0" text="What would you like to do?">
          <font>
-            <Font size="31.0" />
+            <Font size="20.0" />
          </font>
       </Text>
    </children>

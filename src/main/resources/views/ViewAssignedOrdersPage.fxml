@@ -7,23 +7,31 @@
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Text?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
 
-<AnchorPane fx:id="anchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.grocerymanagementsystem.view.ViewMyAssignedOrdersPageController">
+<AnchorPane fx:id="anchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.grocerymanagementsystem.view.ViewAssignedOrdersPageController">
    <children>
-      <Button layoutX="14.0" layoutY="21.0" mnemonicParsing="false" onAction="#handleBackToCustomer" text="Back" />
-      <Text layoutX="243.0" layoutY="25.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Create / delete order" />
-      <Text layoutX="74.0" layoutY="43.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add items to order / Remove items from order (also includes viewing all items in choicebox)" />
-      <Text layoutX="140.0" layoutY="60.0" strokeType="OUTSIDE" strokeWidth="0.0" text="checkout / pay for order (we can do this on a diferent page)" />
-      <Text layoutX="283.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Cancel order" />
-      <Text layoutX="172.0" layoutY="102.0" strokeType="OUTSIDE" strokeWidth="0.0" text="view personal order history(past 3 purchases or smth)" />
-      <TableView fx:id="tableView" layoutX="71.0" layoutY="107.0" prefHeight="235.0" prefWidth="487.0">
+      <Button layoutX="20.0" layoutY="30.0" mnemonicParsing="false" onAction="#handleBackToEmployee" text="Back" />
+      <Text layoutX="20.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Employee Username: " />
+      <HBox layoutX="20.0" layoutY="90.0" prefHeight="30.0" prefWidth="340.0">
+         <children>
+            <TextField fx:id="nameField" prefHeight="26.0" prefWidth="150.0" promptText="Username:" visible="true" />
+         </children>
+      </HBox>
+      <Label fx:id="errorLabel" layoutX="20.0" layoutY="300.0" prefHeight="17.0" prefWidth="340.0" textFill="RED" visible="false" />
+      <Label fx:id="messageLabel" layoutX="20.0" layoutY="90.0" prefHeight="100.0" prefWidth="440.0" textFill="BLACK" visible="false" />
+      <Button fx:id="findButton" layoutX="180.0" layoutY="90.0" mnemonicParsing="false" onAction="#handleFind" text="Find" visible="true" />
+      <TableView fx:id="tableView" layoutX="20.0" layoutY="150.0" prefHeight="235.0" prefWidth="487.0">
         <columns>
-          <TableColumn fx:id="itemColumn" prefWidth="152.25048065185547" text="Item" />
-          <TableColumn fx:id="quantityColumn" prefWidth="73.74952697753906" text="Quantity" />
-          <TableColumn fx:id="previouslyOrderedColumn" prefWidth="155.84295654296875" text="Previously Ordered" />
-          <TableColumn fx:id="addToOrderColumn" prefWidth="105.91732788085938" text="Add To Order" />
+          <TableColumn fx:id="numberColumn" prefWidth="100.0" text="Order Number" />
+          <TableColumn fx:id="costColumn" prefWidth="70.0" text="Cost" />
+          <TableColumn fx:id="customerColumn" prefWidth="70.0" text="Customer" />
+          <TableColumn fx:id="deadlineColumn" prefWidth="70.0" text="Deadline" />
+          <TableColumn fx:id="statusColumn" prefWidth="70.0" text="Status" />
+          <TableColumn fx:id="assigneeColumn" prefWidth="70.0" text="Assignee" />
         </columns>
       </TableView>
-      <Button layoutX="468.0" layoutY="355.0" mnemonicParsing="false" onAction="#handlePayOrder" text="Confirm Order" />
    </children>
 </AnchorPane>

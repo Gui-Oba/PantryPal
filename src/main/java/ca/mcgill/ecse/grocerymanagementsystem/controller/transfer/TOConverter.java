@@ -7,6 +7,8 @@ import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Manager;
 import ca.mcgill.ecse.grocerymanagementsystem.model.User;
 import ca.mcgill.ecse.grocerymanagementsystem.model.UserRole;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Order.DeliveryDeadline;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
 
 public class TOConverter {
     public static TOUser convert(User u) {
@@ -48,4 +50,29 @@ public class TOConverter {
         int points = i.getNumberOfPoints();
         return new TOItem(name, quantity, price, type, points);
 	}
+
+    public static TOOrder convert(Order o) {
+        int orderNumber = o.getOrderNumber();
+        DeliveryDeadline deadline = o.getDeadline();
+        String deadlineString = "";
+        if (deadline == DeliveryDeadline.SameDay) {
+            deadlineString = "SameDay";
+        } else if (deadline == DeliveryDeadline.InOneDay) {
+            deadlineString = "InOneDay";
+        } else if (deadline == DeliveryDeadline.InTwoDays) {
+            deadlineString = "InTwoDays";
+        } else if (deadline == DeliveryDeadline.InThreeDays) {
+            deadlineString = "InThreeDays";
+        }
+
+        String customerName = o.getOrderPlacer().getUser().getName();
+        String status = o.getStatusFullName();
+        int totalPrice = o.getTotalCost();
+        String employeeName = "";
+        if(o.getOrderAssignee() != null){
+            employeeName = o.getOrderAssignee().getUser().getName();
+        }
+        return new TOOrder(orderNumber, customerName, totalPrice, deadlineString, status, employeeName);
+    }
+
 }

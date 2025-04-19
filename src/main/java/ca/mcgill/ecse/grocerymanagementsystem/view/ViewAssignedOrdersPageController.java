@@ -5,8 +5,11 @@ import java.util.List;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.ItemController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
-import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOItem;
-import javafx.beans.property.SimpleBooleanProperty;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOOrder;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Employee;
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -23,116 +26,122 @@ public class ViewAssignedOrdersPageController {
 
     @FXML
     private AnchorPane anchorPane;
-
     @FXML
     private TableView<ItemRow> tableView;
-
     @FXML
-    private TableColumn<ItemRow, String> itemColumn;
-
+    private TableColumn<ItemRow, Integer> costColumn;
     @FXML
-    private TableColumn<ItemRow, String> quantityColumn;
-
+    private TableColumn<ItemRow, String> deadlineColumn;
     @FXML
-    private TableColumn<ItemRow, String> previouslyOrderedColumn;
-
+    private TableColumn<ItemRow, String> assigneeColumn;
     @FXML
-    private TableColumn<ItemRow, Boolean> addToOrderColumn;
+    private TableColumn<ItemRow, String> customerColumn;
+    @FXML
+    private TableColumn<ItemRow, Integer> numberColumn;
+    @FXML
+    private TableColumn<ItemRow, String> statusColumn;
 
     private ObservableList<ItemRow> items;
 
-    private String currentCustomer; // Store the current customer identifier
+    @FXML
+    private javafx.scene.control.TextField nameField;
+    @FXML
+    private javafx.scene.control.Button findButton;
+    @FXML
+    private javafx.scene.control.Label errorLabel;
+    @FXML
+    private javafx.scene.control.Label messageLabel;
 
-    private List<String> selectedItemsForOrder = new ArrayList<>(); // List to store selected items
+    private Employee currentEmployee; // Store the current customer identifier
+
+    //private List<String> selectedItemsForOrder = new ArrayList<>(); // List to store selected items
 
     @FXML
     public void initialize() {
         // Initialize the table columns
-        itemColumn.setCellValueFactory(data -> data.getValue().itemProperty());
-        quantityColumn.setCellValueFactory(data -> data.getValue().quantityProperty());
-        previouslyOrderedColumn.setCellValueFactory(data -> data.getValue().previouslyOrderedProperty());
-        addToOrderColumn.setCellValueFactory(data -> data.getValue().addToOrderProperty());
+        numberColumn.setCellValueFactory(data -> data.getValue().numberProperty().asObject());
+        costColumn.setCellValueFactory(data -> data.getValue().costProperty().asObject());
+        deadlineColumn.setCellValueFactory(data -> data.getValue().deadlineProperty());
+        assigneeColumn.setCellValueFactory(data -> data.getValue().assigneeProperty());
+        customerColumn.setCellValueFactory(data -> data.getValue().customerProperty());
+        statusColumn.setCellValueFactory(data -> data.getValue().statusProperty());
+
 
         // Set the checkbox column to use CheckBoxTableCell and allow user interaction
-        addToOrderColumn.setCellFactory(column -> {
-            CheckBoxTableCell<ItemRow, Boolean> cell = new CheckBoxTableCell<>();
-            cell.setEditable(true); // Enable editing
-            return cell;
-        });
+        // addToOrderColumn.setCellFactory(column -> {
+        //     CheckBoxTableCell<ItemRow, Boolean> cell = new CheckBoxTableCell<>();
+        //     cell.setEditable(true); // Enable editing
+        //     return cell;
+        // });
 
         tableView.setEditable(true); // Enable table editing
-        addToOrderColumn.setEditable(true); // Enable editing for the checkbox column
-
-        // Set the current customer (this should be passed from the previous view or controller)
-        currentCustomer = ItemController.getCurrentCustomer(); // Fetch the current customer from the controller
+        //addToOrderColumn.setEditable(true); // Enable editing for the checkbox column
 
         // Load data into the table
-        loadItems();
-        tableView.setItems(items);
+        //loadItems();
+        //tableView.setItems(items);
 
         // Add a button or trigger to save the selected items
         // Example: Add a "Save Order" button in the FXML and link it to handleSaveOrder
     }
 
+    @FXML
+    public void handleFind(){
+        String username = nameField.getText();
+        errorLabel.setVisible(false);
+        errorLabel.setText("");
+        messageLabel.setText("");
+        messageLabel.setVisible(false);
+        tableView.setVisible(false);
+
+        try {
+
+            if (username == null) {
+                throw new IllegalArgumentException("Please fill in username of employee");
+            }
+
+            // Call the controller method to update the employee
+            currentEmployee = UserController.findEmployee(username);
+
+            if (currentEmployee == null) {
+                throw new IllegalArgumentException("Employee not found.");
+            }
+            else {
+                messageLabel.setText(currentEmployee.getUser().getUsername() + " found. Here are their assigned orders:\n");
+
+                //messageLabel.setText("Please update the employee details.");
+                messageLabel.setVisible(true);
+                loadItems();
+                tableView.setItems(items);
+                tableView.setVisible(true);
+            }
+
+        } 
+        catch (Exception e) {
+            errorLabel.setText(e.getMessage());
+            errorLabel.setVisible(true);
+        }
+    }
+
+
     private void loadItems() {
-        if (currentCustomer == null || currentCustomer.isEmpty()) {
+        if (currentEmployee == null) {
             System.err.println("Error: No customer is currently logged in.");
             return;
         }
 
         // Fetch all items as transferable objects
-        List<TOItem> allItems = ItemController.getAllItems();
+        List<Order> allOrders = currentEmployee.getOrdersAssigned();
         items = FXCollections.observableArrayList();
 
-        for (TOItem item : allItems) {
-            // Check if the customer has previously ordered the item using the controller
-            boolean previouslyOrdered = OrderController.hasCustomerOrderedItem(currentCustomer, item.getName());
+        for (Order order : allOrders) {
 
             // Add the item to the observable list
-            items.add(new ItemRow(item.getName(), String.valueOf(item.getQuantity()), previouslyOrdered ? "Yes" : "No", false));
+            items.add(new ItemRow(order.getOrderNumber(), order.getTotalCost(), String.valueOf(order.getDeadline()), 
+                    order.getOrderAssignee().getUser().getUsername(), order.getOrderPlacer().getUser().getUsername(), String.valueOf(order.getStatus())));
         }
     }
 
-    @FXML
-    void handleSaveOrder(ActionEvent event) {
-        selectedItemsForOrder.clear(); // Clear the list before saving
-        for (ItemRow itemRow : items) {
-            if (itemRow.addToOrderProperty().get()) { // Check if the checkbox is selected
-                selectedItemsForOrder.add(itemRow.itemProperty().get()); // Add the item name to the list
-            }
-        }
-        System.out.println("Selected items for order: " + selectedItemsForOrder); // Debugging output
-        // Optionally, pass this list to a controller or save it for further processing
-    }
-
-    @FXML
-    void handleCheckout(ActionEvent event) {
-        selectedItemsForOrder.clear(); // Clear the list before saving
-        for (ItemRow itemRow : items) {
-            if (itemRow.addToOrderProperty().get()) { // Check if the checkbox is selected
-                selectedItemsForOrder.add(itemRow.itemProperty().get()); // Add the item name to the list
-            }
-        }
-
-        if (selectedItemsForOrder.isEmpty()) {
-            System.out.println("No items selected for checkout.");
-            return;
-        }
-
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/CheckoutPage.fxml")); // New pane
-            Parent checkoutView = loader.load();
-
-            // Pass the selected items to the new controller
-            CheckoutPageController controller = loader.getController();
-            controller.setSelectedItems(selectedItemsForOrder);
-
-            AnchorPane parent = (AnchorPane) anchorPane.getParent();
-            parent.getChildren().setAll(checkoutView);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
 
     @FXML
     void handleBackToEmployee(ActionEvent event) {
@@ -145,63 +154,48 @@ public class ViewAssignedOrdersPageController {
         }
     }
 
-    @FXML
-    void handlePayOrder(ActionEvent event) {
-        selectedItemsForOrder.clear(); // Clear the list before saving
-        for (ItemRow itemRow : items) {
-            if (itemRow.addToOrderProperty().get()) { // Check if the checkbox is selected
-                selectedItemsForOrder.add(itemRow.itemProperty().get()); // Add the item name to the list
-            }
-        }
-
-        if (selectedItemsForOrder.isEmpty()) {
-            System.out.println("No items selected for payment.");
-            return;
-        }
-
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/CheckoutPage.fxml"));
-            Parent checkoutView = loader.load();
-
-            // Pass the selected items to the CheckoutPageController
-            CheckoutPageController controller = loader.getController();
-            controller.setSelectedItems(selectedItemsForOrder);
-
-            AnchorPane parent = (AnchorPane) anchorPane.getParent();
-            parent.getChildren().setAll(checkoutView);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
 
     // Inner class to represent a row in the table
     public static class ItemRow {
-        private final SimpleStringProperty item;
-        private final SimpleStringProperty quantity;
-        private final SimpleStringProperty previouslyOrdered;
-        private final SimpleBooleanProperty addToOrder;
 
-        public ItemRow(String item, String quantity, String previouslyOrdered, boolean addToOrder) {
-            this.item = new SimpleStringProperty(item);
-            this.quantity = new SimpleStringProperty(quantity);
-            this.previouslyOrdered = new SimpleStringProperty(previouslyOrdered);
-            this.addToOrder = new SimpleBooleanProperty(addToOrder);
+        private final SimpleIntegerProperty number;
+        private final SimpleIntegerProperty cost;
+        private final SimpleStringProperty deadline;
+        private final SimpleStringProperty assignee;
+        private final SimpleStringProperty customer;
+        private final SimpleStringProperty status;
+
+
+        public ItemRow(int number, int cost, String deadline, String assignee, String customer, String status) {
+            this.number = new SimpleIntegerProperty(number);
+            this.cost = new SimpleIntegerProperty(cost);
+            this.deadline = new SimpleStringProperty(deadline);
+            this.assignee = new SimpleStringProperty(assignee);
+            this.customer = new SimpleStringProperty(customer);
+            this.status = new SimpleStringProperty(status);
         }
 
-        public SimpleStringProperty itemProperty() {
-            return item;
+        public SimpleIntegerProperty numberProperty() {
+            return number;
         }
 
-        public SimpleStringProperty quantityProperty() {
-            return quantity;
+        public SimpleIntegerProperty costProperty() {
+            return cost;
+        }
+        public SimpleStringProperty deadlineProperty() {
+            return deadline;
         }
 
-        public SimpleStringProperty previouslyOrderedProperty() {
-            return previouslyOrdered;
+        public SimpleStringProperty assigneeProperty() {
+            return assignee;
         }
 
-        public SimpleBooleanProperty addToOrderProperty() {
-            return addToOrder;
+        public SimpleStringProperty customerProperty() {
+            return customer;
+        }
+
+        public SimpleStringProperty statusProperty() {
+            return status;
         }
     }
 }
