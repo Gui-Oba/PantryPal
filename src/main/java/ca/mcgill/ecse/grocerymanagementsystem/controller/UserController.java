@@ -152,7 +152,7 @@ public class UserController {
 		}
 	}
 
-	private static User findUser(String username) {
+	public static User findUser(String username) {
 		User u = User.getWithUsername(username);
 		if (u == null) {
 			throw new GroceryStoreException(
@@ -161,7 +161,7 @@ public class UserController {
 		return u;
 	}
 	
-	private static Customer findCustomer(String username) {
+	public static Customer findCustomer(String username) {
 		User u = findUser(username);
 		for (UserRole r : u.getRoles()) {
 			if (r instanceof Customer) {
@@ -172,7 +172,7 @@ public class UserController {
 				String.format("\"%s\" is not a customer", username));
 	}
 
-	private static Employee findEmployee(String username) {
+	public static Employee findEmployee(String username) {
 		User u = findUser(username);
 		for (UserRole r : u.getRoles()) {
 			if (r instanceof Employee) {

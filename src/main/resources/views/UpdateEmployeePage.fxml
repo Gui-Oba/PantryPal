@@ -1,12 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
 <AnchorPane fx:id="anchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.grocerymanagementsystem.view.UpdateEmployeePageController">
    <children>
       <Button layoutX="26.0" layoutY="28.0" mnemonicParsing="false" onAction="#handleBackToEmployee" text="Back" />
-      <Text layoutX="179.0" layoutY="59.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Employee ID: " />
+      <Text layoutX="179.0" layoutY="59.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Employee Username: " />
+      <HBox layoutX="23.0" layoutY="80.0" prefHeight="26.0" prefWidth="341.0">
+         <children>
+            <TextField fx:id="nameField" prefHeight="26.0" prefWidth="121.0" promptText="Username:" visible="true" />
+         </children>
+      </HBox>
+      <HBox layoutX="23.0" layoutY="130.0" prefHeight="26.0" prefWidth="341.0">
+         <children>
+            <TextField fx:id="nameUpdateField" prefHeight="26.0" prefWidth="121.0" promptText="Name" visible="false" />
+            <TextField fx:id="phoneUpdateField" prefHeight="26.0" prefWidth="161.0" promptText="Phone Number:" visible="false" />
+            <TextField fx:id="passwordUpdateField" prefHeight="26.0" prefWidth="121.0" promptText="Password:" visible="false" />
+         </children>
+      </HBox> 
+      <Label fx:id="errorLabel" layoutX="23.0" layoutY="301.0" prefHeight="17.0" prefWidth="341.0" textFill="RED" visible="false" />
+      <Label fx:id="messageLabel" layoutX="23.0" layoutY="110.0" prefHeight="17.0" prefWidth="441.0" textFill="BLACK" visible="false" />
+      <Button fx:id="findButton" layoutX="383.0" layoutY="175.0" mnemonicParsing="false" onAction="#handleFind" text="FIND" visible="true" />
+      <Button fx:id="updateButton" layoutX="433.0" layoutY="175.0" mnemonicParsing="false" onAction="#handleUpdate" text="Update" visible="false" />
+ 
    </children>
 </AnchorPane>
