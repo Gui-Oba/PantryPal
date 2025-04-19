@@ -5,8 +5,6 @@
 package ca.mcgill.ecse.grocerymanagementsystem.view;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
-import ca.mcgill.ecse.grocerymanagementsystem.model.Employee;
-import ca.mcgill.ecse.grocerymanagementsystem.model.User;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;

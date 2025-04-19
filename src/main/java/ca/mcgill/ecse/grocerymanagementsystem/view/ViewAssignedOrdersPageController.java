@@ -1,12 +1,8 @@
 package ca.mcgill.ecse.grocerymanagementsystem.view;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import ca.mcgill.ecse.grocerymanagementsystem.controller.ItemController;
-import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
-import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOOrder;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Employee;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -19,7 +15,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.cell.CheckBoxTableCell;
 import javafx.scene.layout.AnchorPane;
 
 public class ViewAssignedOrdersPageController {
