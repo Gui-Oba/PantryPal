@@ -1,5 +1,10 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOConverter;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOShipment;
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Shipment;
@@ -20,7 +25,7 @@ public class ShipmentController {
 		shipment.delete();	// Calls delete from SHipment class
 	}
 
-	public static void addItemToShipment(int shipmentNumber, String itemName) {
+	public static void addItemToShipment(int shipmentNumber, String itemName, int quantity) {
 		// First find the shipment
 		Shipment shipment = findShipment(shipmentNumber);
 		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
@@ -50,8 +55,16 @@ public class ShipmentController {
 			}
 		}
 		// Finally, add the item to the shipment (quantity not given so assume 1)
-		shipment.addShipmentItem(1, gms, item);
+		shipment.addShipmentItem(quantity, gms, item);
 	}
+
+	public static void orderShipment(int shipmentNumber) {
+		Shipment shipment = findShipment(shipmentNumber);
+		if(shipment.getDateOrdered() != null){
+			throw new GroceryStoreException("shipment has already been ordered");
+		}
+		shipment.setDateOrdered(new java.sql.Date(System.currentTimeMillis()));
+	}	
 
 	public static void updateQuantityInShipment(int shipmentNumber, String itemName, int newQuantity) {
 		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
@@ -85,16 +98,25 @@ public class ShipmentController {
 		}
 	}
 
+	public static List<TOShipment> getAllShipments(){
+		GroceryManagementSystem sys = GroceryManagementSystemController.getGroceryManagementSystem();
+		List<TOShipment> shipments = new ArrayList<>();
+		for(Shipment s : sys.getShipments()){
+            shipments.add(TOConverter.convert(s));
+        }
+        return shipments;
+	}
+
 	private static boolean itemExists(String itemName){
 		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		for(Item i: gms.getItems()){
-			if(i.getName().equals(itemName))
+			if(i.getName().equalsIgnoreCase(itemName))
 				return true;
 		}
 		return false;
 	}
 
-	private static Shipment findShipment(int shipmentNumber) {
+	public static Shipment findShipment(int shipmentNumber) {
 		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		// Finds the corresponding shipment, for reuseability
 		for (Shipment s : gms.getShipments()) {
