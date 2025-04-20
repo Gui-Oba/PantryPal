@@ -17,13 +17,20 @@ import javafx.scene.control.cell.PropertyValueFactory;
 
 public class ManageShipmentItemsPageController {
 
-    @FXML private TableView<TOShipmentItem> itemsTable;
-    @FXML private TableColumn<TOShipmentItem, String> itemNameColumn;
-    @FXML private TableColumn<TOShipmentItem, Integer> quantityColumn;
-    @FXML private TableColumn<TOShipmentItem, String> typeColumn;
-    @FXML private TextField itemNameField;
-    @FXML private TextField quantityField;
-    @FXML private Label errorLabel;
+    @FXML
+    private TableView<TOShipmentItem> itemsTable;
+    @FXML
+    private TableColumn<TOShipmentItem, String> itemNameColumn;
+    @FXML
+    private TableColumn<TOShipmentItem, Integer> quantityColumn;
+    @FXML
+    private TableColumn<TOShipmentItem, String> typeColumn;
+    @FXML
+    private TextField itemNameField;
+    @FXML
+    private TextField quantityField;
+    @FXML
+    private Label errorLabel;
 
     private int shipmentNumber; //from the previous page
 

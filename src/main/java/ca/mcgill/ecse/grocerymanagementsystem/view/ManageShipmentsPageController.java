@@ -1,6 +1,5 @@
 package ca.mcgill.ecse.grocerymanagementsystem.view;
 
-import java.io.IOException;
 import java.sql.Date;
 import java.util.List;
 
@@ -12,7 +11,6 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -134,13 +132,14 @@ public class ManageShipmentsPageController {
         }
     }
 
+
     @FXML
     public void handleBackToManager() {
         try {
             Parent managerView = FXMLLoader.load(getClass().getResource("/views/Manager.fxml"));
-            Scene currentScene = anchorPane.getScene();
-            currentScene.setRoot(managerView);
-        } catch (IOException e) {
+            AnchorPane parent = (AnchorPane) anchorPane.getParent(); // managerContentPane
+            parent.getChildren().setAll(managerView);
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }

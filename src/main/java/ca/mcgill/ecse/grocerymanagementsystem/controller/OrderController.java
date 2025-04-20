@@ -1,5 +1,10 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOConverter;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOOrder;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
@@ -189,6 +194,15 @@ public class OrderController {
 	    return customer.getOrdersPlaced().stream()
 	        .flatMap(order -> order.getOrderItems().stream())
 	        .anyMatch(orderItem -> orderItem.getItem().getName().equals(itemName));
+	}
+
+	public static List<TOOrder> getAllOrders(){
+		GroceryManagementSystem sys = GroceryManagementSystemController.getGroceryManagementSystem();
+		List<TOOrder> orders = new ArrayList<>();
+		for(Order o: sys.getOrders()){
+            orders.add(TOConverter.convert(o));
+        }
+        return orders;
 	}
 
 	/**
