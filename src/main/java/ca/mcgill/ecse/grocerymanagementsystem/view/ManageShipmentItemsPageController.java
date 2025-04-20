@@ -8,12 +8,15 @@ import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOShipmentItem
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
 
 public class ManageShipmentItemsPageController {
 
@@ -128,9 +131,19 @@ public class ManageShipmentItemsPageController {
     @FXML
     public void handleBack() {
         try {
-            Parent parentView = FXMLLoader.load(getClass().getResource("/views/ManageShipmentsPage.fxml"));
-            Parent parent = itemsTable.getScene().getRoot();
-            ((javafx.scene.layout.Pane) parent).getChildren().setAll(parentView);
+            Parent shipmentsView = FXMLLoader.load(getClass().getResource("/views/ManageShipmentsPage.fxml"));
+
+            Node parentNode = itemsTable.getParent(); 
+            
+            if (parentNode instanceof VBox) {
+                VBox parent = (VBox) parentNode;
+                parent.getChildren().setAll(shipmentsView); 
+            } else if (parentNode instanceof AnchorPane) {
+                AnchorPane parent = (AnchorPane) parentNode;
+                parent.getChildren().setAll(shipmentsView);  
+            } else {
+                System.out.println("Unknown parent type: " + parentNode.getClass().getName());
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
