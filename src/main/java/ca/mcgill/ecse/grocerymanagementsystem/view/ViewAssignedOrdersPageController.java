@@ -2,7 +2,11 @@ package ca.mcgill.ecse.grocerymanagementsystem.view;
 
 import java.util.List;
 
+import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryStoreException;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderProcessingController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOOrder;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Employee;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -22,7 +26,7 @@ public class ViewAssignedOrdersPageController {
     @FXML
     private AnchorPane anchorPane;
     @FXML
-    private TableView<ItemRow> tableView;
+    private TableView<TOOrder> ordersTable;
     @FXML
     private TableColumn<ItemRow, Integer> costColumn;
     @FXML
@@ -42,6 +46,10 @@ public class ViewAssignedOrdersPageController {
     private javafx.scene.control.TextField nameField;
     @FXML
     private javafx.scene.control.Button findButton;
+    @FXML
+    private javafx.scene.control.Button assembleButton;
+    @FXML
+    private javafx.scene.control.Button deliverButton;
     @FXML
     private javafx.scene.control.Label errorLabel;
     @FXML
@@ -69,8 +77,9 @@ public class ViewAssignedOrdersPageController {
         //     return cell;
         // });
 
-        tableView.setEditable(true); // Enable table editing
+        ordersTable.setEditable(true); // Enable table editing
         //addToOrderColumn.setEditable(true); // Enable editing for the checkbox column
+
 
         // Load data into the table
         //loadItems();
@@ -87,7 +96,7 @@ public class ViewAssignedOrdersPageController {
         errorLabel.setText("");
         messageLabel.setText("");
         messageLabel.setVisible(false);
-        tableView.setVisible(false);
+        ordersTable.setVisible(false);
 
         try {
 
@@ -107,8 +116,12 @@ public class ViewAssignedOrdersPageController {
                 //messageLabel.setText("Please update the employee details.");
                 messageLabel.setVisible(true);
                 loadItems();
-                tableView.setItems(items);
-                tableView.setVisible(true);
+                
+
+                ordersTable.getSelectionModel().selectedItemProperty().addListener((obs, oldSel, newSel) -> {
+                    assembleButton.setVisible(newSel != null);
+                });
+                ordersTable.setVisible(true);
             }
 
         } 
@@ -118,6 +131,34 @@ public class ViewAssignedOrdersPageController {
         }
     }
 
+    @FXML
+    public void handleAssemble() {
+        TOOrder selected = ordersTable.getSelectionModel().getSelectedItem();
+        if (selected == null) return;
+
+        try {
+            OrderProcessingController.finishOrderAssembly(selected.getNumber());;
+            errorLabel.setVisible(false);
+            deliverButton.setVisible(true);
+        } catch (GroceryStoreException e) {
+            errorLabel.setText(e.getMessage());
+            errorLabel.setVisible(true);
+        }
+    }
+
+    @FXML
+    public void handleDeliver() {
+        TOOrder selected = ordersTable.getSelectionModel().getSelectedItem();
+        if (selected == null) return;
+
+        try {
+            OrderProcessingController.deliverOrder(selected.getNumber());;
+            errorLabel.setVisible(false);
+        } catch (GroceryStoreException e) {
+            errorLabel.setText(e.getMessage());
+            errorLabel.setVisible(true);
+        }
+    }
 
     private void loadItems() {
         if (currentEmployee == null) {
@@ -126,15 +167,16 @@ public class ViewAssignedOrdersPageController {
         }
 
         // Fetch all items as transferable objects
-        List<Order> allOrders = currentEmployee.getOrdersAssigned();
+        List<TOOrder> allOrders = OrderController.getEmployeeOrders(currentEmployee.getUser().getUsername());
         items = FXCollections.observableArrayList();
 
-        for (Order order : allOrders) {
+        for (TOOrder order : allOrders) {
 
             // Add the item to the observable list
-            items.add(new ItemRow(order.getOrderNumber(), order.getTotalCost(), String.valueOf(order.getDeadline()), 
-                    order.getOrderAssignee().getUser().getUsername(), order.getOrderPlacer().getUser().getUsername(), String.valueOf(order.getStatus())));
+            items.add(new ItemRow(order.getNumber(), order.getPrice(), String.valueOf(order.getDeadline()), 
+                    order.getEmployee(), order.getCustomer(), String.valueOf(order.getStatus())));
         }
+        ordersTable.setItems(FXCollections.observableList(allOrders));
     }
 
 

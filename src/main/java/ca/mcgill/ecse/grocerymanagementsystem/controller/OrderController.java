@@ -6,6 +6,7 @@ import java.util.List;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOConverter;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOOrder;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Employee;
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
@@ -204,6 +205,15 @@ public class OrderController {
         }
         return orders;
 	}
+
+	public static List<TOOrder> getEmployeeOrders(String username){
+		List<TOOrder> orders = new ArrayList<>();
+		for(Order o: UserController.findEmployee(username).getOrdersAssigned()){
+            orders.add(TOConverter.convert(o));
+        }
+        return orders;
+	}
+
 
 	/**
 	 * Get the current user's active order number and points.

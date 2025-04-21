@@ -23,7 +23,8 @@
       <Label fx:id="errorLabel" layoutX="20.0" layoutY="300.0" prefHeight="17.0" prefWidth="340.0" textFill="RED" visible="false" />
       <Label fx:id="messageLabel" layoutX="20.0" layoutY="90.0" prefHeight="100.0" prefWidth="440.0" textFill="BLACK" visible="false" />
       <Button fx:id="findButton" layoutX="180.0" layoutY="90.0" mnemonicParsing="false" onAction="#handleFind" text="Find" visible="true" />
-      <TableView fx:id="tableView" layoutX="20.0" layoutY="150.0" prefHeight="235.0" prefWidth="487.0">
+
+      <TableView fx:id="ordersTable" layoutX="20.0" layoutY="150.0" prefHeight="200.0" prefWidth="487.0">
         <columns>
           <TableColumn fx:id="numberColumn" prefWidth="100.0" text="Order Number" />
           <TableColumn fx:id="costColumn" prefWidth="70.0" text="Cost" />
@@ -33,5 +34,10 @@
           <TableColumn fx:id="assigneeColumn" prefWidth="70.0" text="Assignee" />
         </columns>
       </TableView>
+
+      <Button fx:id="assembleButton" layoutX="20.0" layoutY="350.0" mnemonicParsing="false" onAction="#handleAssemble" text="Assemble Order" visible="true" />
+      <Button fx:id="deliverButton" layoutX="70.0" layoutY="350.0" mnemonicParsing="false" onAction="#handleDeliver" text="Deliver Order" visible="false" />
+
+  
    </children>
 </AnchorPane>
