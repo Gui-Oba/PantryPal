@@ -12,17 +12,17 @@
 
 <AnchorPane fx:id="anchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.grocerymanagementsystem.view.DeleteEmployeePageController">
    <children>
-      <Button layoutX="20.0" layoutY="30.0" mnemonicParsing="false" onAction="#handleBackToEmployee" text="Back" />
-      <Text layoutX="20.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Employee Username: " />
-      <HBox layoutX="20.0" layoutY="90.0" prefHeight="30.0" prefWidth="340.0">
+      <Button layoutX="14.0" layoutY="14.0" mnemonicParsing="false" onAction="#handleBackToEmployee" text="Back" styleClass="button-small"/>
+      <Text layoutX="25.0" layoutY="105.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Enter an Employee Username: "/>
+      <HBox layoutX="225.0" layoutY="85.0" prefHeight="30.0" prefWidth="340.0">
          <children>
-            <TextField fx:id="nameField" prefHeight="26.0" prefWidth="150.0" promptText="Username:" visible="true" />
+            <TextField fx:id="nameField" prefHeight="30.0" prefWidth="150.0" promptText="Username:" visible="true" />
          </children>
       </HBox>
-      <Label fx:id="errorLabel" layoutX="20.0" layoutY="300.0" prefHeight="17.0" prefWidth="340.0" textFill="RED" visible="false" />
+      <Label fx:id="errorLabel" layoutX="20.0" layoutY="300.0" prefHeight="17.0" prefWidth="340.0" textFill="RED" visible="false" styleClass="error-label"/>
       <Label fx:id="messageLabel" layoutX="20.0" layoutY="130.0" prefHeight="100.0" prefWidth="440.0" textFill="BLACK" visible="false" />
-      <Button fx:id="findButton" layoutX="180.0" layoutY="90.0" mnemonicParsing="false" onAction="#handleFind" text="Find" visible="true" />
-      <Button fx:id="deleteButton" layoutX="270.0" layoutY="180.0" mnemonicParsing="false" onAction="#handleDelete" text="DELETE" visible="false" />
+      <Button fx:id="findButton" layoutX="390.0" layoutY="87.0" mnemonicParsing="false" onAction="#handleFind" text="Find" visible="true" styleClass="button-large"/>
+      <Button fx:id="deleteButton" layoutX="270.0" layoutY="180.0" mnemonicParsing="false" onAction="#handleDelete" text="DELETE" visible="false" styleClass="button-large"/>
  
    </children>
 </AnchorPane>

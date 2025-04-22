@@ -7,9 +7,12 @@ import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
 
 public class OrderPageController {
 
@@ -24,6 +27,9 @@ public class OrderPageController {
 
     @FXML
     private Label errorLabel;
+
+    @FXML
+    private AnchorPane anchorPane;  
 
     @FXML
     void handleCreateOrder(ActionEvent event) {
@@ -128,6 +134,18 @@ public class OrderPageController {
             errorLabel.setText(e.getMessage());
         } catch (Exception e) {
             errorLabel.setText("Unexpected error occurred: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    void handleBackToCustomer(ActionEvent event) {
+        try {
+            Parent customerView = FXMLLoader.load(getClass().getResource("/views/Customer.fxml"));
+            AnchorPane parent = (AnchorPane) anchorPane.getParent(); // customerContentPane
+            parent.getChildren().setAll(customerView);
+        } 
+        catch (Exception e) {
+            e.printStackTrace();
         }
     }
 }

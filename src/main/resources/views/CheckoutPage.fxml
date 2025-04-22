@@ -17,6 +17,6 @@
       <Button fx:id="confirmOrderButton" layoutX="50.0" layoutY="300.0" mnemonicParsing="false" onAction="#handleConfirmOrder" text="Confirm Order" />
       <Button fx:id="backButton" layoutX="150.0" layoutY="300.0" mnemonicParsing="false" onAction="#handleBack" text="Back" />
       <Button fx:id="deleteOrderButton" layoutX="250.0" layoutY="300.0" mnemonicParsing="false" onAction="#handleDeleteOrder" text="Delete Order" />
-      <Label fx:id="errorLabel" layoutX="50.0" layoutY="350.0" style="-fx-text-fill: red;" visible="false" />
+      <Label fx:id="errorLabel" layoutX="50.0" layoutY="350.0" style="-fx-text-fill: red;" visible="false" styleClass="error-label"/>
    </children>
 </AnchorPane>

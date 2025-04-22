@@ -21,7 +21,7 @@
             <Button text="Update" onAction="#handleUpdateCustomer" />
             <Button text="Delete" onAction="#handleDeleteCustomer" />
          </HBox>
-         <Label fx:id="errorLabel" style="-fx-text-fill: red;" />
+         <Label fx:id="errorLabel" style="-fx-text-fill: red;" styleClass="error-label"/>
          <Button text="Back" onAction="#handleBackToCustomer" />
       </VBox>
    </children>

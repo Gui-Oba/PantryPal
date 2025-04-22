@@ -13,18 +13,18 @@
 
 <AnchorPane fx:id="anchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.grocerymanagementsystem.view.RegisterEmployeePageController">
    <children>
-      <Button layoutX="20.0" layoutY="30.0" mnemonicParsing="false" onAction="#handleBackToEmployee" text="Back" />
-      <Text layoutX="20.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Fill in employee details: " />
-      <VBox layoutX="20.0" layoutY="90.0" prefHeight="120.0" prefWidth="150.0" spacing="10.0">
+      <Button layoutX="14.0" layoutY="14.0" mnemonicParsing="false" onAction="#handleBackToEmployee" text="Back" styleClass="button-small"/>
+      <Text layoutX="20.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Please enter employee details: " />
+      <HBox layoutX="20.0" layoutY="98.0" spacing="10.0">
          <children>
-            <TextField fx:id="usernameField" prefHeight="30.0" prefWidth="150.0" promptText="Username:" visible="true" />
-            <TextField fx:id="nameField" prefHeight="30.0" prefWidth="150.0" promptText="Name" visible="true" />
-            <TextField fx:id="phoneField" prefHeight="30.0" prefWidth="150.0" promptText="Phone Number:" visible="true" />
-            <TextField fx:id="passwordField" prefHeight="30.0" prefWidth="150.0" promptText="Password:" visible="true" />
+            <TextField fx:id="usernameField" prefHeight="30.0" prefWidth="140.0" promptText="Username:" visible="true" />
+            <TextField fx:id="nameField" prefHeight="30.0" prefWidth="140.0" promptText="Name" visible="true" />
+            <TextField fx:id="phoneField" prefHeight="30.0" prefWidth="140.0" promptText="Phone Number:" visible="true" />
+            <TextField fx:id="passwordField" prefHeight="30.0" prefWidth="140.0" promptText="Password:" visible="true" />
          </children>
-      </VBox> 
-      <Label fx:id="errorLabel" layoutX="20.0" layoutY="300.0" prefHeight="20.0" prefWidth="340.0" textFill="RED" visible="false" />
-      <Label fx:id="messageLabel" layoutX="20.0" layoutY="130.0" prefHeight="20.0" prefWidth="440.0" textFill="BLACK" visible="false" />
-      <Button fx:id="registerButton" layoutX="20.0" layoutY="260.0" mnemonicParsing="false" onAction="#handleRegister" text="Register" visible="true" /> 
+      </HBox> 
+      <Label fx:id="errorLabel" layoutX="20.0" layoutY="300.0" prefHeight="20.0" prefWidth="340.0" textFill="RED" visible="false" styleClass="error-label"/>
+      <Label fx:id="messageLabel" layoutX="270.0" layoutY="180.0" prefHeight="20.0" prefWidth="440.0" textFill="BLACK" visible="false"/>
+      <Button fx:id="registerButton" layoutX="250.0" layoutY="150.0" mnemonicParsing="false" onAction="#handleRegister" text="Register" visible="true" styleClass="button-large"/> 
    </children>
 </AnchorPane>

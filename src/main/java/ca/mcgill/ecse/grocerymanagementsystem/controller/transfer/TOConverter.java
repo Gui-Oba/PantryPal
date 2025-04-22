@@ -69,9 +69,6 @@ public class TOConverter {
         }
         String customerName = o.getOrderPlacer().getUser().getName();
         String status = o.getStatusFullName();
-        if (status == null) {
-            status = "Unknown";
-        }
         int totalPrice = o.getTotalCost();
         String employeeName = "";
         if(o.getOrderAssignee() != null){

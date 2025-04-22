@@ -26,6 +26,6 @@
         </columns>
       </TableView>
       <Button fx:id="confirmOrderButton" layoutX="20" layoutY="350" text="Create Order" onAction="#handleCreateOrder" />
-      <Label fx:id="errorLabel" layoutX="20" layoutY="380" style="-fx-text-fill: red;" visible="false" />
+      <Label fx:id="errorLabel" layoutX="20" layoutY="380" style="-fx-text-fill: red;" visible="false" styleClass="error-label"/>
    </children>
 </AnchorPane>
