@@ -18,6 +18,27 @@ import ca.mcgill.ecse.grocerymanagementsystem.model.UserRole;
 public class UserController {
 	private static final Pattern PHONE_NUMBER_PATTERN = Pattern.compile("\\(\\d{3,3}\\) \\d{3,3}-\\d{4,4}");
 	private static final String PHONE_NUMBER_FORMAT_EXPLANATION = "(xxx) xxx-xxxx";
+
+	private static User currentUser; // Static field to store the current user
+
+	/**
+	 * Set the current user.
+	 * @param user The user to set as the current user.
+	 */
+	public static void setCurrentUser(User user) {
+		currentUser = user;
+	}
+
+	/**
+	 * Get the currently active user.
+	 * @return The current user.
+	 */
+	public static User getCurrentUser() {
+		if (currentUser == null) {
+			throw new GroceryStoreException("No user is currently active");
+		}
+		return currentUser;
+	}
 	
 	/**
 	 * Create a customer account for someone who does not have any accounts yet.
@@ -131,7 +152,7 @@ public class UserController {
 		}
 	}
 
-	private static User findUser(String username) {
+	public static User findUser(String username) {
 		User u = User.getWithUsername(username);
 		if (u == null) {
 			throw new GroceryStoreException(
@@ -140,7 +161,7 @@ public class UserController {
 		return u;
 	}
 	
-	private static Customer findCustomer(String username) {
+	public static Customer findCustomer(String username) {
 		User u = findUser(username);
 		for (UserRole r : u.getRoles()) {
 			if (r instanceof Customer) {
@@ -151,7 +172,7 @@ public class UserController {
 				String.format("\"%s\" is not a customer", username));
 	}
 
-	private static Employee findEmployee(String username) {
+	public static Employee findEmployee(String username) {
 		User u = findUser(username);
 		for (UserRole r : u.getRoles()) {
 			if (r instanceof Employee) {
@@ -239,4 +260,13 @@ public class UserController {
 		return users;
 	}
 
+	public static void deleteUser(String username){
+		User u = findUser(username);
+		if(isCustomer(u)){
+			deleteCustomer(username);
+		}
+		else if (isEmployee(u)){
+			deleteEmployee(username);
+		}
+	}
 }
