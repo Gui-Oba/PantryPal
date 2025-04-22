@@ -7,12 +7,11 @@
 
 <AnchorPane fx:id="anchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.grocerymanagementsystem.view.CustomerController">
    <children>
-      <Text layoutX="80.0" layoutY="100.0" strokeType="OUTSIDE" strokeWidth="0.0" text="What would you like to do?">
+      <Text layoutX="188.0" layoutY="103.0" strokeType="OUTSIDE" strokeWidth="0.0" text="What would you like to do?">
          <font>
             <Font size="20.0" />
          </font>
       </Text>
-      <Button layoutX="80.0" layoutY="143.0" mnemonicParsing="false" onAction="#handleViewMyOrdersClicked" prefWidth="180.0" text="View My Orders" />
-      <Button layoutX="80.0" layoutY="187.0" mnemonicParsing="false" onAction="#handleManageOrderClicked" prefWidth="180.0" text="Manage Order" />
+      <Button fx:id="manageOrdersButton" layoutX="210.0" layoutY="187.0" mnemonicParsing="false" onAction="#handleManageOrders" prefWidth="180.0" text="Manage Orders" />
    </children>
 </AnchorPane>

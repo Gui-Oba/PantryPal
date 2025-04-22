@@ -18,7 +18,7 @@ public class CustomerController {
 
 
     @FXML
-    void handleViewMyOrdersClicked(ActionEvent event) {
+    void handleManageOrders(ActionEvent event) {
         try {
             System.out.println("View My Orders clicked");
 
@@ -41,21 +41,5 @@ public class CustomerController {
         }
     }
 
-    @FXML
-    void handleManageOrderClicked(ActionEvent event) {
-        try {
-            if (UserController.getCurrentUser() == null) {
-                Parent notSignedInView = FXMLLoader.load(getClass().getResource("/views/SignInRequired.fxml"));
-                AnchorPane parent = (AnchorPane) anchorPane.getParent();
-                parent.getChildren().setAll(notSignedInView);
-                return;
-            }
-            Parent orderPageView = FXMLLoader.load(getClass().getResource("/views/OrderPage.fxml"));
-            AnchorPane parent = (AnchorPane) anchorPane.getParent(); // customerContentPane
-            parent.getChildren().setAll(orderPageView);
-        } 
-        catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+
 }
