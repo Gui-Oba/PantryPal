@@ -93,8 +93,8 @@ public class GroceryManagementSystemController {
 	        OrderController.addItemToOrder(2, "Milk");
 
 	        // Set a default current user (e.g., customer1)
-	        User defaultUser = User.getWithUsername("customer1"); // Retrieve customer1
-	        UserController.setCurrentUser(defaultUser); // Set customer1 as the current user
+	        User defaultUser = null; // Retrieve customer1
+	        UserController.setCurrentUser(null); // Set customer1 as the current user
 
 	        System.out.println("Test data initialized with sample users, items, and orders.");
 	    } catch (Exception e) {
