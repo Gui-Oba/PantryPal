@@ -1,9 +1,14 @@
 package ca.mcgill.ecse.grocerymanagementsystem.controller;
 
+import java.util.ArrayList;
 import java.util.List;
 
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOConverter;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOItem;
+import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
 import ca.mcgill.ecse.grocerymanagementsystem.model.GroceryManagementSystem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
+import ca.mcgill.ecse.grocerymanagementsystem.model.User;
 
 public class ItemController {
 
@@ -70,8 +75,35 @@ public class ItemController {
 		}
 	}
 
-    public static List<Item> getAllItems() {
-        GroceryManagementSystem sys = GroceryManagementSystemController.getGroceryManagementSystem();
-        return sys.getItems(); // Assuming getItems() returns a list of all items in the system.
+    public static void updateQuantityII(String name, int q){
+        Item i = Item.getWithName(name);
+        i.setQuantityInInventory(q);
+    }
+    
+    public static List<TOItem> getAllItems(){
+		GroceryManagementSystem sys = GroceryManagementSystemController.getGroceryManagementSystem();
+		List<TOItem> items = new ArrayList<>();
+		for(Item i : sys.getItems()){
+            items.add(TOConverter.convert(i));
+        }
+        return items;
+	}
+
+    /**
+     * Get the currently active customer.
+     * @return The username of the current customer.
+     */
+    public static String getCurrentCustomer() {
+        User currentUser = UserController.getCurrentUser(); // Use the new method in UserController
+
+        // Check if the user is a customer
+        GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
+        for (Customer customer : gms.getCustomers()) {
+            if (customer.getUser().equals(currentUser)) {
+                return currentUser.getUsername();
+            }
+        }
+
+        throw new GroceryStoreException("The current user is not a customer");
     }
 }

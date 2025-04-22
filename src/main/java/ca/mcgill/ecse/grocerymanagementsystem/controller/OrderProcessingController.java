@@ -138,14 +138,18 @@ public class OrderProcessingController {
 	}
 
 	public static void cancelOrder(int orderNumber) {
-		//find order
+		 // Find the order
 		Order o = findOrderByNumber(orderNumber);
 
-		//check state
-		if(o.getStatus() == Order.Status.InPreparation || o.getStatus() == Order.Status.ReadyForDelivery || o.getStatus() == Order.Status.Delivered)
-			throw new GroceryStoreException("cannot cancel an order that has already been assigned to an employee");
-		if(o.getStatus() == Order.Status.Cancelled)
-			throw new GroceryStoreException("order was already cancelled");
+		// Check state
+		if (o.getStatus() == Order.Status.InPreparation || o.getStatus() == Order.Status.ReadyForDelivery || o.getStatus() == Order.Status.Delivered) {
+			throw new GroceryStoreException("Cannot cancel an order that has already been assigned to an employee");
+		}
+		if (o.getStatus() == Order.Status.Cancelled) {
+			throw new GroceryStoreException("Order was already cancelled");
+		}
+
+		// Set the order's state to Cancelled
 		o.cancel();
 	}
 

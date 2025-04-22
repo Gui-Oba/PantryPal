@@ -140,4 +140,17 @@ public class OrderPageController {
             errorLabel.setText("Unexpected error occurred: " + e.getMessage());
         }
     }
+
+    @FXML
+    void handleBackToCustomer(ActionEvent event) {
+        try {
+            Parent customerView = FXMLLoader.load(getClass().getResource("/views/Customer.fxml"));
+            AnchorPane parent = (AnchorPane) anchorPane.getParent(); // customerContentPane
+            parent.getChildren().setAll(customerView);
+        } 
+        catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 }

@@ -31,8 +31,8 @@ public class LandingPageController {
             customerContentPane.getChildren().setAll(customerView);
 
             // For when Employe pane is created
-            //Parent employeeView = FXMLLoader.load(getClass().getResource("/views/Employee.fxml"));
-            //employeeContentPane.getChildren().setAll(employeeView);
+            Parent employeeView = FXMLLoader.load(getClass().getResource("/views/Employee.fxml"));
+            employeeContentPane.getChildren().setAll(employeeView);
         } 
         catch (Exception e) {
             e.printStackTrace();

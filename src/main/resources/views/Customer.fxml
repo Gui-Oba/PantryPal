@@ -3,11 +3,17 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Text?>
+<?import javafx.scene.text.Font?>
+
 
 <AnchorPane fx:id="anchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.grocerymanagementsystem.view.CustomerController">
    <children>
-      <Text layoutX="28.0" layoutY="54.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Where Would you like to start?" />
-      <Button layoutX="84.0" layoutY="131.0" mnemonicParsing="false" onAction="#handleUpdateCustomerClicked" text="Update Customer" />
-      <Button layoutX="382.0" layoutY="131.0" mnemonicParsing="false" onAction="#handleViewMyOrdersClicked" text="View My Orders" />
+      <Text layoutX="80.0" layoutY="100.0" strokeType="OUTSIDE" strokeWidth="0.0" text="What would you like to do?">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Text>      <Button layoutX="80.0" layoutY="130.0" prefWidth="180.0" mnemonicParsing="false" onAction="#handleUpdateCustomerClicked" text="Update Customer" />
+      <Button layoutX="80.0" layoutY="165.0" prefWidth="180.0" mnemonicParsing="false" onAction="#handleViewMyOrdersClicked" text="View My Orders" />
+      <Button layoutX="80.0" layoutY="200.0" prefWidth="180.0" mnemonicParsing="false" onAction="#handleManageOrderClicked" text="Manage Order" />
    </children>
 </AnchorPane>

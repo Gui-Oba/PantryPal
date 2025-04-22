@@ -103,6 +103,7 @@ public class Order
     {
       throw new RuntimeException("Unable to create ordersPlaced due to orderPlacer. See https://manual.umple.org?RE002ViolationofAssociationMultiplicity.html");
     }
+    setStatus(Status.UnderConstruction);
   }
 
 
