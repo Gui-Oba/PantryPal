@@ -4,37 +4,51 @@
 
  package ca.mcgill.ecse.grocerymanagementsystem.view;
 
- import java.net.URL;
- import java.util.ResourceBundle;
-
+ import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
  import javafx.fxml.FXML;
- import javafx.scene.control.ChoiceBox;
+ import javafx.scene.control.Button;
  import javafx.scene.control.TextField;
  
  public class HomeController {
- 
-     @FXML // ResourceBundle that was given to the FXMLLoader
-     private ResourceBundle resources;
- 
-     @FXML // URL location of the FXML file that was given to the FXMLLoader
-     private URL location;
- 
-     @FXML // fx:id="getEnteredPassword"
-     private TextField getEnteredPassword; // Value injected by FXMLLoader
- 
-     @FXML // fx:id="getEnteredUsername"
-     private TextField getEnteredUsername; // Value injected by FXMLLoader
- 
-     @FXML // fx:id="getSelectedRole"
-     private ChoiceBox<?> getSelectedRole; // Value injected by FXMLLoader
- 
-     @FXML // This method is called by the FXMLLoader when initialization is complete
-     void initialize() {
-         assert getEnteredPassword != null : "fx:id=\"getEnteredPassword\" was not injected: check your FXML file 'LandingPage.fxml'.";
-         assert getEnteredUsername != null : "fx:id=\"getEnteredUsername\" was not injected: check your FXML file 'LandingPage.fxml'.";
-         assert getSelectedRole != null : "fx:id=\"getSelectedRole\" was not injected: check your FXML file 'LandingPage.fxml'.";
- 
-     }
- 
+    @FXML
+    private Button signUpUser;
+
+    @FXML
+    private TextField getUsername;
+
+    @FXML
+    private TextField getPassword;
+
+    @FXML
+    private javafx.scene.control.Label errorLabel;
+
+    @FXML
+    public void initialize() {
+        signUpUser.setOnAction(e -> {
+            String username = getUsername.getText().trim();
+            String password = getPassword.getText().trim();
+
+            // Clear previous error
+            errorLabel.setText("");
+
+            if (username.isBlank() || password.isBlank()) {
+                errorLabel.setText("Username or password cannot be empty.");
+                return;
+            }
+
+            try {
+                var user = UserController.findUser(username);
+                if (UserController.isCustomer(user)) {
+                    UserController.setCurrentUser(user);
+                    System.out.println("Signed in as customer: " + user.getUsername());
+                    // Optional: redirect or update UI after successful login
+                } else {
+                    errorLabel.setText("This user is not registered as a customer.");
+                }
+            } catch (Exception ex) {
+                errorLabel.setText("No customer found with that username.");
+            }
+        });
+    }
  }
  

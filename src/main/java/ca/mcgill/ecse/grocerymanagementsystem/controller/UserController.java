@@ -183,7 +183,7 @@ public class UserController {
 				String.format("\"%s\" is not an employee", username));
 	}
 
-	private static boolean isCustomer(User u) {
+	public static boolean isCustomer(User u) {
 		for (UserRole r : u.getRoles()) {
 			if (r instanceof Customer) {
 				return true;
