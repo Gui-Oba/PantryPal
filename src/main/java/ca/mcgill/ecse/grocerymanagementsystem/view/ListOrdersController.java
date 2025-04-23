@@ -3,17 +3,25 @@ package ca.mcgill.ecse.grocerymanagementsystem.view;
 import java.util.List;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOOrder;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.AnchorPane;
 
 public class ListOrdersController {
+
+    @FXML
+    private AnchorPane anchorPane;
+
     @FXML
     private ChoiceBox<String> deliveryDateChoiceBox;
     @FXML
@@ -113,7 +121,23 @@ public class ListOrdersController {
 
     @FXML
     private void handleAddItems() {
-        System.out.println("Add Items to Order clicked");
+        try {
+            System.out.println("Add Items to Order clicked");
+            // Try to access current user, catch the error if not signed in
+            UserController.getCurrentUser();
+            System.out.println("Step 1");
+
+            // If no exception, proceed to customer page
+            Parent customerView = FXMLLoader.load(getClass().getResource("/views/ViewMyOrdersPage.fxml"));
+            System.out.println("Step 2");
+            AnchorPane parent = (AnchorPane) anchorPane.getParent();
+            System.out.println("Step 3");
+            parent.getChildren().setAll(customerView);
+            System.out.println("Step 4");
+        } catch (Exception e) {
+            System.out.println("Didn't work");
+
+        } 
         // TODO: implement logic
     }
 

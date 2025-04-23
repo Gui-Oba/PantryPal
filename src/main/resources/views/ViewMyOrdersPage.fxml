@@ -1,30 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Text?>
 
 <AnchorPane fx:id="anchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.grocerymanagementsystem.view.ViewMyOrdersPageController">
    <children>
       <Button layoutX="14.0" layoutY="21.0" mnemonicParsing="false" onAction="#handleBackToCustomer" text="Back" />
-      <Text layoutX="243.0" layoutY="25.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Create / delete order" />
-      <Text layoutX="74.0" layoutY="43.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add items to order / Remove items from order (also includes viewing all items in choicebox)" />
-      <Text layoutX="140.0" layoutY="60.0" strokeType="OUTSIDE" strokeWidth="0.0" text="checkout / pay for order (we can do this on a diferent page)" />
-      <Text layoutX="283.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Cancel order" />
-      <Text layoutX="172.0" layoutY="102.0" strokeType="OUTSIDE" strokeWidth="0.0" text="view personal order history(past 3 purchases or smth)" />
-      <TableView fx:id="tableView" layoutX="71.0" layoutY="107.0" prefHeight="235.0" prefWidth="487.0">
+      <TableView fx:id="tableView" layoutX="71.0" layoutY="80.0" prefHeight="262.0" prefWidth="481.0">
         <columns>
-          <TableColumn fx:id="itemColumn" prefWidth="152.25048065185547" text="Item" />
-          <TableColumn fx:id="quantityColumn" prefWidth="73.74952697753906" text="Quantity" />
-          <TableColumn fx:id="addToOrderColumn" prefWidth="105.91732788085938" text="Add To Order" />
+          <TableColumn fx:id="itemColumn" prefWidth="155.2000732421875" text="Item" />
+          <TableColumn fx:id="quantityColumn" prefWidth="168.0" text="Quantity" />
+          <TableColumn fx:id="addToOrderColumn" prefWidth="159.20001220703125" text="Add To Order" />
         </columns>
       </TableView>
-      <Button fx:id="confirmOrderButton" layoutX="20" layoutY="350" text="Create Order" onAction="#handleCreateOrder" />
-      <Label fx:id="errorLabel" layoutX="20" layoutY="380" style="-fx-text-fill: red;" visible="false" styleClass="error-label"/>
+      <Button fx:id="confirmOrderButton" layoutX="250.0" layoutY="353.0" onAction="#handleCreateOrder" prefHeight="26.0" prefWidth="122.0" text="Add Items to Order" />
+      <Label fx:id="errorLabel" layoutX="20" layoutY="380" style="-fx-text-fill: red;" styleClass="error-label" visible="false" />
    </children>
 </AnchorPane>
