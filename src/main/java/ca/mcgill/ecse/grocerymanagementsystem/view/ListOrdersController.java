@@ -178,9 +178,9 @@ public class ListOrdersController {
             Parent view = loader.load();
 
             ViewMyOrdersPageController controller = loader.getController();
-            controller.setOrder(selected.getNumber());
+            //controller.setOrder(selected.getNumber());
             System.out.println("Order number: ");
-            System.out.println(selected.getNumber());
+            //System.out.println(selected.getNumber());
             
             ((Pane) anchorPane.getParent()).getChildren().setAll(view);
         } catch (Exception e) {

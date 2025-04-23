@@ -5,7 +5,6 @@ import java.util.List;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.ItemController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
-import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOConverter;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOItem;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOOrder;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order.DeliveryDeadline;
@@ -69,8 +68,8 @@ public class ViewMyOrdersPageController {
     @FXML
     public void initialize() {
         
-        order = TOConverter.convert(OrderController.findOrderByNumber(orderNumber));
-        System.out.print(order);
+        //order = TOConverter.convert(OrderController.findOrderByNumber(orderNumber));
+        //System.out.print(order);
 
         // Initialize the table columns
         itemColumn.setCellValueFactory(data -> data.getValue().itemProperty());
