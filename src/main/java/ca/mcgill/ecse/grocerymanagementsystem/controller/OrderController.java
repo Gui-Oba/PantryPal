@@ -335,4 +335,27 @@ public class OrderController {
 		return result;
 	}
 
+	public static void createOrderWithDeadlineString(String creatorUsername, String deadlineString) {
+		DeliveryDeadline deadline;
+	
+		switch (deadlineString) {
+			case "0 days":
+				deadline = DeliveryDeadline.SameDay;
+				break;
+			case "1 day":
+				deadline = DeliveryDeadline.InOneDay;
+				break;
+			case "2 days":
+				deadline = DeliveryDeadline.InTwoDays;
+				break;
+			case "3 days":
+				deadline = DeliveryDeadline.InThreeDays;
+				break;
+			default:
+				throw new GroceryStoreException("Invalid delivery date selection.");
+		}
+	
+		createOrder(creatorUsername, deadline);
+	}
+
 }
