@@ -144,7 +144,7 @@ public class ListOrdersController {
         if (selected == null) return;
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ViewOrderItemsPage.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ViewOrderItems.fxml"));
             Parent view = loader.load();
             ViewOrderItemsPageController controller = loader.getController();
             controller.setOrder(selected.getNumber());
