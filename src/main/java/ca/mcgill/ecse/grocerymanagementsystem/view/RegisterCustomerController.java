@@ -61,6 +61,7 @@ public class RegisterCustomerController {
             errorLabel.setText("Customer registered successfully.");
         } catch (GroceryStoreException e) {
             errorLabel.setText(e.getMessage());
+            errorLabel.setVisible(true);
         }
     }
 
