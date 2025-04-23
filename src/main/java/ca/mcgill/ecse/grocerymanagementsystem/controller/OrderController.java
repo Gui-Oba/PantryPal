@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOConverter;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOItem;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOOrder;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Customer;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Employee;
@@ -256,7 +257,7 @@ public class OrderController {
 	}
 
 	// Helper method to find the order from its order number
-	private static Order findOrderByNumber(int orderNumber) {
+	public static Order findOrderByNumber(int orderNumber) {
 		GroceryManagementSystem gms = GroceryManagementSystemController.getGroceryManagementSystem();
 		for (Order order : gms.getOrders()) {
 			if (order.getOrderNumber() == orderNumber) {
@@ -307,13 +308,25 @@ public class OrderController {
 				employeeUsername = employee.getUser().getUsername();
 			}
 
+			List<Item> items = new ArrayList<>();
+			List<TOItem> orderItems = new ArrayList<>();
+
+			for (OrderItem i: order.getOrderItems()) {
+				items.add(i.getItem());
+			}
+
+			for (Item i: items) {
+				orderItems.add(TOConverter.convert(i));
+			}
+
 			TOOrder toOrder = new TOOrder(
-				order.getOrderNumber(),                              // int number
 				customer.getUser().getUsername(),               // String customer
-				order.getTotalCost(),                               // int price
-				order.getDeadline().toString(),         // String deadline
+				employeeUsername,                               // String employee
+				order.getDeadline().toString(),                 // String deadline
 				order.getStatus().toString(),                   // String status
-				employeeUsername                                // String employee
+				order.getOrderNumber(),                         // int number
+				order.getTotalCost(),                           // int price
+				orderItems                                      // List<TOItem> orderItems
 			);
 
 			result.add(toOrder);

@@ -3,8 +3,10 @@
 
 package ca.mcgill.ecse.grocerymanagementsystem.controller.transfer;
 
-// line 94 "../../../../../../../model.ump"
-// line 160 "../../../../../../../model.ump"
+import java.util.List;
+
+// line 2 "model.ump"
+// line 16 "model.ump"
 public class TOOrder
 {
 
@@ -12,26 +14,28 @@ public class TOOrder
   // MEMBER VARIABLES
   //------------------------
 
-  //TOUser Attributes
+  //TOOrder Attributes
   private String customer;
   private String employee;
   private String deadline;
   private String status;
   private int number;
   private int price;
+  private List<TOItem> orderItems;
 
   //------------------------
   // CONSTRUCTOR
   //------------------------
 
-  public TOOrder(int number, String customer, int price, String deadline, String status, String employee)
+  public TOOrder(String aCustomer, String aEmployee, String aDeadline, String aStatus, int aNumber, int aPrice, List<TOItem> aOrderItems)
   {
-    this.customer = customer;
-    this.employee = employee; 
-    this.deadline = deadline;
-    this.status = status;
-    this.number = number;
-    this.price = price;
+    customer = aCustomer;
+    employee = aEmployee;
+    deadline = aDeadline;
+    status = aStatus;
+    number = aNumber;
+    price = aPrice;
+    orderItems = aOrderItems;
   }
 
   //------------------------
@@ -47,21 +51,30 @@ public class TOOrder
   {
     return employee;
   }
+
   public String getDeadline()
   {
     return deadline;
   }
+
   public String getStatus()
   {
     return status;
   }
+
   public int getNumber()
   {
     return number;
   }
+
   public int getPrice()
   {
     return price;
+  }
+
+  public List<TOItem> getOrderItems()
+  {
+    return orderItems;
   }
 
   public void delete()
@@ -71,11 +84,12 @@ public class TOOrder
   public String toString()
   {
     return super.toString() + "["+
-            "Order Number: " + getNumber()+ "," +
-            "Total Price: " + getPrice()+ "," +
-            "Customer: " + getCustomer()+ "," +
-            "Deadline: " + getDeadline()+ "," +
-            "Status: " + getStatus()+ "," + 
-            "Employee: " + getEmployee()+ "]";
+            "customer" + ":" + getCustomer()+ "," +
+            "employee" + ":" + getEmployee()+ "," +
+            "deadline" + ":" + getDeadline()+ "," +
+            "status" + ":" + getStatus()+ "," +
+            "number" + ":" + getNumber()+ "," +
+            "price" + ":" + getPrice()+ "]" + System.getProperties().getProperty("line.separator") +
+            "  " + "orderItems" + "=" + (getOrderItems() != null ? !getOrderItems().equals(this)  ? getOrderItems().toString().replaceAll("  ","    ") : "this" : "null");
   }
 }
