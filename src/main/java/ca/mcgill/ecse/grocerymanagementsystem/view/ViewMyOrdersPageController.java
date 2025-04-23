@@ -20,6 +20,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.CheckBoxTableCell;
+import javafx.scene.control.cell.ComboBoxTableCell;
 import javafx.scene.layout.AnchorPane;
 
 public class ViewMyOrdersPageController {
@@ -58,8 +59,17 @@ public class ViewMyOrdersPageController {
     public void initialize() {
         // Initialize the table columns
         itemColumn.setCellValueFactory(data -> data.getValue().itemProperty());
-        quantityColumn.setCellValueFactory(data -> data.getValue().quantityProperty());
-        previouslyOrderedColumn.setCellValueFactory(data -> data.getValue().previouslyOrderedProperty());
+
+        ObservableList<String> quantityOptions = FXCollections.observableArrayList();
+            for (int i = 1; i <= 10; i++) {
+                quantityOptions.add(String.valueOf(i));
+            }
+
+        quantityColumn.setCellFactory(ComboBoxTableCell.forTableColumn(quantityOptions));
+        quantityColumn.setEditable(true);
+
+
+        //quantityColumn.setCellValueFactory(data -> data.getValue().quantityProperty());
         
         addToOrderColumn.setCellValueFactory(cellData -> cellData.getValue().addToOrderProperty());
         addToOrderColumn.setCellFactory(CheckBoxTableCell.forTableColumn(addToOrderColumn));
@@ -94,7 +104,8 @@ public class ViewMyOrdersPageController {
             boolean previouslyOrdered = OrderController.hasCustomerOrderedItem(currentCustomer, item.getName());
 
             // Add the item to the observable list
-            items.add(new ItemRow(item.getName(), String.valueOf(item.getQuantity()), previouslyOrdered ? "Yes" : "No", false));
+            //items.add(new ItemRow(item.getName(), String.valueOf(item.getQuantity()), previouslyOrdered ? "Yes" : "No", false));
+            items.add(new ItemRow(item.getName(), "1", previouslyOrdered ? "Yes" : "No", false));
         }
     }
 
