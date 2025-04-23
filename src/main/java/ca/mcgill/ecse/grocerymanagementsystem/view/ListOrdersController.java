@@ -249,9 +249,21 @@ public class ListOrdersController {
     }
     @FXML
     private void handleCancel() {
-        System.out.println("cancel clicked");
-        errorLabel.setVisible(false);
+        System.out.println("Cancel clicked");
 
-        // TODO: implement logic
+        // Hide the delivery date input and related buttons
+        deliveryDateChoiceBox.setVisible(false);
+        createNewOrderButton.setVisible(false);
+        cancelButton.setVisible(false);
+
+        // Clear any error messages
+        errorLabel.setText("");
+
+        // Restore visibility of order-related buttons if an order is selected
+        boolean orderSelected = orderTable.getSelectionModel().getSelectedItem() != null;
+        cancelOrderButton.setVisible(orderSelected);
+        viewOrderButton.setVisible(orderSelected);
+        addItemsButton.setVisible(orderSelected);
+        checkoutButton.setVisible(orderSelected);
     }
 }
