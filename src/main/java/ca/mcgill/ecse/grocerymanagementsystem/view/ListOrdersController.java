@@ -156,24 +156,19 @@ public class ListOrdersController {
 
     @FXML
     private void handleAddItems() {
+        // THIS CODE DOESN'T WORK
+
         try {
-            System.out.println("Add Items to Order clicked");
-            // Try to access current user, catch the error if not signed in
-            UserController.getCurrentUser();
-            System.out.println("Step 1");
+            System.out.println("AddItems Clicked");
+            System.out.println("anchorPane: " + anchorPane);
+            System.out.println("anchorPane parent: " + anchorPane.getParent());
 
-            // If no exception, proceed to customer page
-            Parent customerView = FXMLLoader.load(getClass().getResource("/views/ViewMyOrdersPage.fxml"));
-            System.out.println("Step 2");
-            AnchorPane parent = (AnchorPane) anchorPane.getParent();
-            System.out.println("Step 3");
-            parent.getChildren().setAll(customerView);
-            System.out.println("Step 4");
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ViewMyOrdersPage.fxml"));
+            Parent view = loader.load();
+            ((Pane) anchorPane.getParent()).getChildren().setAll(view);
         } catch (Exception e) {
-            System.out.println("Didn't work");
-
-        } 
-        // TODO: implement logic
+            e.printStackTrace();
+        }
     }
 
     @FXML
