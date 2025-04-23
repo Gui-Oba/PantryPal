@@ -50,5 +50,39 @@ public class CustomerController {
         }
     }
 
+    @FXML
+    private void handleUpdateCustomer() {
+        //System.out.println("Current user: " + UserController.getCurrentUser());
+        try {
+            System.out.println("update customer");
+
+            if(UserController.getCurrentUser() == null){
+                System.out.print("no current user");
+                System.out.println("Redirecting to sign-in required view due to an error while loading ListOrders.fxml:");
+                try {
+                    Parent notSignedInView = FXMLLoader.load(getClass().getResource("/views/SignInRequired.fxml"));
+                    AnchorPane parent = (AnchorPane) anchorPane.getParent();
+                    parent.getChildren().setAll(notSignedInView);
+                } catch (Exception inner) {
+                    inner.printStackTrace();
+            }
+            }
+            // If no exception, proceed to customer page
+            Parent customerView = FXMLLoader.load(getClass().getResource("/views/UpdateCustomerPage.fxml"));
+            AnchorPane parent = (AnchorPane) anchorPane.getParent();
+            parent.getChildren().setAll(customerView);
+        } catch (Exception e) {
+            System.out.println("Redirecting to sign-in required view due to an error while loading ListOrders.fxml:");
+            e.printStackTrace();
+            try {
+                Parent notSignedInView = FXMLLoader.load(getClass().getResource("/views/SignInRequired.fxml"));
+                AnchorPane parent = (AnchorPane) anchorPane.getParent();
+                parent.getChildren().setAll(notSignedInView);
+            } catch (Exception inner) {
+                inner.printStackTrace();
+            }
+        }
+    }
+
 
 }
