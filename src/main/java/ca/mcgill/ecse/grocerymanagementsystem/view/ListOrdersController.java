@@ -2,9 +2,14 @@ package ca.mcgill.ecse.grocerymanagementsystem.view;
 
 import java.util.List;
 
+import ca.mcgill.ecse.grocerymanagementsystem.controller.GroceryStoreException;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderProcessingController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.ShipmentController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOConverter;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOOrder;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOShipment;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -84,11 +89,15 @@ public class ListOrdersController {
 
         orderTable.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             boolean orderSelected = newSelection != null;
-            cancelOrderButton.setVisible(orderSelected);
+            cancelOrderButton.setVisible(orderSelected && !(newSelection.getStatus() == "Placed"));
             viewOrderButton.setVisible(orderSelected);
-            addItemsButton.setVisible(orderSelected);
-            checkoutButton.setVisible(orderSelected);
+            addItemsButton.setVisible(orderSelected && newSelection.getStatus() == "UnderConstruction");
+            checkoutButton.setVisible(orderSelected && newSelection.getStatus() == "UnderConstruction");
+            payNoPointsButton.setVisible(orderSelected && (newSelection.getStatus() == "Pending"));
+            payWithPointsButton.setVisible(orderSelected && (newSelection.getStatus() == "Pending"));
         });
+
+
     }
     @FXML
     private void handleAddOrder() {
@@ -100,7 +109,6 @@ public class ListOrdersController {
         createNewOrderButton.setVisible(true);
         cancelButton.setVisible(true);
         System.out.println("cancelButton visible? " + cancelButton.isVisible());
-
 
         cancelOrderButton.setVisible(false);
         viewOrderButton.setVisible(false);
@@ -124,7 +132,7 @@ public class ListOrdersController {
                 viewOrderButton.setVisible(false);
                 addItemsButton.setVisible(false);
                 checkoutButton.setVisible(false);
-                statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+                refresh();
 
             } catch (Exception e) {
                 errorLabel.setVisible(true);
@@ -185,12 +193,8 @@ public class ListOrdersController {
                 errorLabel.setVisible(true);
                 errorLabel.setText("Order checked out successfully.");
                 orderTable.getSelectionModel().clearSelection();
-                cancelOrderButton.setVisible(false);
-                viewOrderButton.setVisible(false);
-                addItemsButton.setVisible(false);
-                checkoutButton.setVisible(false);
-                statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
-
+                refresh();
+                
             } catch (Exception e) {
                 errorLabel.setVisible(true);
                 errorLabel.setText("Failed to checkout order: " + e.getMessage());
@@ -204,18 +208,49 @@ public class ListOrdersController {
 
     @FXML
     private void handlePayNoPoints() {
-        System.out.println("pay w/o clicked");
+        System.out.println("pay w/out points clicked");
         errorLabel.setVisible(false);
+        TOOrder order = orderTable.getSelectionModel().getSelectedItem();
 
-        // TODO: implement logic
+        try {
+            OrderProcessingController.payForOrder(order.getNumber(), false);
+            errorLabel.setVisible(true);
+            errorLabel.setText("Order paid successfully without points.");
+            refresh();
+            orderTable.getSelectionModel().clearSelection();
+
+        } catch (NumberFormatException e) {
+            errorLabel.setVisible(true);
+            errorLabel.setText("Invalid order number format.");
+        } catch (GroceryStoreException e) {
+            errorLabel.setVisible(true);
+            errorLabel.setText(e.getMessage());
+        } catch (Exception e) {
+            errorLabel.setText("Unexpected error occurred: " + e.getMessage());
+        }
     }
 
     @FXML
     private void handlePayWithPoints() {
         System.out.println("pay w points clicked");
         errorLabel.setVisible(false);
+        TOOrder order = orderTable.getSelectionModel().getSelectedItem();
 
-        // TODO: implement logic
+        try {
+            OrderProcessingController.payForOrder(order.getNumber(), true);
+            errorLabel.setText("Order paid successfully with points.");
+            orderTable.getSelectionModel().clearSelection();
+            refresh();
+        } catch (NumberFormatException e) {
+            errorLabel.setVisible(true);
+            errorLabel.setText("Invalid order number format.");
+        } catch (GroceryStoreException e) {
+            errorLabel.setVisible(true);
+            errorLabel.setText(e.getMessage());
+        } catch (Exception e) {
+            errorLabel.setVisible(true);
+            errorLabel.setText("Unexpected error occurred: " + e.getMessage());
+        }
     }
 
     @FXML
@@ -231,5 +266,20 @@ public class ListOrdersController {
         errorLabel.setVisible(false);
 
         // TODO: implement logic
+    }
+
+    private void refresh() {
+        try {
+            List<TOOrder> orders = OrderController.getOrdersForCurrentCustomer();
+            orderTable.setItems(FXCollections.observableList(orders));
+            if (orders != null) {
+                orderTable.setItems(FXCollections.observableList(orders));
+            } else {
+                orderTable.setItems(FXCollections.observableArrayList()); // clear table if not found
+            }
+        } catch (GroceryStoreException e) {
+            errorLabel.setText("Failed to refresh items: " + e.getMessage());
+            errorLabel.setVisible(true);
+        }
     }
 }
