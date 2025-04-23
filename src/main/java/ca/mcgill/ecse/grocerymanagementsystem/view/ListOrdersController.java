@@ -3,6 +3,7 @@ package ca.mcgill.ecse.grocerymanagementsystem.view;
 import java.util.List;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOOrder;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -156,7 +157,30 @@ public class ListOrdersController {
     @FXML
     private void handleCreateNewOrder() {
         System.out.println("create new order clicked");
-        // TODO: implement logic
+
+        String selected = deliveryDateChoiceBox.getValue();
+        if (selected == null || selected.isEmpty()) {
+            errorLabel.setText("Please select a delivery date.");
+            return;
+        }
+
+        try {
+            String username = UserController.getCurrentUser().getUsername();
+            OrderController.createOrderWithDeadlineString(username, selected);
+
+            // Refresh order table
+            List<TOOrder> updatedOrders = OrderController.getOrdersForCurrentCustomer();
+            orderTable.setItems(FXCollections.observableList(updatedOrders));
+
+            // Hide input controls
+            deliveryDateChoiceBox.setVisible(false);
+            createNewOrderButton.setVisible(false);
+            cancelButton.setVisible(false);
+            errorLabel.setText("");
+
+        } catch (Exception e) {
+            errorLabel.setText(e.getMessage());
+        }
     }
     @FXML
     private void handleCancel() {
