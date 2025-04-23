@@ -165,15 +165,23 @@ public class ListOrdersController {
 
     @FXML
     private void handleAddItems() {
-        // THIS CODE DOESN'T WORK
+        
+        TOOrder selected = orderTable.getSelectionModel().getSelectedItem();
 
         try {
             System.out.println("AddItems Clicked");
             System.out.println("anchorPane: " + anchorPane);
             System.out.println("anchorPane parent: " + anchorPane.getParent());
 
+            
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ViewMyOrdersPage.fxml"));
             Parent view = loader.load();
+
+            ViewMyOrdersPageController controller = loader.getController();
+            controller.setOrder(selected.getNumber());
+            System.out.println("Order number: ");
+            System.out.println(selected.getNumber());
+            
             ((Pane) anchorPane.getParent()).getChildren().setAll(view);
         } catch (Exception e) {
             e.printStackTrace();

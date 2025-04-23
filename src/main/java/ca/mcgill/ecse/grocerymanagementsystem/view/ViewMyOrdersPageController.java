@@ -5,7 +5,9 @@ import java.util.List;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.ItemController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOConverter;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOItem;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOOrder;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order.DeliveryDeadline;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -24,6 +26,15 @@ import javafx.scene.control.cell.ComboBoxTableCell;
 import javafx.scene.layout.AnchorPane;
 
 public class ViewMyOrdersPageController {
+
+    TOOrder order;
+    
+    private int orderNumber; //from the previous page
+
+    public void setOrder(int orderNumber) {
+        this.orderNumber = orderNumber;
+        //refresh();
+    }
 
     @FXML
     private AnchorPane anchorPane;
@@ -57,6 +68,10 @@ public class ViewMyOrdersPageController {
 
     @FXML
     public void initialize() {
+        
+        order = TOConverter.convert(OrderController.findOrderByNumber(orderNumber));
+        System.out.print(order);
+
         // Initialize the table columns
         itemColumn.setCellValueFactory(data -> data.getValue().itemProperty());
 
@@ -111,6 +126,7 @@ public class ViewMyOrdersPageController {
 
     @FXML
     void handleSaveOrder(ActionEvent event) {
+        
         selectedItemsForOrder.clear(); // Clear the list before saving
         for (ItemRow itemRow : items) {
             if (itemRow.addToOrderProperty().get()) { // Check if the checkbox is selected

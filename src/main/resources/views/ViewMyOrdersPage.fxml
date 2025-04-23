@@ -16,7 +16,7 @@
           <TableColumn fx:id="addToOrderColumn" prefWidth="159.20001220703125" text="Add To Order" />
         </columns>
       </TableView>
-      <Button fx:id="AddToOrder" layoutX="217.0" layoutY="312.0" onAction="#handleSaveOrder" prefHeight="26.0" prefWidth="165.0" text="Add Items to Order" />
+      <Button fx:id="AddToOrder" layoutX="217.0" layoutY="312.0" onAction="#handleSaveOrder" prefHeight="26.0" prefWidth="165.0" text="Update Order" />
       <Label fx:id="errorLabel" layoutX="20" layoutY="380" style="-fx-text-fill: red;" styleClass="error-label" visible="false" />
    </children>
 </AnchorPane>
