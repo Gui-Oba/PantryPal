@@ -160,6 +160,14 @@ public class UserController {
 		}
 		return u;
 	}
+
+	public static boolean hasUserWithUsername(String username){
+		User u = User.getWithUsername(username);
+		if(u==null){
+			return false;
+		}
+		return true;
+	}
 	
 	public static Customer findCustomer(String username) {
 		User u = findUser(username);

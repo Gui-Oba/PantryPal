@@ -19,14 +19,15 @@ public class CustomerController {
 
     @FXML
     void handleManageOrders(ActionEvent event) {
+        System.out.println("Current user: " + UserController.getCurrentUser());
         try {
-            System.out.println("View My Orders clicked");
+            System.out.println("handle manage Orders clicked");
 
             // Try to access current user, catch the error if not signed in
             UserController.getCurrentUser();
 
             // If no exception, proceed to customer page
-            Parent customerView = FXMLLoader.load(getClass().getResource("/views/ViewMyOrdersPage.fxml"));
+            Parent customerView = FXMLLoader.load(getClass().getResource("/views/ListOrders.fxml"));
             AnchorPane parent = (AnchorPane) anchorPane.getParent();
             parent.getChildren().setAll(customerView);
         } catch (Exception e) {
