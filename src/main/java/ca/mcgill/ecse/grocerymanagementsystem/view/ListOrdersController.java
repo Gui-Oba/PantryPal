@@ -22,6 +22,8 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.text.Text;
+
 
 public class ListOrdersController {
 
@@ -38,6 +40,9 @@ public class ListOrdersController {
 
     @FXML
     private TableColumn<TOOrder, Integer> priceColumn;
+    @FXML
+    private Text deliveryDelayBox;
+
 
     @FXML
     private AnchorPane anchorPane;
@@ -73,6 +78,8 @@ public class ListOrdersController {
         payNoPointsButton.setVisible(false);
         payWithPointsButton.setVisible(false);
         errorLabel.setVisible(false);
+        deliveryDelayBox.setVisible(false);
+
 
         // Set up how table columns map to TOOrder fields
         orderNumberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
@@ -108,6 +115,8 @@ public class ListOrdersController {
         deliveryDateChoiceBox.setVisible(true);
         createNewOrderButton.setVisible(true);
         cancelButton.setVisible(true);
+        deliveryDelayBox.setVisible(true);
+
         System.out.println("cancelButton visible? " + cancelButton.isVisible());
 
         cancelOrderButton.setVisible(false);
@@ -151,7 +160,7 @@ public class ListOrdersController {
         if (selected == null) return;
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ViewOrderItemsPage.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ViewOrderItems.fxml"));
             Parent view = loader.load();
             ViewOrderItemsPageController controller = loader.getController();
             controller.setOrder(selected.getNumber());
@@ -163,24 +172,19 @@ public class ListOrdersController {
 
     @FXML
     private void handleAddItems() {
+        // THIS CODE DOESN'T WORK
+
         try {
-            System.out.println("Add Items to Order clicked");
-            // Try to access current user, catch the error if not signed in
-            UserController.getCurrentUser();
-            System.out.println("Step 1");
+            System.out.println("AddItems Clicked");
+            System.out.println("anchorPane: " + anchorPane);
+            System.out.println("anchorPane parent: " + anchorPane.getParent());
 
-            // If no exception, proceed to customer page
-            Parent customerView = FXMLLoader.load(getClass().getResource("/views/ViewMyOrdersPage.fxml"));
-            System.out.println("Step 2");
-            AnchorPane parent = (AnchorPane) anchorPane.getParent();
-            System.out.println("Step 3");
-            parent.getChildren().setAll(customerView);
-            System.out.println("Step 4");
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ViewMyOrdersPage.fxml"));
+            Parent view = loader.load();
+            ((Pane) anchorPane.getParent()).getChildren().setAll(view);
         } catch (Exception e) {
-            System.out.println("Didn't work");
-
-        } 
-        // TODO: implement logic
+            e.printStackTrace();
+        }
     }
 
     @FXML
@@ -256,16 +260,53 @@ public class ListOrdersController {
     @FXML
     private void handleCreateNewOrder() {
         System.out.println("create new order clicked");
-        errorLabel.setVisible(false);
 
-        // TODO: implement logic
+        String selected = deliveryDateChoiceBox.getValue();
+        if (selected == null || selected.isEmpty()) {
+            errorLabel.setText("Please select a delivery date.");
+            return;
+        }
+
+        try {
+            String username = UserController.getCurrentUser().getUsername();
+            OrderController.createOrderWithDeadlineString(username, selected);
+
+            // Refresh order table
+            List<TOOrder> updatedOrders = OrderController.getOrdersForCurrentCustomer();
+            orderTable.setItems(FXCollections.observableList(updatedOrders));
+
+            // Hide input controls
+            deliveryDateChoiceBox.setVisible(false);
+            createNewOrderButton.setVisible(false);
+            cancelButton.setVisible(false);
+            deliveryDelayBox.setVisible(false);
+
+            errorLabel.setText("");
+
+        } catch (Exception e) {
+            errorLabel.setText(e.getMessage());
+        }
     }
     @FXML
     private void handleCancel() {
-        System.out.println("cancel clicked");
-        errorLabel.setVisible(false);
+        System.out.println("Cancel clicked");
 
-        // TODO: implement logic
+        // Hide the delivery date input and related buttons
+        deliveryDateChoiceBox.setVisible(false);
+        createNewOrderButton.setVisible(false);
+        cancelButton.setVisible(false);
+        deliveryDelayBox.setVisible(false);
+
+
+        // Clear any error messages
+        errorLabel.setText("");
+
+        // Restore visibility of order-related buttons if an order is selected
+        boolean orderSelected = orderTable.getSelectionModel().getSelectedItem() != null;
+        cancelOrderButton.setVisible(orderSelected);
+        viewOrderButton.setVisible(orderSelected);
+        addItemsButton.setVisible(orderSelected);
+        checkoutButton.setVisible(orderSelected);
     }
 
     private void refresh() {
