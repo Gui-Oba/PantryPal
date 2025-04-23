@@ -3,6 +3,8 @@ package ca.mcgill.ecse.grocerymanagementsystem.view;
 import java.util.List;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.OrderProcessingController;
+import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
 import ca.mcgill.ecse.grocerymanagementsystem.controller.transfer.TOOrder;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -66,6 +68,7 @@ public class ListOrdersController {
         deliveryDateChoiceBox.setVisible(false);
         payNoPointsButton.setVisible(false);
         payWithPointsButton.setVisible(false);
+        errorLabel.setVisible(false);
 
         // Set up how table columns map to TOOrder fields
         orderNumberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
@@ -92,6 +95,7 @@ public class ListOrdersController {
     private void handleAddOrder() {
         System.out.println("Add Order clicked");
 
+        errorLabel.setVisible(false);
 
         deliveryDateChoiceBox.setVisible(true);
         createNewOrderButton.setVisible(true);
@@ -110,7 +114,27 @@ public class ListOrdersController {
     @FXML
     private void handleCancelOrder() {
         System.out.println("Cancel Order clicked");
-        // TODO: implement logic
+        TOOrder order = orderTable.getSelectionModel().getSelectedItem();
+        if (order != null) {
+            try {
+                OrderProcessingController.cancelOrder(order.getNumber());
+                errorLabel.setVisible(true);
+                errorLabel.setText("Order cancelled successfully.");
+                orderTable.getSelectionModel().clearSelection();
+                cancelOrderButton.setVisible(false);
+                viewOrderButton.setVisible(false);
+                addItemsButton.setVisible(false);
+                checkoutButton.setVisible(false);
+                statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+            } catch (Exception e) {
+                errorLabel.setVisible(true);
+                errorLabel.setText("Failed to cancel order: " + e.getMessage());
+            }
+        } else {
+            errorLabel.setVisible(true);
+            errorLabel.setText("No order selected.");
+        }
     }
 
     @FXML
@@ -120,7 +144,7 @@ public class ListOrdersController {
         if (selected == null) return;
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ViewOrderItemsPage.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ViewOrderItems.fxml"));
             Parent view = loader.load();
             ViewOrderItemsPageController controller = loader.getController();
             controller.setOrder(selected.getNumber());
@@ -150,29 +174,91 @@ public class ListOrdersController {
     @FXML
     private void handleCheckout() {
         System.out.println("Checkout clicked");
-        // TODO: implement logic
+        TOOrder order = orderTable.getSelectionModel().getSelectedItem();
+        if (order != null) {
+            try {
+                OrderProcessingController.checkOut(order.getNumber());
+                errorLabel.setVisible(true);
+                errorLabel.setText("Order checked out successfully.");
+                orderTable.getSelectionModel().clearSelection();
+                cancelOrderButton.setVisible(false);
+                viewOrderButton.setVisible(false);
+                addItemsButton.setVisible(false);
+                checkoutButton.setVisible(false);
+                statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+            } catch (Exception e) {
+                errorLabel.setVisible(true);
+                errorLabel.setText("Failed to checkout order: " + e.getMessage());
+            }
+        } else {
+            errorLabel.setVisible(true);
+            errorLabel.setText("No order selected.");
+        }
+
     }
 
     @FXML
     private void handlePayNoPoints() {
         System.out.println("pay w/o clicked");
+        errorLabel.setVisible(false);
+
         // TODO: implement logic
     }
 
     @FXML
     private void handlePayWithPoints() {
         System.out.println("pay w points clicked");
+        errorLabel.setVisible(false);
+
         // TODO: implement logic
     }
 
     @FXML
     private void handleCreateNewOrder() {
         System.out.println("create new order clicked");
-        // TODO: implement logic
+
+        String selected = deliveryDateChoiceBox.getValue();
+        if (selected == null || selected.isEmpty()) {
+            errorLabel.setText("Please select a delivery date.");
+            return;
+        }
+
+        try {
+            String username = UserController.getCurrentUser().getUsername();
+            OrderController.createOrderWithDeadlineString(username, selected);
+
+            // Refresh order table
+            List<TOOrder> updatedOrders = OrderController.getOrdersForCurrentCustomer();
+            orderTable.setItems(FXCollections.observableList(updatedOrders));
+
+            // Hide input controls
+            deliveryDateChoiceBox.setVisible(false);
+            createNewOrderButton.setVisible(false);
+            cancelButton.setVisible(false);
+            errorLabel.setText("");
+
+        } catch (Exception e) {
+            errorLabel.setText(e.getMessage());
+        }
     }
     @FXML
     private void handleCancel() {
-        System.out.println("cancel clicked");
-        // TODO: implement logic
+        System.out.println("Cancel clicked");
+
+        // Hide the delivery date input and related buttons
+        deliveryDateChoiceBox.setVisible(false);
+        createNewOrderButton.setVisible(false);
+        cancelButton.setVisible(false);
+
+        // Clear any error messages
+        errorLabel.setText("");
+
+        // Restore visibility of order-related buttons if an order is selected
+        boolean orderSelected = orderTable.getSelectionModel().getSelectedItem() != null;
+        cancelOrderButton.setVisible(orderSelected);
+        viewOrderButton.setVisible(orderSelected);
+        addItemsButton.setVisible(orderSelected);
+        checkoutButton.setVisible(orderSelected);
     }
 }

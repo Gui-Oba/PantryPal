@@ -13,7 +13,6 @@ import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
@@ -33,10 +32,6 @@ public class ViewOrderItemsPageController {
     @FXML
     private TableColumn<TOItem, Integer> pointsColumn;
     @FXML
-    private TextField itemNameField;
-    @FXML
-    private TextField quantityField;
-    @FXML
     private Label errorLabel;
 
     private int orderNumber; //from the previous page
@@ -48,9 +43,11 @@ public class ViewOrderItemsPageController {
 
     @FXML
     public void initialize() {
-        itemNameColumn.setCellValueFactory(new PropertyValueFactory<>("itemName"));
+        itemNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         quantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
+        priceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
+        pointsColumn.setCellValueFactory(new PropertyValueFactory<>("points"));
         errorLabel.setVisible(false);
     }
 
