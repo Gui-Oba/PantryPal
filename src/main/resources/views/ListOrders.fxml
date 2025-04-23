@@ -9,7 +9,6 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-
 <AnchorPane fx:id="anchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.mcgill.ecse.grocerymanagementsystem.view.ListOrdersController">
    <children>
       <TableView fx:id="orderTable" layoutX="28.0" layoutY="87.0" prefHeight="214.0" prefWidth="384.0">
@@ -38,5 +37,10 @@
       <Button fx:id="payNoPointsButton" layoutX="438.0" layoutY="288.0" mnemonicParsing="false" onAction="#handlePayNoPoints" text="Pay without points" />
       <Button fx:id="payWithPointsButton" layoutX="448.0" layoutY="321.0" mnemonicParsing="false" onAction="#handlePayWithPoints" text="Pay with points" />
       <Button fx:id="cancelButton" layoutX="42.0" layoutY="320.0" mnemonicParsing="false" onAction="#handleCancel" text="Cancel" textFill="RED" />
+      <Text fx:id="deliveryDelayBox" layoutX="196.0" layoutY="315.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Delivery delay:" wrappingWidth="60.6884765625">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Text>
    </children>
 </AnchorPane>

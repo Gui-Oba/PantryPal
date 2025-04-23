@@ -18,6 +18,8 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.text.Text;
+
 
 public class ListOrdersController {
 
@@ -34,6 +36,9 @@ public class ListOrdersController {
 
     @FXML
     private TableColumn<TOOrder, Integer> priceColumn;
+    @FXML
+    private Text deliveryDelayBox;
+
 
     @FXML
     private AnchorPane anchorPane;
@@ -69,6 +74,8 @@ public class ListOrdersController {
         payNoPointsButton.setVisible(false);
         payWithPointsButton.setVisible(false);
         errorLabel.setVisible(false);
+        deliveryDelayBox.setVisible(false);
+
 
         // Set up how table columns map to TOOrder fields
         orderNumberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
@@ -100,6 +107,8 @@ public class ListOrdersController {
         deliveryDateChoiceBox.setVisible(true);
         createNewOrderButton.setVisible(true);
         cancelButton.setVisible(true);
+        deliveryDelayBox.setVisible(true);
+
         System.out.println("cancelButton visible? " + cancelButton.isVisible());
 
 
@@ -236,6 +245,8 @@ public class ListOrdersController {
             deliveryDateChoiceBox.setVisible(false);
             createNewOrderButton.setVisible(false);
             cancelButton.setVisible(false);
+            deliveryDelayBox.setVisible(false);
+
             errorLabel.setText("");
 
         } catch (Exception e) {
@@ -250,6 +261,8 @@ public class ListOrdersController {
         deliveryDateChoiceBox.setVisible(false);
         createNewOrderButton.setVisible(false);
         cancelButton.setVisible(false);
+        deliveryDelayBox.setVisible(false);
+
 
         // Clear any error messages
         errorLabel.setText("");
