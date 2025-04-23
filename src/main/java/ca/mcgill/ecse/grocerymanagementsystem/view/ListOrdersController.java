@@ -33,6 +33,11 @@ public class ListOrdersController {
     @FXML private Button checkoutButton;
     @FXML private Button addItemsButton;
     @FXML private Label errorLabel;
+    @FXML private Button payNoPointsButton;
+    @FXML private Button payWithPointsButton;
+    @FXML private Button createNewOrderButton;
+    @FXML private Button cancelButton;
+
 
 
     @FXML
@@ -43,6 +48,16 @@ public class ListOrdersController {
 
         // set optional value
         deliveryDateChoiceBox.setValue("0 days");
+
+        cancelOrderButton.setVisible(false);
+        viewOrderButton.setVisible(false);
+        addItemsButton.setVisible(false);
+        checkoutButton.setVisible(false);
+        createNewOrderButton.setVisible(false);
+        cancelButton.setVisible(false);
+        deliveryDateChoiceBox.setVisible(false);
+        payNoPointsButton.setVisible(false);
+        payWithPointsButton.setVisible(false);
 
         // Set up how table columns map to TOOrder fields
         orderNumberColumn.setCellValueFactory(new PropertyValueFactory<>("number"));
@@ -56,11 +71,33 @@ public class ListOrdersController {
         } catch (Exception e) {
             System.out.println("Failed to load orders: " + e.getMessage());
         }
+
+        orderTable.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+            boolean orderSelected = newSelection != null;
+            cancelOrderButton.setVisible(orderSelected);
+            viewOrderButton.setVisible(orderSelected);
+            addItemsButton.setVisible(orderSelected);
+            checkoutButton.setVisible(orderSelected);
+        });
     }
     @FXML
     private void handleAddOrder() {
         System.out.println("Add Order clicked");
-        // Your logic here
+
+
+        deliveryDateChoiceBox.setVisible(true);
+        createNewOrderButton.setVisible(true);
+        cancelButton.setVisible(true);
+        System.out.println("cancelButton visible? " + cancelButton.isVisible());
+
+
+        cancelOrderButton.setVisible(false);
+        viewOrderButton.setVisible(false);
+        addItemsButton.setVisible(false);
+        checkoutButton.setVisible(false);
+
+
+        orderTable.getSelectionModel().clearSelection();
     }
     @FXML
     private void handleCancelOrder() {
@@ -83,6 +120,29 @@ public class ListOrdersController {
     @FXML
     private void handleCheckout() {
         System.out.println("Checkout clicked");
+        // TODO: implement logic
+    }
+
+    @FXML
+    private void handlePayNoPoints() {
+        System.out.println("pay w/o clicked");
+        // TODO: implement logic
+    }
+
+    @FXML
+    private void handlePayWithPoints() {
+        System.out.println("pay w points clicked");
+        // TODO: implement logic
+    }
+
+    @FXML
+    private void handleCreateNewOrder() {
+        System.out.println("create new order clicked");
+        // TODO: implement logic
+    }
+    @FXML
+    private void handleCancel() {
+        System.out.println("cancel clicked");
         // TODO: implement logic
     }
 }

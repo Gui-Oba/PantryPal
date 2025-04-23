@@ -30,12 +30,13 @@
       <Button fx:id="checkoutButton" layoutX="461.0" layoutY="240.0" mnemonicParsing="false" onAction="#handleCheckout" text="Checkout" />
       <ChoiceBox fx:id="deliveryDateChoiceBox" layoutX="145.0" layoutY="320.0" prefWidth="150.0" />
       <Label fx:id="errorLabel" layoutX="72.0" layoutY="357.0" text="errorlabel" textFill="#f50000" />
-      <Button layoutX="306.0" layoutY="322.0" mnemonicParsing="false" text="Create new order">
+      <Button fx:id="createNewOrderButton" layoutX="306.0" layoutY="322.0" mnemonicParsing="false" onAction="#handleCreateNewOrder" text="Create new order">
          <font>
             <Font size="12.0" />
          </font>
       </Button>
       <Button fx:id="payNoPointsButton" layoutX="438.0" layoutY="288.0" mnemonicParsing="false" onAction="#handlePayNoPoints" text="Pay without points" />
       <Button fx:id="payWithPointsButton" layoutX="448.0" layoutY="321.0" mnemonicParsing="false" onAction="#handlePayWithPoints" text="Pay with points" />
+      <Button fx:id="cancelButton" layoutX="42.0" layoutY="320.0" mnemonicParsing="false" onAction="#handleCancel" text="Cancel" textFill="RED" />
    </children>
 </AnchorPane>
