@@ -9,6 +9,7 @@ import ca.mcgill.ecse.grocerymanagementsystem.model.Item;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Manager;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order.DeliveryDeadline;
+import ca.mcgill.ecse.grocerymanagementsystem.model.OrderItem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Shipment;
 import ca.mcgill.ecse.grocerymanagementsystem.model.ShipmentItem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.User;
@@ -74,7 +75,17 @@ public class TOConverter {
         if(o.getOrderAssignee() != null){
             employeeName = o.getOrderAssignee().getUser().getName();
         }
-        return new TOOrder(orderNumber, customerName, totalPrice, deadlineString, status, employeeName);
+        List<Item> items = new ArrayList<>();
+		List<TOItem> orderItems = new ArrayList<>();
+
+		for (OrderItem i: o.getOrderItems()) {
+			items.add(i.getItem());
+		}
+
+		for (Item i: items) {
+			orderItems.add(TOConverter.convert(i));
+		}
+        return new TOOrder(customerName, employeeName, deadlineString, status, orderNumber, totalPrice, orderItems);
     }
     public static TOShipment convert(Shipment s) {
         Integer shipmentNumber = s.getShipmentNumber();
