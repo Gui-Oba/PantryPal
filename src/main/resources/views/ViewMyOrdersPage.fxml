@@ -21,7 +21,6 @@
         <columns>
           <TableColumn fx:id="itemColumn" prefWidth="152.25048065185547" text="Item" />
           <TableColumn fx:id="quantityColumn" prefWidth="73.74952697753906" text="Quantity" />
-          <TableColumn fx:id="previouslyOrderedColumn" prefWidth="155.84295654296875" text="Previously Ordered" />
           <TableColumn fx:id="addToOrderColumn" prefWidth="105.91732788085938" text="Add To Order" />
         </columns>
       </TableView>
