@@ -49,8 +49,13 @@
                 }
 
                 // If valid, set current user
+                if(!UserController.correctPassword(username, password)){
+                    throw new Exception("Incorrect password.");
+                }
                 UserController.setCurrentUser(UserController.findUser(username));
                 System.out.println("Signed in as: " + username);
+                errorLabel.setVisible(true);
+                errorLabel.setText("Signed in as: " + username);
 
             } catch (Exception ex) {
                 errorLabel.setText(ex.getMessage());

@@ -5,7 +5,6 @@
 package ca.mcgill.ecse.grocerymanagementsystem.view;
 
 import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -18,20 +17,21 @@ public class CustomerController {
 
 
     @FXML
-    void handleManageOrders(ActionEvent event) {
+    private void handleManageOrders() {
         System.out.println("Current user: " + UserController.getCurrentUser());
         try {
             System.out.println("handle manage Orders clicked");
 
-            // Try to access current user, catch the error if not signed in
-            UserController.getCurrentUser();
-
+            if(UserController.getCurrentUser() == null){
+                System.out.print("no current user");
+            }
             // If no exception, proceed to customer page
             Parent customerView = FXMLLoader.load(getClass().getResource("/views/ListOrders.fxml"));
             AnchorPane parent = (AnchorPane) anchorPane.getParent();
             parent.getChildren().setAll(customerView);
         } catch (Exception e) {
-            System.out.println("Redirecting to sign-in required view: " + e.getMessage());
+            System.out.println("Redirecting to sign-in required view due to an error while loading ListOrders.fxml:");
+            e.printStackTrace();
             try {
                 Parent notSignedInView = FXMLLoader.load(getClass().getResource("/views/SignInRequired.fxml"));
                 AnchorPane parent = (AnchorPane) anchorPane.getParent();

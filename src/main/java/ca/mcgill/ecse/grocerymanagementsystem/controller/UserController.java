@@ -277,4 +277,12 @@ public class UserController {
 			deleteEmployee(username);
 		}
 	}
+
+	public static boolean correctPassword(String username, String password){
+		User u = findUser(username);
+		if(u.getPassword().equals(password)){
+			return true;
+		}
+		return false;
+	}
 }
