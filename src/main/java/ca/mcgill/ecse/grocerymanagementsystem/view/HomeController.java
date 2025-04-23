@@ -6,9 +6,12 @@
 
  import ca.mcgill.ecse.grocerymanagementsystem.controller.UserController;
  import javafx.fxml.FXML;
- import javafx.scene.control.Button;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
  import javafx.scene.control.Label;
  import javafx.scene.control.TextField;
+import javafx.scene.layout.Pane;
  
  public class HomeController {
     @FXML
@@ -22,6 +25,9 @@
 
     @FXML
     private Label errorLabel; // make sure this is injected from FXML
+
+    @FXML
+    private Pane anchorPane;
 
     @FXML
     public void initialize() {
@@ -62,5 +68,16 @@
                 errorLabel.setVisible(true);
             }
         });
+    }
+
+    @FXML
+    public void handleRegisterCustomer() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/RegisterCustomerPage.fxml"));
+            Parent view = loader.load();
+            ((Pane) anchorPane.getParent()).getChildren().setAll(view);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
  }
