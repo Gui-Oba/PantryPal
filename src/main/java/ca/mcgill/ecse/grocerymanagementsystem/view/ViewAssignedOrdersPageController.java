@@ -17,6 +17,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Tab;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.AnchorPane;
@@ -27,20 +28,14 @@ public class ViewAssignedOrdersPageController {
     private AnchorPane anchorPane;
     @FXML
     private TableView<TOOrder> ordersTable;
-    @FXML
-    private TableColumn<ItemRow, Integer> costColumn;
-    @FXML
-    private TableColumn<ItemRow, String> deadlineColumn;
-    @FXML
-    private TableColumn<ItemRow, String> assigneeColumn;
-    @FXML
-    private TableColumn<ItemRow, String> customerColumn;
-    @FXML
-    private TableColumn<ItemRow, Integer> numberColumn;
-    @FXML
-    private TableColumn<ItemRow, String> statusColumn;
 
-    private ObservableList<ItemRow> items;
+
+    @FXML TableColumn<TOOrder, Integer> numberColumn;
+    @FXML TableColumn<TOOrder, Integer> costColumn;
+    @FXML TableColumn<TOOrder, String> deadlineColumn;
+    @FXML TableColumn<TOOrder, String> assigneeColumn;
+    @FXML TableColumn<TOOrder, String> customerColumn;
+    @FXML TableColumn<TOOrder, String> statusColumn;
 
     @FXML
     private javafx.scene.control.TextField nameField;
@@ -61,13 +56,13 @@ public class ViewAssignedOrdersPageController {
 
     @FXML
     public void initialize() {
-        // Initialize the table columns
-        numberColumn.setCellValueFactory(data -> data.getValue().numberProperty().asObject());
-        costColumn.setCellValueFactory(data -> data.getValue().costProperty().asObject());
-        deadlineColumn.setCellValueFactory(data -> data.getValue().deadlineProperty());
-        assigneeColumn.setCellValueFactory(data -> data.getValue().assigneeProperty());
-        customerColumn.setCellValueFactory(data -> data.getValue().customerProperty());
-        statusColumn.setCellValueFactory(data -> data.getValue().statusProperty());
+
+        numberColumn.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getNumber()).asObject());
+        costColumn.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getPrice()).asObject());
+        deadlineColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDeadline().toString()));
+        assigneeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEmployee()));
+        customerColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCustomer()));
+        statusColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus().toString()));
 
 
         // Set the checkbox column to use CheckBoxTableCell and allow user interaction
@@ -77,16 +72,8 @@ public class ViewAssignedOrdersPageController {
         //     return cell;
         // });
 
-        ordersTable.setEditable(true); // Enable table editing
-        //addToOrderColumn.setEditable(true); // Enable editing for the checkbox column
+        ordersTable.setEditable(true); 
 
-
-        // Load data into the table
-        //loadItems();
-        //tableView.setItems(items);
-
-        // Add a button or trigger to save the selected items
-        // Example: Add a "Save Order" button in the FXML and link it to handleSaveOrder
     }
 
     @FXML
@@ -123,7 +110,6 @@ public class ViewAssignedOrdersPageController {
                 });
                 ordersTable.setVisible(true);
             }
-
         } 
         catch (Exception e) {
             errorLabel.setText(e.getMessage());
@@ -140,6 +126,9 @@ public class ViewAssignedOrdersPageController {
             OrderProcessingController.finishOrderAssembly(selected.getNumber());;
             errorLabel.setVisible(false);
             deliverButton.setVisible(true);
+            messageLabel.setText("Order " + selected.getNumber() + " has been assembled and is ready for delivery.");
+            List<TOOrder> allOrders = OrderController.getEmployeeOrders(currentEmployee.getUser().getUsername());
+            ordersTable.setItems(FXCollections.observableList(allOrders));
         } catch (GroceryStoreException e) {
             errorLabel.setText(e.getMessage());
             errorLabel.setVisible(true);
@@ -154,6 +143,9 @@ public class ViewAssignedOrdersPageController {
         try {
             OrderProcessingController.deliverOrder(selected.getNumber());;
             errorLabel.setVisible(false);
+            messageLabel.setText("Order " + selected.getNumber() + " has been delivered.");
+            List<TOOrder> allOrders = OrderController.getEmployeeOrders(currentEmployee.getUser().getUsername());
+            ordersTable.setItems(FXCollections.observableList(allOrders));
         } catch (GroceryStoreException e) {
             errorLabel.setText(e.getMessage());
             errorLabel.setVisible(true);
@@ -168,16 +160,11 @@ public class ViewAssignedOrdersPageController {
 
         // Fetch all items as transferable objects
         List<TOOrder> allOrders = OrderController.getEmployeeOrders(currentEmployee.getUser().getUsername());
-        items = FXCollections.observableArrayList();
-
-        for (TOOrder order : allOrders) {
-
-            // Add the item to the observable list
-            items.add(new ItemRow(order.getNumber(), order.getPrice(), String.valueOf(order.getDeadline()), 
-                    order.getEmployee(), order.getCustomer(), String.valueOf(order.getStatus())));
-        }
+        //items = FXCollections.observableArrayList();
         ordersTable.setItems(FXCollections.observableList(allOrders));
     }
+
+
 
 
     @FXML
