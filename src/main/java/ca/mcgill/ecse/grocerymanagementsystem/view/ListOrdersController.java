@@ -9,13 +9,14 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.AnchorPane;
 
 public class ListOrdersController {
 
@@ -35,6 +36,9 @@ public class ListOrdersController {
 
     @FXML
     private TableColumn<TOOrder, Integer> priceColumn;
+
+    @FXML
+    private AnchorPane anchorPane;
     @FXML private Button addOrder;
     @FXML private Button cancelOrderButton;
     @FXML private Button viewOrderButton;
@@ -116,7 +120,18 @@ public class ListOrdersController {
     @FXML
     private void handleViewOrder() {
         System.out.println("View Order Items clicked");
-        // TODO: implement logic
+        TOOrder selected = orderTable.getSelectionModel().getSelectedItem();
+        if (selected == null) return;
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ViewOrderItemsPage.fxml"));
+            Parent view = loader.load();
+            ViewOrderItemsPageController controller = loader.getController();
+            controller.setOrder(selected.getNumber());
+            ((Pane) anchorPane.getParent()).getChildren().setAll(view);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
