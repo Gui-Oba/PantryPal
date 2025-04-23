@@ -16,11 +16,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Pane;
 
 public class ListOrdersController {
-
-    @FXML
-    private AnchorPane anchorPane;
 
     @FXML
     private ChoiceBox<String> deliveryDateChoiceBox;
