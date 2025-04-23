@@ -13,6 +13,7 @@ import ca.mcgill.ecse.grocerymanagementsystem.model.Order;
 import ca.mcgill.ecse.grocerymanagementsystem.model.Order.DeliveryDeadline;
 import ca.mcgill.ecse.grocerymanagementsystem.model.OrderItem;
 import ca.mcgill.ecse.grocerymanagementsystem.model.User;
+import ca.mcgill.ecse.grocerymanagementsystem.model.UserRole;
 
 public class OrderController {
 
@@ -279,4 +280,46 @@ public class OrderController {
 	    Order order = findOrderByNumber(orderNumber);
 	    return order.getStatus();
 	}
+
+	public static List<TOOrder> getOrdersForCurrentCustomer() {
+		User user = UserController.getCurrentUser();
+		if (user == null) {
+			throw new GroceryStoreException("No user is currently signed in.");
+		}
+
+		Customer customer = null;
+		for (UserRole role : user.getRoles()) {
+			if (role instanceof Customer) {
+				customer = (Customer) role;
+				break;
+			}
+		}
+
+		if (customer == null) {
+			throw new GroceryStoreException("Signed in user is not a customer.");
+		}
+
+		List<TOOrder> result = new ArrayList<>();
+		for (Order order : customer.getOrdersPlaced()) {
+			String employeeUsername = "N/A";
+			Employee employee = order.getOrderAssignee();
+			if (employee != null && employee.getUser() != null) {
+				employeeUsername = employee.getUser().getUsername();
+			}
+
+			TOOrder toOrder = new TOOrder(
+				order.getOrderNumber(),                              // int number
+				customer.getUser().getUsername(),               // String customer
+				order.getTotalCost(),                               // int price
+				order.getDeadline().toString(),         // String deadline
+				order.getStatus().toString(),                   // String status
+				employeeUsername                                // String employee
+			);
+
+			result.add(toOrder);
+		}
+
+		return result;
+	}
+
 }
