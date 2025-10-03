@@ -3,11 +3,11 @@
 Pantry Pal is a Java-based grocery management platform that keeps store operations, customers, and employees in sync. It combines an Umple-generated domain model, JavaFX desktop UI, and Cucumber acceptance tests to cover the full workflow of online ordering, in-store fulfillment, and inventory replenishment.
 
 This project was built in a team, with my classmates. Their github profiles are linked here:
-[https://github.com/RyanNepton1]
-[https://github.com/rachelbunsick]
-[https://github.com/fajar3z]
-[https://github.com/Lenny076]
-[https://github.com/rachelruddy]
+- [Ryan Nepton](https://github.com/RyanNepton1)
+- [Rachel Bunsick](https://github.com/rachelbunsick)
+- [Fajar Zaheer](https://github.com/fajar3z)
+- [Leonardo Santoni](https://github.com/Lenny076)
+- [Rachel Ruddy](https://github.com/rachelruddy)
 
 
 ## Features
